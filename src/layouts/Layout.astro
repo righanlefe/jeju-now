@@ -1,0 +1,87 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/global.css';
+import { data, asset, link } from '../lib/data.js';
+
+interface Props { title: string; description: string; page: 'now' | 'trip'; ogImage?: string }
+const { title, description, page, ogImage = data.site.hero.image } = Astro.props;
+const { site } = data;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={new URL(asset(ogImage), Astro.site)}>
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href={link('/favicon.svg')} type="image/svg+xml">
+  <slot name="head" />
+</head>
+<body data-page={page} data-base={link('')}>
+  <div class="nav">
+    <div class="wrap">
+      <a href={link('/')} class="brand">지금제주</a>
+      <nav aria-label="페이지">
+        <a href={link('/')} aria-current={page === 'now' ? 'page' : undefined}>지금 제주</a>
+        <a href={link('/trip/')} aria-current={page === 'trip' ? 'page' : undefined}>내 여행</a>
+      </nav>
+    </div>
+  </div>
+
+  <slot />
+
+  <div class="weather" id="weather" aria-label="오늘 날씨" hidden>
+    <div class="wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--accent)"/><g stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+      <select id="city" aria-label="지역"><option value="jeju">제주시</option><option value="sgp">서귀포</option></select>
+      <span class="t" id="temp"></span>
+      <span class="w" id="wear"></span>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    <nav aria-label="채널">
+      <a href={site.links.kakao} target="_blank" rel="noopener">카카오톡 채널</a>
+      <a href={site.links.instagram} target="_blank" rel="noopener">인스타그램</a>
+      <a href={site.links.select} target="_blank" rel="noopener">제주셀렉트</a>
+    </nav>
+    <p class="small">날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 축제 정보 비짓제주·각 축제 공식 페이지</p>
+    <details class="small"><summary>사진 출처</summary>
+      <ul>{site.credits.map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.title}</a> · {c.author} · {c.license}</li>)}</ul>
+    </details>
+  </footer>
+
+  <div class="sticky hide" id="sticky"><button class="btn" type="button" data-open>내 일정 검수받기</button></div>
+
+  <div class="sheet-bg" id="sheetBg" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="h-sheet">
+      <div class="bar"><h2 id="h-sheet">일정 검수 신청</h2><button type="button" id="close">닫기</button></div>
+      <form id="form" method="post" action="#">
+        <label for="f-name">이름<input id="f-name" name="name" required autocomplete="name" maxlength="40"></label>
+        <label for="f-phone">연락처<input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20"></label>
+        <div class="two">
+          <label for="f-start">출발일<input id="f-start" name="start_date" type="date" required></label>
+          <label for="f-people">인원<input id="f-people" name="people" type="number" min="1" max="99" value="2"></label>
+        </div>
+        <label for="f-plan">지금 짜 둔 일정<textarea id="f-plan" name="plan" rows="4" maxlength="4000" placeholder="링크를 붙이거나 간단히 적어 주세요"></textarea></label>
+        <label class="agree" for="f-agree"><input type="checkbox" id="f-agree" name="agree" required><span>개인정보 수집·이용에 동의합니다. 이름·연락처·일정을 검수 후 6개월간 보관해요.</span></label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button class="btn orange" type="submit" id="f-submit">신청하기</button>
+        <p class="done" id="done" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="application/json" id="site-config" set:html={JSON.stringify({ supabaseUrl: import.meta.env.PUBLIC_SUPABASE_URL || '', supabaseKey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '', kakao: data.site.links.kakao })} />
+  <script type="application/json" id="site-data" set:html={JSON.stringify(page === "trip" ? data : { ...data, places: [] })} />
+  <script>import "../scripts/app.js";</script>
+</body>
+</html>

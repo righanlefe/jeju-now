@@ -1,0 +1,166 @@
+{
+  "items": [
+    {
+      "name": "가시리 녹산로",
+      "text": "3월 말~4월 초 유채꽃과 벚꽃이 함께 피는 꽃길.",
+      "seasons": [
+        "봄"
+      ],
+      "image": "/img/fest-yuchae.webp",
+      "image_alt": "노란 유채꽃이 가득 핀 들판"
+    },
+    {
+      "name": "가파도",
+      "text": "4월이면 섬 전체가 청보리밭. 운진항에서 배로 들어가요.",
+      "seasons": [
+        "봄"
+      ],
+      "image": "/img/fest-barley.webp",
+      "image_alt": "초록 청보리가 펼쳐진 가파도 들판"
+    },
+    {
+      "name": "우도",
+      "text": "봄 바다가 가장 맑을 때. 전기자전거로 한 바퀴.",
+      "seasons": [
+        "봄"
+      ],
+      "image": "/img/fest-sora.webp",
+      "image_alt": "푸른 바다에 둘러싸인 우도 해안 언덕"
+    },
+    {
+      "name": "성산일출봉",
+      "text": "주변 유채밭과 함께 보는 봄 일출.",
+      "seasons": [
+        "봄"
+      ],
+      "image": "/img/fest-sun.webp",
+      "image_alt": "바다 위로 솟은 성산일출봉"
+    },
+    {
+      "name": "협재해수욕장",
+      "text": "얕고 맑은 에메랄드빛 바다. 아이와 물놀이하기 좋아요.",
+      "seasons": [
+        "여름"
+      ],
+      "image": "/img/spot-hyeopjae.webp",
+      "image_alt": "비양도가 보이는 협재해수욕장의 맑은 바다"
+    },
+    {
+      "name": "이호테우해변",
+      "text": "공항에서 15분. 말 모양 등대 너머로 지는 노을.",
+      "seasons": [
+        "여름"
+      ],
+      "image": "/img/fest-tewoo.webp",
+      "image_alt": "파도가 밀려오는 이호테우해변"
+    },
+    {
+      "name": "비자림",
+      "text": "한여름에도 서늘한 비자나무 숲길.",
+      "seasons": [
+        "여름"
+      ],
+      "image": "/img/spot-bijarim.webp",
+      "image_alt": "빽빽한 비자나무 숲"
+    },
+    {
+      "name": "성산 수국길",
+      "text": "6~7월 길가를 따라 수국이 피어요.",
+      "seasons": [
+        "여름"
+      ],
+      "image": "/img/fest-suguk.webp",
+      "image_alt": "성산일출봉 앞에 핀 푸른 수국"
+    },
+    {
+      "name": "새별오름",
+      "text": "10월 억새가 은빛으로 가장 좋을 때.",
+      "seasons": [
+        "가을"
+      ],
+      "image": "/img/spot-oreum.webp",
+      "image_alt": "억새가 덮인 새별오름"
+    },
+    {
+      "name": "산굼부리",
+      "text": "분화구를 둘러싼 억새 평원.",
+      "seasons": [
+        "가을"
+      ],
+      "image": "/img/spot-sangum.webp",
+      "image_alt": "산굼부리의 억새 들판"
+    },
+    {
+      "name": "쇠소깍",
+      "text": "선선한 날씨에 걷기 좋은 계곡 산책.",
+      "seasons": [
+        "가을"
+      ],
+      "image": "/img/spot-sso.webp",
+      "image_alt": "숲으로 둘러싸인 쇠소깍의 푸른 물"
+    },
+    {
+      "name": "추자도",
+      "text": "올레 18-1코스를 걷고 참굴비 한 상.",
+      "seasons": [
+        "가을"
+      ],
+      "image": "/img/fest-gulbi.webp",
+      "image_alt": "항구와 마을이 내려다보이는 추자도"
+    },
+    {
+      "name": "모슬포항",
+      "text": "11~1월 방어철. 항구 앞 횟집에서 대방어 한 접시.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-port.webp",
+      "image_alt": "모슬포항에 정박한 어선들"
+    },
+    {
+      "name": "서귀포 감귤밭",
+      "text": "11~12월 수확철. 귤 따기 체험은 농장별 예약.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-gyul.webp",
+      "image_alt": "노란 귤이 빽빽하게 달린 감귤밭"
+    },
+    {
+      "name": "쇠소깍",
+      "text": "민물과 바다가 만나는 계곡. 겨울엔 한산해서 걷기 좋아요.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-sso.webp",
+      "image_alt": "숲으로 둘러싸인 쇠소깍의 푸른 물"
+    },
+    {
+      "name": "카멜리아힐",
+      "text": "품종이 많아 11월에도 이른 동백을 볼 수 있어요.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-camhill.webp",
+      "image_alt": "카멜리아힐 숲속 작은 폭포"
+    },
+    {
+      "name": "새별오름",
+      "text": "11월 억새 끝물. 30분이면 오르는 서쪽 오름.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-oreum.webp",
+      "image_alt": "억새가 덮인 새별오름"
+    },
+    {
+      "name": "1100고지",
+      "text": "눈 온 다음 날 눈꽃. 체인·통제 확인 후 출발.",
+      "seasons": [
+        "겨울"
+      ],
+      "image": "/img/spot-1100.webp",
+      "image_alt": "서리가 하얗게 내린 1100고지 습지"
+    }
+  ]
+}

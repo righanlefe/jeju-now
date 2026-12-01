@@ -1,0 +1,10 @@
+---
+interface Props { items: { name: string; where: string; text: string; image: string; image_alt: string }[]; id: string }
+import { asset } from '../lib/data.js';
+const { items, id } = Astro.props;
+---
+<ul class="dishes" id={id}>
+  {items.map((x) => (
+    <li><img src={asset(x.image)} alt={x.image_alt} loading="lazy" width="360" height="360" /><div><b>{x.name}</b><span class="where">{x.where}</span><p>{x.text}</p></div></li>
+  ))}
+</ul>

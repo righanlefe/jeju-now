@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="내 여행 · 지금제주" description="여행 날짜와 컨셉을 고르면 그때 제주에서 볼 곳·먹을 곳을 골라 하루 5곳 일정을 만들어 드려요." page="trip">
+  <main>
+    <!-- 1. 날짜 -->
+    <section class="trip wrap" aria-labelledby="h-trip">
+      <div class="trip-head">
+        <h1 id="h-trip">내 여행</h1>
+        <p>날짜를 넣고, 컨셉과 지역을 고르고, 가고 싶은 곳을 담으면 하루 5곳 일정이 완성돼요.</p>
+      </div>
+      <div class="trip-in">
+        <label for="t-start">가는 날<input type="date" id="t-start"></label>
+        <span aria-hidden="true">–</span>
+        <label for="t-end">오는 날<input type="date" id="t-end"></label>
+      </div>
+      <p class="small" id="tripHint">날짜를 아직 정하지 않았다면 아래에서 달을 먼저 골라 보세요.</p>
+      <div class="trip-sum" id="tripSum" hidden>
+        <div class="ts-top"><b id="tsRange"></b><span id="tsD"></span><button type="button" id="tripClear">날짜 지우기</button></div>
+      </div>
+    </section>
+
+    <!-- 2. 그달 제주 -->
+    <section class="sec cal wrap" aria-labelledby="h-cal">
+      <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
+      <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+      <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
+      <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
+      <div class="rail" id="railTrip"></div>
+    </section>
+
+    <!-- 3~5. 일정 만들기 -->
+    <div id="planner">
+      <section class="sec wrap" aria-labelledby="h-concept">
+        <div class="head"><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">여러 개 골라도 돼요</span></div>
+        <div class="chips" id="concepts"></div>
+      </section>
+
+      <section class="sec wrap pl" aria-labelledby="h-plan">
+        <div class="head"><h2 id="h-plan">하루씩 일정 짜기</h2>
+          <label class="ndays" id="nDaysWrap" for="nDays">
+            <select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select>
+          </label>
+        </div>
+        <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
+        <p class="step">이 날 둘러볼 지역</p>
+        <div class="chips sm" id="regions"></div>
+        <div class="pl-grid">
+          <div class="pl-day">
+            <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
+            <div id="dayPlan"></div>
+            <div class="warn" id="dayWarn" hidden></div>
+            <div class="pl-tools">
+              <button type="button" id="fillBtn">자동으로 채우기</button>
+              <button type="button" id="sortBtn">동선대로 정렬</button>
+              <button type="button" id="clearBtn">비우기</button>
+            </div>
+            <p class="small">09:30 출발 기준. 이동 시간은 거리로 어림한 값이에요.</p>
+          </div>
+          <div class="pl-recs">
+            <div class="pl-day-head"><b id="recTitle">추천</b><span id="recCount"></span></div>
+            <ul class="recs" id="recs"></ul>
+            <button type="button" class="more" id="more" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec wrap" aria-labelledby="h-sum">
+        <div class="head"><h2 id="h-sum">완성된 일정</h2></div>
+        <div class="summary" id="summary"></div>
+        <div class="sum-actions" id="summaryActions" hidden>
+          <button type="button" class="btn orange" id="reviewBtn">이 일정 검수받기</button>
+          <div class="sum-sub">
+            <button type="button" class="btn ghost" id="copyBtn">일정 복사</button>
+            <button type="button" class="btn ghost" id="shareBtn">공유 링크 복사</button>
+          </div>
+          <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
+          <p class="small">휴무일·물때·예약 여부는 바뀔 수 있어요. 제주GO가 동선과 함께 하나씩 확인해 드려요.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. 준비 체크리스트 -->
+    <section class="sec prep wrap" aria-labelledby="h-prep">
+      <div class="head"><h2 id="h-prep">여행 준비, 미리 할 것</h2><span class="aside" id="prepCount"></span></div>
+      <ul class="checks" id="checks"></ul>
+      <p class="small" id="prepNote"></p>
+    </section>
+  </main>
+</Layout>

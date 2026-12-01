@@ -1,0 +1,1340 @@
+{
+  "items": [
+    {
+      "id": "jc-yongduam",
+      "name": "용두암",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.5163,
+      "lng": 126.512,
+      "text": "공항에서 10분. 용머리를 닮은 바위와 해안 산책로.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-dongmun",
+      "name": "동문재래시장",
+      "region": "제주시내",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5122,
+      "lng": 126.5268,
+      "text": "제주에서 가장 큰 상설시장. 저녁엔 야시장 먹거리.",
+      "note": "야시장은 저녁에 열려요",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-guksu",
+      "name": "고기국수 거리",
+      "region": "제주시내",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 50,
+      "lat": 33.504,
+      "lng": 126.529,
+      "text": "삼성혈 근처 고기국수 가게가 모인 거리.",
+      "note": "",
+      "image": "/img/food-guksu.webp",
+      "image_alt": "수육을 얹은 고기국수"
+    },
+    {
+      "id": "jc-seobudu",
+      "name": "서부두 횟집 거리",
+      "region": "제주시내",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.517,
+      "lng": 126.5225,
+      "text": "제주항 옆 횟집이 줄지어 선 거리.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-market5",
+      "name": "제주시 민속오일장",
+      "region": "제주시내",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.4925,
+      "lng": 126.4765,
+      "text": "끝자리 2·7일에 열리는 제주 최대 오일장.",
+      "note": "2·7로 끝나는 날만 열려요",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-sarabong",
+      "name": "사라봉",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.517,
+      "lng": 126.547,
+      "text": "제주항과 바다 위로 지는 노을 명소.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-arboretum",
+      "name": "한라수목원",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.47,
+      "lng": 126.493,
+      "text": "도심 속 숲길과 계절 꽃. 입장 무료.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-iho",
+      "name": "이호테우해변",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.498,
+      "lng": 126.453,
+      "text": "공항 가까운 해변. 말 모양 등대와 노을, 여름엔 물놀이.",
+      "note": "",
+      "image": "/img/fest-tewoo.webp",
+      "image_alt": "파도가 밀려오는 이호테우해변"
+    },
+    {
+      "id": "jc-dodubong",
+      "name": "도두봉",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.508,
+      "lng": 126.467,
+      "text": "10분이면 오르는 오름. 비행기 이착륙이 한눈에.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-samyang",
+      "name": "삼양 검은모래해변",
+      "region": "제주시내",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "stay": 50,
+      "lat": 33.526,
+      "lng": 126.585,
+      "text": "검은 모래 해변. 여름 모래찜질로 유명해요.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-mokgwana",
+      "name": "제주목 관아·관덕정",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.5135,
+      "lng": 126.5215,
+      "text": "조선시대 제주 관아 터와 관덕정.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "jc-nexon",
+      "name": "넥슨컴퓨터박물관",
+      "region": "제주시내",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 90,
+      "lat": 33.471,
+      "lng": 126.488,
+      "text": "직접 해 보는 게임 박물관. 비 오는 날 좋아요.",
+      "note": "휴관일 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-hamdeok",
+      "name": "함덕해수욕장",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5432,
+      "lng": 126.669,
+      "text": "에메랄드빛 얕은 바다와 서우봉 산책로.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-seoubong",
+      "name": "서우봉",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        3,
+        4
+      ],
+      "stay": 40,
+      "lat": 33.5455,
+      "lng": 126.6785,
+      "text": "봄 유채꽃 너머로 보이는 함덕 바다.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-gimnyeong",
+      "name": "김녕해수욕장",
+      "region": "동부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "stay": 60,
+      "lat": 33.5585,
+      "lng": 126.759,
+      "text": "맑은 바다에서 스노클링·패들보드.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-woljeong",
+      "name": "월정리 해변·카페거리",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경",
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5565,
+      "lng": 126.796,
+      "text": "바다 앞 카페가 줄지어 선 해변.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-sehwa",
+      "name": "세화해변",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.525,
+      "lng": 126.86,
+      "text": "물빛이 고운 작은 해변과 해안도로.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-sehwa5",
+      "name": "세화민속오일장",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 50,
+      "lat": 33.523,
+      "lng": 126.857,
+      "text": "끝자리 5·0일에 열리는 바닷가 오일장.",
+      "note": "5·0으로 끝나는 날만 열려요",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-bijarim",
+      "name": "비자림",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.49,
+      "lng": 126.81,
+      "text": "천년 비자나무 숲길. 한여름에도 서늘해요.",
+      "note": "",
+      "image": "/img/spot-bijarim.webp",
+      "image_alt": "빽빽한 비자나무 숲"
+    },
+    {
+      "id": "e-darangshi",
+      "name": "다랑쉬오름",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.478,
+      "lng": 126.822,
+      "text": "동부 오름의 여왕. 정상 분화구를 한 바퀴.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-abu",
+      "name": "아부오름",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "stay": 40,
+      "lat": 33.453,
+      "lng": 126.766,
+      "text": "완만한 오름. 가을 억새와 둥근 분화구.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-sangum",
+      "name": "산굼부리",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "stay": 50,
+      "lat": 33.434,
+      "lng": 126.69,
+      "text": "분화구를 둘러싼 은빛 억새 평원.",
+      "note": "입장료",
+      "image": "/img/spot-sangum.webp",
+      "image_alt": "산굼부리의 억새 들판"
+    },
+    {
+      "id": "e-saryeoni",
+      "name": "사려니숲길",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stay": 90,
+      "lat": 33.418,
+      "lng": 126.642,
+      "text": "삼나무 숲길 걷기. 비 온 다음 날 특히 좋아요.",
+      "note": "구간 통제 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-ecoland",
+      "name": "에코랜드",
+      "region": "동부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 120,
+      "lat": 33.456,
+      "lng": 126.669,
+      "text": "곶자왈 숲을 달리는 기차 테마파크.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-seongsan",
+      "name": "성산일출봉",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 80,
+      "lat": 33.4585,
+      "lng": 126.9425,
+      "text": "세계자연유산. 이른 아침 일출 산행.",
+      "note": "입장료",
+      "image": "/img/fest-sun.webp",
+      "image_alt": "바다 위로 솟은 성산일출봉"
+    },
+    {
+      "id": "e-gwangchigi",
+      "name": "광치기해변",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        3,
+        4
+      ],
+      "stay": 30,
+      "lat": 33.4495,
+      "lng": 126.9225,
+      "text": "봄 유채꽃과 성산일출봉을 한 장에.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-seopji",
+      "name": "섭지코지",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.4245,
+      "lng": 126.931,
+      "text": "바다로 뻗은 언덕과 등대 산책길.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-udo",
+      "name": "우도",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 240,
+      "lat": 33.5,
+      "lng": 126.954,
+      "text": "성산항에서 배로 15분. 전기자전거로 섬 한 바퀴.",
+      "note": "반나절 · 배 시간·기상 확인",
+      "image": "/img/fest-sora.webp",
+      "image_alt": "푸른 바다에 둘러싸인 우도"
+    },
+    {
+      "id": "e-jongdal",
+      "name": "종달리 수국길",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        6,
+        7
+      ],
+      "stay": 30,
+      "lat": 33.4955,
+      "lng": 126.905,
+      "text": "해안도로를 따라 수국이 피는 길.",
+      "note": "",
+      "image": "/img/fest-suguk.webp",
+      "image_alt": "푸른 수국"
+    },
+    {
+      "id": "e-honinji",
+      "name": "혼인지",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        6
+      ],
+      "stay": 30,
+      "lat": 33.452,
+      "lng": 126.905,
+      "text": "6월 수국이 가득한 고즈넉한 정원.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-borumwat",
+      "name": "보롬왓",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "stay": 60,
+      "lat": 33.398,
+      "lng": 126.733,
+      "text": "계절마다 튤립·메밀꽃이 피는 꽃밭.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-gasiri",
+      "name": "가시리 녹산로",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        3,
+        4
+      ],
+      "stay": 40,
+      "lat": 33.38,
+      "lng": 126.74,
+      "text": "유채꽃과 벚꽃이 함께 피는 꽃길.",
+      "note": "",
+      "image": "/img/fest-yuchae.webp",
+      "image_alt": "노란 유채꽃 들판"
+    },
+    {
+      "id": "e-pony",
+      "name": "조랑말체험공원",
+      "region": "동부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.379,
+      "lng": 126.736,
+      "text": "제주 조랑말 박물관과 승마 체험.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-seongeup",
+      "name": "성읍민속마을",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 50,
+      "lat": 33.387,
+      "lng": 126.801,
+      "text": "초가집과 돌담이 남은 옛 마을.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-pyoseon",
+      "name": "표선해변",
+      "region": "동부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.3265,
+      "lng": 126.838,
+      "text": "썰물 때 드러나는 넓은 백사장.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-carrot",
+      "name": "구좌 당근 카페",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "stay": 40,
+      "lat": 33.525,
+      "lng": 126.85,
+      "text": "제철 구좌 당근으로 만든 주스·케이크.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "e-seongsanfood",
+      "name": "성산포 갈치·고등어 식당가",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.465,
+      "lng": 126.931,
+      "text": "성산항 주변 갈치조림·고등어구이 식당.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-handam",
+      "name": "한담해안산책로",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.464,
+      "lng": 126.31,
+      "text": "애월 바다를 따라 걷는 1km 산책로.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-aewolcafe",
+      "name": "애월 카페거리",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 50,
+      "lat": 33.4625,
+      "lng": 126.3095,
+      "text": "바다를 보며 쉬어 가는 카페 거리.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-gwakji",
+      "name": "곽지해수욕장",
+      "region": "서부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "stay": 60,
+      "lat": 33.4505,
+      "lng": 126.305,
+      "text": "용천수 노천탕이 있는 해변. 여름 물놀이.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-hyeopjae",
+      "name": "협재해수욕장",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.394,
+      "lng": 126.2395,
+      "text": "비양도가 보이는 에메랄드빛 바다.",
+      "note": "",
+      "image": "/img/spot-hyeopjae.webp",
+      "image_alt": "협재해수욕장의 맑은 바다"
+    },
+    {
+      "id": "w-hallimpark",
+      "name": "한림공원",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 90,
+      "lat": 33.3895,
+      "lng": 126.239,
+      "text": "철마다 매화·수국 축제가 열리는 정원.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-biyangdo",
+      "name": "비양도",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 180,
+      "lat": 33.4085,
+      "lng": 126.2275,
+      "text": "한림항에서 배로 15분. 섬 둘레길 한 바퀴.",
+      "note": "배 시간 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-saebyeol",
+      "name": "새별오름",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        3,
+        9,
+        10,
+        11
+      ],
+      "stay": 50,
+      "lat": 33.3665,
+      "lng": 126.357,
+      "text": "가을 억새가 은빛으로 덮는 오름.",
+      "note": "",
+      "image": "/img/spot-oreum.webp",
+      "image_alt": "억새가 덮인 새별오름"
+    },
+    {
+      "id": "w-981",
+      "name": "9.81파크",
+      "region": "서부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 90,
+      "lat": 33.3929,
+      "lng": 126.3666,
+      "text": "무동력 레이싱 카트 테마파크.",
+      "note": "예약 권장",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-arte",
+      "name": "아르떼뮤지엄 제주",
+      "region": "서부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.3965,
+      "lng": 126.345,
+      "text": "대형 미디어아트 전시. 비 오는 날 좋아요.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-osulloc",
+      "name": "오설록 티뮤지엄",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경",
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.306,
+      "lng": 126.2895,
+      "text": "녹차밭 산책과 녹차 디저트.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-camellia",
+      "name": "카멜리아힐",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        6,
+        7
+      ],
+      "stay": 70,
+      "lat": 33.29,
+      "lng": 126.37,
+      "text": "겨울 동백, 여름 수국이 피는 수목원.",
+      "note": "입장료",
+      "image": "/img/spot-camhill.webp",
+      "image_alt": "카멜리아힐 숲속 폭포"
+    },
+    {
+      "id": "w-sanbang",
+      "name": "산방산·용머리해안",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.235,
+      "lng": 126.314,
+      "text": "산방산 아래 파도가 깎은 해안 절벽.",
+      "note": "용머리해안은 물때·파도로 자주 통제",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-songak",
+      "name": "송악산 둘레길",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.2,
+      "lng": 126.29,
+      "text": "마라도·가파도가 보이는 해안 둘레길.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-moseulpo",
+      "name": "모슬포항 방어",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "stay": 60,
+      "lat": 33.216,
+      "lng": 126.251,
+      "text": "겨울 대방어 회 한 접시.",
+      "note": "",
+      "image": "/img/spot-port.webp",
+      "image_alt": "모슬포항의 어선들"
+    },
+    {
+      "id": "w-gapado",
+      "name": "가파도",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        4,
+        5
+      ],
+      "stay": 180,
+      "lat": 33.173,
+      "lng": 126.273,
+      "text": "4월이면 섬 전체가 청보리밭.",
+      "note": "운진항 배 시간 확인",
+      "image": "/img/fest-barley.webp",
+      "image_alt": "초록 청보리밭"
+    },
+    {
+      "id": "w-suwolbong",
+      "name": "수월봉·차귀도",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.2955,
+      "lng": 126.163,
+      "text": "제주 서쪽 끝 해안 절벽과 노을.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-sinchang",
+      "name": "신창 풍차해안",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.346,
+      "lng": 126.173,
+      "text": "바다 위 풍력발전기 사이 산책로.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "w-marado",
+      "name": "마라도",
+      "region": "서부",
+      "concepts": [
+        "꽃·풍경",
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 180,
+      "lat": 33.117,
+      "lng": 126.267,
+      "text": "국토 최남단 섬. 해물짜장 한 그릇.",
+      "note": "배 시간 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-cheonjiyeon",
+      "name": "천지연폭포",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.247,
+      "lng": 126.5545,
+      "text": "숲길 끝 22m 폭포. 저녁 산책도 좋아요.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-jeongbang",
+      "name": "정방폭포",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.2448,
+      "lng": 126.5717,
+      "text": "바다로 바로 떨어지는 폭포.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-oedolgae",
+      "name": "외돌개",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.24,
+      "lng": 126.545,
+      "text": "바다 위 홀로 선 바위와 올레 7코스.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-saeyeon",
+      "name": "새연교·새섬",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.239,
+      "lng": 126.559,
+      "text": "서귀포항 야경 산책 다리.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-olle",
+      "name": "매일올레시장",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.25,
+      "lng": 126.563,
+      "text": "회·흑돼지·귤 디저트가 모인 서귀포 시장.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-ijungseop",
+      "name": "이중섭거리",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.2465,
+      "lng": 126.565,
+      "text": "화가 이중섭이 살던 거리와 미술관.",
+      "note": "미술관 휴관일 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-soesokkak",
+      "name": "쇠소깍",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.252,
+      "lng": 126.623,
+      "text": "민물과 바다가 만나는 계곡. 카약·테우 체험.",
+      "note": "",
+      "image": "/img/spot-sso.webp",
+      "image_alt": "쇠소깍의 푸른 물"
+    },
+    {
+      "id": "s-hueree",
+      "name": "휴애리",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.309,
+      "lng": 126.634,
+      "text": "철마다 매화·수국·핑크뮬리·동백 축제.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-wimi",
+      "name": "위미 동백군락",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "stay": 30,
+      "lat": 33.2765,
+      "lng": 126.668,
+      "text": "붉은 동백 터널 아래 산책.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-hyodon",
+      "name": "효돈 귤 따기 체험",
+      "region": "서귀포시",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [
+        11,
+        12,
+        1
+      ],
+      "stay": 60,
+      "lat": 33.26,
+      "lng": 126.615,
+      "text": "수확철 감귤밭에서 귤 따기.",
+      "note": "농장별 예약",
+      "image": "/img/spot-gyul.webp",
+      "image_alt": "귤이 달린 감귤밭"
+    },
+    {
+      "id": "s-keuneong",
+      "name": "큰엉해안경승지",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.2839,
+      "lng": 126.7215,
+      "text": "해안 절벽 산책로와 숲길.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-jusang",
+      "name": "중문 주상절리대",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.2378,
+      "lng": 126.425,
+      "text": "육각기둥 절벽에 부서지는 파도.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-jungmun",
+      "name": "중문색달해수욕장",
+      "region": "서귀포시",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stay": 90,
+      "lat": 33.2445,
+      "lng": 126.412,
+      "text": "파도가 좋아 서핑 입문하기 좋은 해변.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-cheonjeyeon",
+      "name": "천제연폭포",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.2525,
+      "lng": 126.418,
+      "text": "3단으로 떨어지는 폭포와 선임교.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-eongdeongmul",
+      "name": "엉덩물계곡",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [
+        3
+      ],
+      "stay": 30,
+      "lat": 33.2475,
+      "lng": 126.422,
+      "text": "3월 계곡을 덮는 유채꽃.",
+      "note": "",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-submarine",
+      "name": "서귀포 잠수함",
+      "region": "서귀포시",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 90,
+      "lat": 33.2385,
+      "lng": 126.5605,
+      "text": "문섬 앞바다 산호 숲 잠수함 투어.",
+      "note": "예약·기상 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-yeongsil",
+      "name": "한라산 영실코스",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경",
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 240,
+      "lat": 33.36,
+      "lng": 126.495,
+      "text": "예약 없이 오르는 코스. 윗세오름까지 왕복 약 4시간.",
+      "note": "겨울엔 아이젠 · 입산 통제 확인",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "id": "s-1100",
+      "name": "1100고지 습지",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.357,
+      "lng": 126.463,
+      "text": "눈 온 다음 날 눈꽃, 여름엔 습지 산책.",
+      "note": "",
+      "image": "/img/spot-1100.webp",
+      "image_alt": "서리 내린 1100고지 습지"
+    },
+    {
+      "id": "s-okdom",
+      "name": "서귀포 옥돔구이",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stay": 60,
+      "lat": 33.2495,
+      "lng": 126.5615,
+      "text": "반건조 옥돔을 노릇하게 구운 백반. 부모님 식사로 실패가 없어요.",
+      "note": "",
+      "image": "/img/food-okdom.webp",
+      "image_alt": "노릇하게 구운 옥돔"
+    },
+    {
+      "id": "s-bomok",
+      "name": "보목포구 자리물회",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "stay": 50,
+      "lat": 33.244,
+      "lng": 126.6,
+      "text": "제철 자리돔 물회의 고장.",
+      "note": "",
+      "image": "/img/food-jari.webp",
+      "image_alt": "자리물회"
+    },
+    {
+      "id": "s-galchi",
+      "name": "서귀포 갈치조림",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "stay": 60,
+      "lat": 33.249,
+      "lng": 126.56,
+      "text": "서귀포항 주변 은갈치조림·구이 식당.",
+      "note": "",
+      "image": "/img/food-galchi.webp",
+      "image_alt": "갈치조림"
+    }
+  ]
+}

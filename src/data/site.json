@@ -1,0 +1,298 @@
+{
+  "hero": {
+    "image": "/img/hero.webp",
+    "image_alt": "귤이 노랗게 익은 제주 감귤밭과 돌담 너머 나무들",
+    "headline": "바람이 차가워지면, 귤이 가장 달아요",
+    "keywords": "감귤 · 방어 · 동백"
+  },
+  "report": {
+    "image": "/img/report.webp",
+    "image_alt": "상고대로 하얗게 덮인 한라산 정상 부근",
+    "label": "이번 주 리포트",
+    "week": "11월 셋째 주",
+    "checked": "11.18 확인",
+    "title": "한라산 위쪽, 상고대가 피기 시작했어요",
+    "text": "18일 아침 영하로 떨어지면서 1100고지 위쪽 나뭇가지가 하얗게 얼었어요. 해가 오르면 금방 녹으니 오전 10시 전에 도착하는 게 좋아요.",
+    "link": "https://www.instagram.com/",
+    "link_text": "인스타그램에서 영상으로 보기"
+  },
+  "plan": {
+    "title": "겨울 2박 3일, 서쪽에서 남쪽으로",
+    "lead": "렌터카로 하루 이동 2시간 안쪽. 부모님과 함께여도 무리 없는 동선이에요.",
+    "days": [
+      {
+        "title": "1일차 · 서부",
+        "stops": [
+          {
+            "time": "11:00",
+            "place": "제주공항 도착"
+          },
+          {
+            "time": "13:00",
+            "place": "모슬포항 방어 점심"
+          },
+          {
+            "time": "15:00",
+            "place": "카멜리아힐"
+          },
+          {
+            "time": "17:00",
+            "place": "새별오름 노을"
+          }
+        ]
+      },
+      {
+        "title": "2일차 · 서귀포",
+        "stops": [
+          {
+            "time": "10:00",
+            "place": "감귤밭 귤 따기"
+          },
+          {
+            "time": "12:30",
+            "place": "매일올레시장 점심"
+          },
+          {
+            "time": "14:30",
+            "place": "위미 동백길"
+          },
+          {
+            "time": "16:30",
+            "place": "쇠소깍 산책"
+          }
+        ]
+      },
+      {
+        "title": "3일차 · 한라산 넘어",
+        "stops": [
+          {
+            "time": "09:30",
+            "place": "1100고지 습지"
+          },
+          {
+            "time": "12:00",
+            "place": "제주시 고기국수"
+          },
+          {
+            "time": "14:00",
+            "place": "동문시장 귤 택배"
+          },
+          {
+            "time": "16:00",
+            "place": "제주공항"
+          }
+        ]
+      }
+    ]
+  },
+  "bus": {
+    "label": "부릉제주 버스투어",
+    "title": "운전 없이 겨울 서쪽 하루",
+    "text": "방어 점심 · 동백 수목원 · 오름 노을 →",
+    "link": "https://example.com/",
+    "image": "/img/bus.webp",
+    "image_alt": "넓은 들판 너머로 보이는 새별오름"
+  },
+  "links": {
+    "kakao": "https://pf.kakao.com/",
+    "instagram": "https://www.instagram.com/",
+    "select": "https://example.com/"
+  },
+  "festival_note": "'예정'은 해마다 열리는 시기예요. 가기 전에 공식 페이지를 확인하세요.",
+  "festival_checked": "2026-11-19",
+  "food_note": "가게 이름은 JJ가 직접 먹어 본 곳으로 채워 넣을 자리예요.",
+  "credits": [
+    {
+      "title": "Moseulpo Port 01.jpg",
+      "author": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Moseulpo_Port_01.jpg"
+    },
+    {
+      "title": "Moseulpo Port 02.jpg",
+      "author": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Moseulpo_Port_02.jpg"
+    },
+    {
+      "title": "Seongsan Ilchulbong from the air.jpg",
+      "author": "Korea.net / Korean Culture and Information Service",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg"
+    },
+    {
+      "title": "Winter Hallasan Summit.jpg",
+      "author": "Jaccoob23",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_Hallasan_Summit.jpg"
+    },
+    {
+      "title": "Camellia japonica flower with raindrops in the sun.jpg",
+      "author": "Lucas Libre",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Camellia_japonica_flower_with_raindrops_in_the_sun.jpg"
+    },
+    {
+      "title": "Mandarins - whole and halved.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg"
+    },
+    {
+      "title": "1100고지습지.jpg",
+      "author": "Aleksandr Tsarev",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:1100%EA%B3%A0%EC%A7%80%EC%8A%B5%EC%A7%80.jpg"
+    },
+    {
+      "title": "Sae-Byeol Oreum 2020-11-08.jpg",
+      "author": "PArangSae",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sae-Byeol_Oreum_2020-11-08.jpg"
+    },
+    {
+      "title": "Saebyeol Oreum 01.jpg",
+      "author": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_01.jpg"
+    },
+    {
+      "title": "Soesokkak.jpg",
+      "author": "Flyordie0716",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Soesokkak.jpg"
+    },
+    {
+      "title": "Jejuolle-route-07(4).jpg",
+      "author": "Jeju Olle Foundation",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jejuolle-route-07(4).jpg"
+    },
+    {
+      "title": "Waterfall, Camellia Hill, Jeju (폭포, 제주 카멜리아힐) - panoramio.jpg",
+      "author": "골뱅이",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Waterfall,_Camellia_Hill,_Jeju_(%ED%8F%AD%ED%8F%AC,_%EC%A0%9C%EC%A3%BC_%EC%B9%B4%EB%A9%9C%EB%A6%AC%EC%95%84%ED%9E%90)_-_panoramio.jpg"
+    },
+    {
+      "title": "Bangeo-hoe 1.jpg",
+      "author": "대경라이프",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bangeo-hoe_1.jpg"
+    },
+    {
+      "title": "Gogi-guksu 2024.jpg",
+      "author": "Seefooddiet",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gogi-guksu_2024.jpg"
+    },
+    {
+      "title": "신설오름 몸국.jpg",
+      "author": "공석배",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84_%EB%AA%B8%EA%B5%AD.jpg"
+    },
+    {
+      "title": "Korean cuisine-Jeju Island-Okdom gui-Grilled Tilefish-01.jpg",
+      "author": "by 아침꿀물 at Flickr",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Okdom_gui-Grilled_Tilefish-01.jpg"
+    },
+    {
+      "title": "Korean braised cutlass fish-Galchi jorim-02.jpg",
+      "author": "SEEMS to be at Flickr",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_braised_cutlass_fish-Galchi_jorim-02.jpg"
+    },
+    {
+      "title": "Barley field at Gapa Island.jpg",
+      "author": "Jjw",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barley_field_at_Gapa_Island.jpg"
+    },
+    {
+      "title": "Canola Flowers Jeju Island- 제주도 유채꽃.jpg",
+      "author": "Joycekim77",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg"
+    },
+    {
+      "title": "Hydrangea macrophylla in front of Seongsan Ilchulbong volcano at blue hour in Jeju Island South Korea.jpg",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg"
+    },
+    {
+      "title": "제주들불축제.png",
+      "author": "한국관광공사",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC%EB%93%A4%EB%B6%88%EC%B6%95%EC%A0%9C.png"
+    },
+    {
+      "title": "Iho Tewoo Beach 04.jpg",
+      "author": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Iho_Tewoo_Beach_04.jpg"
+    },
+    {
+      "title": "Jeju Olle Route 18-1.jpg",
+      "author": "Jeju Olle Foundation",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_Olle_Route_18-1.jpg"
+    },
+    {
+      "title": "Korean sesame-infused fern dish.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_sesame-infused_fern_dish.jpg"
+    },
+    {
+      "title": "Udo, Jeju Province, South Korea 07.jpg",
+      "author": "제주영상문화산업진흥원-공공누리 제1유형",
+      "license": "KOGL Type 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_07.jpg"
+    },
+    {
+      "title": "서귀포칠십리시공원 01.jpg",
+      "author": "Grapesurgeon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EA%B7%80%ED%8F%AC%EC%B9%A0%EC%8B%AD%EB%A6%AC%EC%8B%9C%EA%B3%B5%EC%9B%90_01.jpg"
+    },
+    {
+      "title": "Bijarim nutmeg forest jeju korea 1.jpg",
+      "author": "Sgroey",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bijarim_nutmeg_forest_jeju_korea_1.jpg"
+    },
+    {
+      "title": "Jeonbok-mulhoe.jpg",
+      "author": "사람냄새",
+      "license": "CC BY 2.0 kr",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeonbok-mulhoe.jpg"
+    },
+    {
+      "title": "Korean cuisine-Hanchi mulhoe-Sliced raw mitra squid and vegetables in cold and spicy soup-01.jpg",
+      "author": "SEEMS to be at Flickr",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg"
+    },
+    {
+      "title": "Korean cuisine-Jeju-Jari mulhoe-Sliced raw damselfish with spicy sauce-01.jpg",
+      "author": "by Tong-Seob Kim at Flickr from Incheon, South Korea",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg"
+    },
+    {
+      "title": "Silver Grass, Sangumburi, Jeju (억새, 제주 산굼부리) - panoramio.jpg",
+      "author": "골뱅이",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Silver_Grass,_Sangumburi,_Jeju_(%EC%96%B5%EC%83%88,_%EC%A0%9C%EC%A3%BC_%EC%82%B0%EA%B5%BC%EB%B6%80%EB%A6%AC)_-_panoramio.jpg"
+    },
+    {
+      "title": "Hyeopjae Beach Scenery.jpg",
+      "author": "Lcarrion88",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg"
+    }
+  ]
+}

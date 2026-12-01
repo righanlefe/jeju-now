@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "title": "숙소 예약",
+      "text": "연말·축제 기간은 한 달 전에도 빠듯해요.",
+      "lead": 30,
+      "months": [],
+      "review_button": false
+    },
+    {
+      "title": "한라산 탐방 예약",
+      "text": "성판악·관음사 코스는 예약해야 오를 수 있어요.",
+      "lead": 30,
+      "months": [],
+      "review_button": false
+    },
+    {
+      "title": "렌터카 예약",
+      "text": "버스투어로 다닐 날은 빼고 빌리면 비용이 줄어요.",
+      "lead": 21,
+      "months": [],
+      "review_button": false
+    },
+    {
+      "title": "일정 검수 받기",
+      "text": "동선·이동 시간·휴무일을 한 번에 점검해요.",
+      "lead": 7,
+      "months": [],
+      "review_button": true
+    },
+    {
+      "title": "귤 따기 체험 예약",
+      "text": "11~1월에만 해요. 농장마다 예약 방법이 달라요.",
+      "lead": 7,
+      "months": [
+        11,
+        12,
+        1
+      ],
+      "review_button": false
+    },
+    {
+      "title": "식당 휴무일·브레이크타임 확인",
+      "text": "주 1회 쉬는 곳이 많아요. 가려는 곳만 미리 확인.",
+      "lead": 3,
+      "months": [],
+      "review_button": false
+    },
+    {
+      "title": "바람막이·목도리 챙기기",
+      "text": "겨울 제주는 기온보다 바람이 더 차요.",
+      "lead": 1,
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "review_button": false
+    },
+    {
+      "title": "눈길 대비",
+      "text": "1100도로·5·16도로는 눈 오면 통제되거나 체인이 필요해요.",
+      "lead": 1,
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "review_button": false
+    }
+  ]
+}

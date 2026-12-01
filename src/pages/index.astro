@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Spots from '../components/Spots.astro';
+import Foods from '../components/Foods.astro';
+import { data, seasonOf, kstMonth, asset, link } from '../lib/data.js';
+
+const { site } = data;
+const season = seasonOf(kstMonth());
+const spots = data.spots.filter((x) => x.seasons.includes(season));
+const foods = data.foods.filter((x) => x.seasons.includes(season));
+// 날짜가 확정된 축제는 검색엔진용 구조화 데이터로도 내보냄
+const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: f.name,
+  startDate: f.confirmed_start, endDate: f.confirmed_end || f.confirmed_start,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: f.place, address: { '@type': 'PostalAddress', addressRegion: '제주특별자치도', addressCountry: 'KR' } },
+  description: f.line, ...(f.url ? { url: f.url } : {}),
+}));
+---
+<Layout title="지금제주 · 지금 제주에서 할 것" description={`${site.hero.headline}. 이번 달 제주 축제, 지금 가면 좋은 곳과 제철 먹거리.`} page="now">
+  {events.length > 0 && <script slot="head" type="application/ld+json" set:html={JSON.stringify(events)} />}
+  <header class="hero">
+    <img src={asset(site.hero.image)} alt={site.hero.image_alt} fetchpriority="high" width="1600" height="1148" />
+    <div class="copy">
+      <div class="wrap">
+        <span class="when" id="when">{season}</span>
+        <h1>{site.hero.headline}</h1>
+        <span class="kw">{site.hero.keywords}</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec fest wrap" aria-labelledby="h-fest">
+      <div class="head"><h2 id="h-fest">다가오는 축제</h2><span class="aside" id="festCount"></span></div>
+      <div class="rail" id="railNow"></div>
+      <p class="small">{site.festival_checked.replaceAll('-', '.')} 확인 · {site.festival_note}</p>
+    </section>
+
+    <section class="sec now wrap" aria-labelledby="h-now">
+      <div class="head"><h2 id="h-now">이번 주 제주</h2><span class="aside">{site.report.checked}</span></div>
+      <article class="report" aria-labelledby="h-report">
+        <img src={asset(site.report.image)} alt={site.report.image_alt} loading="lazy" width="1200" height="800" />
+        <div>
+          <div class="t"><span>{site.report.label}</span><span>{site.report.week}</span></div>
+          <h3 id="h-report">{site.report.title}</h3>
+          <p>{site.report.text}</p>
+          {site.report.link && <a href={site.report.link} class="small" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{site.report.link_text}</a>}
+        </div>
+      </article>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="h-spots">
+      <div class="head"><h2 id="h-spots">{season}에 가면 좋은 곳</h2><span class="aside" id="spotsCount">{spots.length}곳</span></div>
+      <Spots items={spots} id="spotsNow" />
+    </section>
+
+    <section class="sec food wrap" aria-labelledby="h-food">
+      <div class="head"><h2 id="h-food">{season}에 먹어야 할 것</h2><span class="aside" id="foodCount">{foods.length}가지</span></div>
+      <Foods items={foods} id="foodNow" />
+      {site.food_note && <p class="small">{site.food_note}</p>}
+    </section>
+
+    <section class="sec plan wrap" aria-labelledby="h-plan">
+      <div class="head"><h2 id="h-plan">{site.plan.title}</h2></div>
+      <p class="lead">{site.plan.lead}</p>
+      <div class="days">
+        {site.plan.days.map((d) => (
+          <div class="day"><h3>{d.title}</h3><ol>
+            {d.stops.map((s) => <li><time>{s.time}</time><span>{s.place}</span></li>)}
+          </ol></div>
+        ))}
+      </div>
+      <button class="btn orange" type="button" data-open>내 일정도 검수받기</button>
+      <p class="small">제주GO가 동선·이동 시간·휴무일을 하나씩 확인해 드려요.</p>
+    </section>
+
+    <section class="sec wrap" aria-label="내 여행 페이지로">
+      <a class="go-trip" href={link('/trip/')}>
+        <small>여행 날짜가 정해졌나요?</small>
+        <strong>내 날짜에 열리는 축제, 그때 가볼 곳과 먹을 것</strong>
+        <span>내 여행 페이지 열기 →</span>
+      </a>
+    </section>
+
+    <section class="sec wrap" aria-label={site.bus.label}>
+      <a class="bus" href={site.bus.link} target="_blank" rel="noopener">
+        <img src={asset(site.bus.image)} alt={site.bus.image_alt} loading="lazy" width="1600" height="1000" />
+        <div><small>{site.bus.label}</small><strong>{site.bus.title}</strong><span>{site.bus.text}</span></div>
+      </a>
+    </section>
+  </main>
+</Layout>
