@@ -207,6 +207,7 @@ collections:
             label: 채널 링크
             widget: object
             fields:
+              - { name: jejugo, label: "제주GO 일정 검수 (모든 '검수받기' 버튼)" }
               - { name: kakao, label: 카카오톡 채널 }
               - { name: instagram, label: 인스타그램 }
               - { name: select, label: 제주셀렉트 }

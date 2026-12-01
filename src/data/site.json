@@ -89,12 +89,13 @@
     "label": "부릉제주 버스투어",
     "title": "운전 없이 겨울 서쪽 하루",
     "text": "방어 점심 · 동백 수목원 · 오름 노을 →",
-    "link": "https://example.com/",
+    "link": "https://righanlefe.github.io/VROOMJEJU/?utm_source=jejunow&utm_medium=referral&utm_campaign=bus",
     "image": "/img/bus.webp",
     "image_alt": "넓은 들판 너머로 보이는 새별오름"
   },
   "links": {
-    "kakao": "https://pf.kakao.com/",
+    "jejugo": "https://jejugo.net/?utm_source=jejunow&utm_medium=referral&utm_campaign=review",
+    "kakao": "https://pf.kakao.com/_Kkttn",
     "instagram": "https://www.instagram.com/",
     "select": "https://example.com/"
   },

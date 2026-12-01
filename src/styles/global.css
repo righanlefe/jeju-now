@@ -320,3 +320,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .summary { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .sum-actions { max-width: 520px; }
 }
+
+a.btn { text-decoration: none; }
+.checks a.inline { grid-column: 2; justify-self: start; font-weight: 600; font-size: .875rem; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.review-note { font-size: .875rem; font-weight: 600; color: var(--accent-ink); }

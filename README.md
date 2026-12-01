@@ -3,10 +3,10 @@
 두 페이지로 된 제주 여행 정보 사이트입니다.
 
 - `/` **지금 제주**: 다가오는 축제, 이번 주 리포트, 이 계절 가볼 곳·먹거리, 시즌 일정
-- `/trip/` **내 여행**: 날짜 → 그달 제주·축제 → 컨셉 → 날짜별 지역 → 장소 담기로 하루 5곳 일정 만들기, 공유 링크, 검수 신청 연결, 준비 체크리스트
+- `/trip/` **내 여행**: 날짜 → 그달 제주·축제 → 컨셉 → 날짜별 지역 → 장소 담기로 하루 5곳 일정 만들기, 공유 링크, 제주GO 검수로 연결(일정 자동 복사), 준비 체크리스트
 - `/admin/` **관리자 화면**: 코딩 없이 내용 수정 (Sveltia CMS)
 
-Astro(정적 사이트) + GitHub Pages(호스팅, GitHub Actions로 자동 배포) + Supabase(검수 신청 저장) 구성입니다.
+Astro(정적 사이트) + GitHub Pages(호스팅, GitHub Actions로 자동 배포) 구성입니다. 일정 검수는 제주GO(jejugo.net), 버스투어는 부릉제주 사이트로 연결합니다.
 
 주소: https://righanlefe.github.io/jeju-now/ · 관리자: https://righanlefe.github.io/jeju-now/admin/
 
@@ -24,9 +24,8 @@ src/data/          ← 모든 콘텐츠 (관리자 화면이 이 파일들을 �
 public/img/        ← 사진 (관리자 화면에서 올리면 여기 저장, WebP로 자동 변환)
 public/admin/      ← 관리자 화면 설정 (config.yml)
 src/pages/         ← index.astro(지금 제주), trip.astro(내 여행)
-src/scripts/app.js ← 날짜 계산(축제 D-day, 계절, 내 여행), 날씨(Open-Meteo), 검수 신청 저장(Supabase)
+src/scripts/app.js ← 날짜 계산(축제 D-day, 계절, 내 여행), 날씨(Open-Meteo)
 src/scripts/planner.js ← 일정 만들기(추천 순서, 동선 정렬, 이동 시간 어림, 공유 링크)
-supabase/          ← review_requests 테이블 SQL (방문자는 쓰기만 가능)
 .github/workflows/deploy.yml ← main에 올라오면 빌드·배포, 매일 0시(KST) 다시 빌드
 ```
 
@@ -44,15 +43,11 @@ npm run dev        # http://localhost:4321
 `main` 브랜치에 커밋되면(관리자 화면에서 저장할 때 포함) GitHub Actions가 2~3분 안에 빌드해서 배포합니다.
 진행 상황은 저장소의 **Actions** 탭에서 볼 수 있습니다.
 
-### 검수 신청 저장 켜기 (Supabase)
+### 연결되는 사이트
 
-1. Supabase SQL Editor에서 `supabase/review_requests.sql` 실행
-2. 저장소 Settings → Secrets and variables → Actions → **Variables** 탭에 추가
-   - `PUBLIC_SUPABASE_URL` = `https://<프로젝트>.supabase.co`
-   - `PUBLIC_SUPABASE_ANON_KEY` = Supabase → Settings → API의 **anon public** 키 (공개해도 되는 키. service_role 키는 절대 넣지 마세요)
-3. Actions 탭 → Deploy to GitHub Pages → **Run workflow**
-
-설정 전에는 신청 버튼을 누르면 카카오톡 채널로 안내합니다. 신청 내역은 Supabase 대시보드 → Table Editor → review_requests에서 봅니다.
+- 모든 "검수받기" 버튼 → 제주GO (`site.json`의 `links.jejugo`, 관리자 화면 "채널 링크"에서 수정)
+- 부릉제주 배너 → 부릉제주 (`site.json`의 `bus.link`)
+- 주소 끝의 `utm_source=jejunow`로 제주GO·부릉제주 쪽 GA4에서 이 사이트에서 넘어온 방문을 셀 수 있습니다.
 
 ### 도메인 연결 (예: now.jejugo.net)
 
@@ -98,4 +93,3 @@ npm run dev        # http://localhost:4321
 - 축제 "예정"은 해마다 열리던 시기(`start`/`end`, 월-일)로 계산합니다. 확정 날짜를 넣으면 그 날짜가 우선합니다.
 - `months.json`의 평년 기온은 참고값입니다. 기상청 평년값(1991–2020, 제주시)으로 한 번 맞춰 주세요.
 - 현재 사진은 위키미디어 공용의 자유 라이선스(CC BY·BY-SA)·공공누리 사진이고 출처가 `site.json`에 있습니다. 직접 찍은 사진으로 바꾸면 해당 출처는 지워도 됩니다.
-- 신청 데이터는 6개월 보관이 원칙입니다. SQL 파일 끝의 pg_cron 예시로 자동 삭제할 수 있습니다.

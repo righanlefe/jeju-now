@@ -71,7 +71,7 @@ export function schedule(items) {
   });
 }
 
-export function createPlanner({ places, el, getContext, onOpenReview, store, asset = (p) => p, tripUrl }) {
+export function createPlanner({ places, el, getContext, store, asset = (p) => p, tripUrl }) {
   const byId = Object.fromEntries(places.map((p) => [p.id, p]));
   let state = store.get('jeju-plan') || { concepts: [], days: [], active: 0, nDays: 3, showAll: false };
   state.days = (state.days || []).map((d) => ({ region: d.region || '', ids: (d.ids || []).filter((id) => byId[id]) }));
@@ -266,9 +266,14 @@ export function createPlanner({ places, el, getContext, onOpenReview, store, ass
     } else if (t === el.more) state.showAll = !state.showAll;
     else if (t === el.copyBtn) return copy(asText(), t);
     else if (t === el.shareBtn) return copy(`${tripUrl}?p=${shareParam()}`, t);
-    else if (t === el.reviewBtn) return onOpenReview(asText());
     else return;
     render();
+  });
+  // 제주GO로 넘어가기 전에 일정을 복사해 둠 (링크 이동은 그대로)
+  el.reviewBtn.addEventListener('click', () => {
+    const text = asText();
+    navigator.clipboard?.writeText(text).then(() => { el.reviewNote.hidden = false; })
+      .catch(() => { el.copyBox.hidden = false; el.copyBox.value = text; });
   });
   el.nDays.addEventListener('change', () => { state.nDays = +el.nDays.value; render(); });
 

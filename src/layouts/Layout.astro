@@ -59,28 +59,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </details>
   </footer>
 
-  <div class="sticky hide" id="sticky"><button class="btn" type="button" data-open>내 일정 검수받기</button></div>
-
-  <div class="sheet-bg" id="sheetBg" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="h-sheet">
-      <div class="bar"><h2 id="h-sheet">일정 검수 신청</h2><button type="button" id="close">닫기</button></div>
-      <form id="form" method="post" action="#">
-        <label for="f-name">이름<input id="f-name" name="name" required autocomplete="name" maxlength="40"></label>
-        <label for="f-phone">연락처<input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20"></label>
-        <div class="two">
-          <label for="f-start">출발일<input id="f-start" name="start_date" type="date" required></label>
-          <label for="f-people">인원<input id="f-people" name="people" type="number" min="1" max="99" value="2"></label>
-        </div>
-        <label for="f-plan">지금 짜 둔 일정<textarea id="f-plan" name="plan" rows="4" maxlength="4000" placeholder="링크를 붙이거나 간단히 적어 주세요"></textarea></label>
-        <label class="agree" for="f-agree"><input type="checkbox" id="f-agree" name="agree" required><span>개인정보 수집·이용에 동의합니다. 이름·연락처·일정을 검수 후 6개월간 보관해요.</span></label>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <button class="btn orange" type="submit" id="f-submit">신청하기</button>
-        <p class="done" id="done" hidden></p>
-      </form>
-    </div>
+  <div class="sticky hide" id="sticky">
+    <a class="btn" href={site.links.jejugo} target="_blank" rel="noopener">제주GO에서 내 일정 검수받기 ↗</a>
   </div>
 
-  <script type="application/json" id="site-config" set:html={JSON.stringify({ supabaseUrl: import.meta.env.PUBLIC_SUPABASE_URL || '', supabaseKey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '', kakao: data.site.links.kakao })} />
   <script type="application/json" id="site-data" set:html={JSON.stringify(page === "trip" ? data : { ...data, places: [] })} />
   <script>import "../scripts/app.js";</script>
 </body>

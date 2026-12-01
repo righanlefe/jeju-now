@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { data } from '../lib/data.js';
+const jejugo = data.site.links.jejugo;
 ---
 <Layout title="내 여행 · 지금제주" description="여행 날짜와 컨셉을 고르면 그때 제주에서 볼 곳·먹을 곳을 골라 하루 5곳 일정을 만들어 드려요." page="trip">
   <main>
@@ -69,13 +71,14 @@ import Layout from '../layouts/Layout.astro';
         <div class="head"><h2 id="h-sum">완성된 일정</h2></div>
         <div class="summary" id="summary"></div>
         <div class="sum-actions" id="summaryActions" hidden>
-          <button type="button" class="btn orange" id="reviewBtn">이 일정 검수받기</button>
+          <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
+          <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
           <div class="sum-sub">
             <button type="button" class="btn ghost" id="copyBtn">일정 복사</button>
             <button type="button" class="btn ghost" id="shareBtn">공유 링크 복사</button>
           </div>
           <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
-          <p class="small">휴무일·물때·예약 여부는 바뀔 수 있어요. 제주GO가 동선과 함께 하나씩 확인해 드려요.</p>
+          <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
         </div>
       </section>
     </div>

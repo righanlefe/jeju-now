@@ -3,7 +3,6 @@
 import { createPlanner } from './planner.js';
 
 const DATA = JSON.parse(document.getElementById('site-data').textContent);
-const CONFIG = JSON.parse(document.getElementById('site-config').textContent);
 const BASE = document.body.dataset.base || '';
 const asset = (p) => (p && p.startsWith('/') ? BASE + p : p);
 const $ = (id) => document.getElementById(id);
@@ -193,7 +192,7 @@ if (document.body.dataset.page === 'trip') {
       fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'),
       summary: $('summary'), summaryActions: $('summaryActions'),
-      copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), copyBox: $('copyBox'),
+      copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
     },
     getContext() {
       if (trip) {
@@ -202,10 +201,6 @@ if (document.body.dataset.page === 'trip') {
         return { month: mon(trip.s), days, fromDates: true, start: iso(trip.s), end: iso(trip.e), rangeLabel: `${md(trip.s)}–${md(trip.e)}` };
       }
       return { month: selMonth, days: Array.from({ length: planner.nDays }, () => ({ label: `${selMonth}월` })), fromDates: false, rangeLabel: `${selMonth}월` };
-    },
-    onOpenReview(text) {
-      openSheet();
-      $('f-plan').value = text;
     },
   });
   if (shared) {
@@ -233,7 +228,7 @@ if (document.body.dataset.page === 'trip') {
       const done = checked.has(keyOf(t));
       return `<li class="${done ? 'done' : ''}"><input type="checkbox" id="c-${i}" data-k="${esc(keyOf(t))}" ${done ? 'checked' : ''}>
         <label for="c-${i}"><b>${esc(t.title)}</b><span>${esc(t.text)}</span></label>
-        <span class="due ${cls}">${due}</span>${t.review_button ? '<button type="button" class="inline" data-open>신청하기</button>' : ''}</li>`;
+        <span class="due ${cls}">${due}</span>${t.review_button ? `<a class="inline" href="${esc(DATA.site.links.jejugo)}" target="_blank" rel="noopener">제주GO에서 신청 ↗</a>` : ''}</li>`;
     }).join('');
     const left = list.filter((t) => !checked.has(keyOf(t))).length;
     const nowCount = trip ? list.filter((t) => !checked.has(keyOf(t)) && t.due - TODAY <= 3 * DAY).length : 0;
@@ -301,46 +296,3 @@ addEventListener('scroll', () => {
   else if (y < y0 - 4) sticky.classList.add('hide');
   y0 = y;
 }, { passive: true });
-
-const bg = $('sheetBg'), form = $('form'), done = $('done');
-function openSheet() {
-  bg.hidden = false;
-  const saved = store.get('jeju-trip');
-  if (saved?.s && !$('f-start').value) $('f-start').value = saved.s;
-  $('f-name').focus();
-}
-document.addEventListener('click', (e) => { if (e.target.closest('[data-open]')) openSheet(); });
-const close = () => { bg.hidden = true; };
-$('close').addEventListener('click', close);
-bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = $('f-submit');
-  const f = Object.fromEntries(new FormData(form));
-  if (f.website) return;                                   // 스팸 봇용 숨김 칸
-  const name = String(f.name || '').trim().slice(0, 40), phone = String(f.phone || '').trim().slice(0, 20);
-  const show = (msg) => { done.textContent = msg; done.hidden = false; };
-  if (!name || !phone || !f.start_date) return show('이름, 연락처, 출발일을 적어 주세요.');
-  if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) return show('연락처를 숫자로 적어 주세요.');
-  if (!form.agree.checked) return show('개인정보 수집·이용에 동의해 주세요.');
-  if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) return show(`지금은 온라인 접수를 준비 중이에요. 카카오톡 채널로 일정을 보내 주세요: ${CONFIG.kakao}`);
-  btn.disabled = true; btn.textContent = '보내는 중…';
-  try {
-    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/review_requests`, {
-      method: 'POST',
-      headers: { apikey: CONFIG.supabaseKey, authorization: `Bearer ${CONFIG.supabaseKey}`, 'content-type': 'application/json', prefer: 'return=minimal' },
-      body: JSON.stringify({
-        name, phone, start_date: f.start_date, people: Math.min(99, Math.max(1, parseInt(f.people, 10) || 1)),
-        plan: String(f.plan || '').slice(0, 4000), consent_at: new Date().toISOString(), source: location.pathname,
-      }),
-    });
-    if (!r.ok) throw new Error();
-    show('접수됐어요. 하루 안에 카카오톡이나 문자로 연락드릴게요.');
-    form.reset();
-  } catch {
-    show('접수하지 못했어요. 잠시 후 다시 시도하거나 카카오톡 채널로 보내 주세요.');
-  } finally {
-    btn.disabled = false; btn.textContent = '신청하기';
-  }
-});
