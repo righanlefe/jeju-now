@@ -1,6 +1,6 @@
 // 날짜에 따라 바뀌는 부분(축제 D-day, 계절, 내 여행)은 방문자 브라우저에서 계산한다.
 // 콘텐츠는 src/data/*.json → Layout이 #site-data 로 넣어 준다.
-import { createPlanner } from './planner.js';
+import { createPlanner, STAYS } from './planner.js';
 
 const DATA = JSON.parse(document.getElementById('site-data').textContent);
 const BASE = document.body.dataset.base || '';
@@ -181,6 +181,7 @@ if (document.body.dataset.page === 'trip') {
   }
 
   // 일정 만들기
+  $('stay').innerHTML = STAYS.map((x) => `<option value="${x.key}">${esc(x.name)}</option>`).join('');
   const planner = createPlanner({
     places: DATA.places,
     store,
@@ -188,6 +189,8 @@ if (document.body.dataset.page === 'trip') {
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
       root: $('planner'), concepts: $('concepts'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'),
+      arrive: $('arrive'), depart: $('depart'), stay: $('stay'), indoor: $('indoorOnly'), planAllBtn: $('planAllBtn'), undo: $('undoBtn'),
+      bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'), summaryTitle: $('h-sum'),
       dayTabs: $('dayTabs'), regions: $('regions'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'),
@@ -197,7 +200,7 @@ if (document.body.dataset.page === 'trip') {
     getContext() {
       if (trip) {
         const days = [];
-        for (let t = trip.s; t <= trip.e; t += DAY) days.push({ label: dlabel(t) });
+        for (let t = trip.s; t <= trip.e; t += DAY) days.push({ label: dlabel(t), date: t });
         return { month: mon(trip.s), days, fromDates: true, start: iso(trip.s), end: iso(trip.e), rangeLabel: `${md(trip.s)}–${md(trip.e)}` };
       }
       return { month: selMonth, days: Array.from({ length: planner.nDays }, () => ({ label: `${selMonth}월` })), fromDates: false, rangeLabel: `${selMonth}월` };
@@ -241,10 +244,23 @@ if (document.body.dataset.page === 'trip') {
     }));
   }
 
+  let calOpen = false;
+  function renderFold() {
+    const m = trip ? mon(trip.s) : selMonth, M = MONTH[m];
+    $('calFold').hidden = !trip;
+    $('calBody').hidden = !!trip && !calOpen;
+    $('calToggle').setAttribute('aria-expanded', String(!trip || calOpen));
+    $('calToggle').textContent = calOpen ? '접기' : '자세히';
+    const fc = $('railTrip').querySelectorAll('.f').length;
+    $('calSummary').textContent = `${M.view} · ${M.food} · 평년 ${Math.round(M.lo)}°/${Math.round(M.hi)}° · 여행 기간 축제 ${fc}개`;
+  }
+  $('calToggle').addEventListener('click', () => { calOpen = !calOpen; renderFold(); });
+
   const renderAll = () => {
     trip = readTrip();
     renderTripHead();
     showMonth(trip ? mon(trip.s) : selMonth);
+    renderFold();
     planner.render(); renderChecks();
   };
   const onDate = () => {

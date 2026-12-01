@@ -324,3 +324,42 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a.btn { text-decoration: none; }
 .checks a.inline { grid-column: 2; justify-self: start; font-weight: 600; font-size: .875rem; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .review-note { font-size: .875rem; font-weight: 600; color: var(--accent-ink); }
+
+/* ── 일정 만들기 v2 ── */
+.cal-fold { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+.cal-fold p { font-size: .9375rem; line-height: 1.5; min-width: 0; }
+.cal-fold button { flex: none; font: inherit; font-size: .875rem; font-weight: 600; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+#calBody[hidden] { display: none; }
+#calFold:not([hidden]) + #calBody { margin-top: 18px; }
+
+.pl-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.pl-opts label { display: grid; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--sub); min-width: 0; }
+.pl-opts select, .pl-act select { font: inherit; font-size: .9375rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 1px solid transparent; border-radius: 8px; padding: 10px; width: 100%; min-width: 0; }
+.plan-all { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; margin-top: 18px; }
+.plan-all .small { grid-column: 1 / -1; }
+.plan-all .btn.ghost { padding-inline: 18px; }
+.indoor { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.indoor input { width: 18px; height: 18px; accent-color: var(--fg); }
+
+.plan-list li.pl-start, .plan-list li.pl-end, .plan-list li.pl-move-row { display: block; border-bottom: 0; padding-block: 4px; }
+.plan-list li.pl-start span, .plan-list li.pl-end span { font-size: .8125rem; font-weight: 600; color: var(--sub); }
+.plan-list li.pl-start { padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.plan-list li.pl-end { padding-top: 10px; border-top: 1px solid var(--rule); }
+.plan-list li.pl-move-row .pl-move { padding-left: calc(3.2em + 10px); }
+.plan-list li.meal { background: var(--bg); border-radius: 6px; padding-inline: 8px; margin-inline: -8px; border-bottom: 0; }
+.meal-tag { display: inline-block; font-size: .6875rem; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+.pl-act select { width: 34px; height: 30px; padding: 0; text-align: center; font-size: .8125rem; background: var(--bg); border-radius: 6px; appearance: none; cursor: pointer; }
+.meal-btns { display: grid; gap: 4px; align-self: center; }
+.meal-btns .add { padding: 6px 10px; }
+
+.plan-bar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 10px max(20px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); background: var(--fg); color: var(--bg); }
+.plan-bar[hidden] { display: none; }
+.plan-bar-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plan-bar-in span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.plan-bar-in button { font: inherit; font-weight: 700; font-size: .9375rem; padding: 9px 16px; border-radius: 8px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+body[data-page="trip"] footer { padding-bottom: 96px; }
+
+@media (max-width: 560px) {
+  .pl-opts { grid-template-columns: 1fr 1fr; }
+  .pl-opts label:last-child { grid-column: 1 / -1; }
+}

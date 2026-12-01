@@ -62,7 +62,7 @@ collections:
               - { name: id, label: "고유 이름 (영문, 바꾸지 마세요 — 공유 링크에 쓰임)", pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·-만'] }
               - { name: name, label: 장소 이름 }
               - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
-              - { name: concepts, label: 컨셉, widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리] }
+              - { name: concepts, label: "컨셉 (먹거리만 고르면 점심·저녁 칸에 들어감)", widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리] }
               - name: months
                 label: 좋은 달 (비우면 일 년 내내)
                 widget: select
@@ -74,6 +74,14 @@ collections:
               - { name: lng, label: "경도 (예: 126.6900)", widget: number, value_type: float }
               - { name: text, label: 한 줄 설명 }
               - { name: note, label: "주의 (예: 예약 필요, 화요일 휴무)", required: false }
+              - { name: indoor, label: "실내 (비 오는 날 추천)", widget: boolean, default: false }
+              - { name: ferry, label: "배를 타는 곳 (오전 권장 경고)", widget: boolean, default: false }
+              - name: market_days
+                label: "오일장 끝자리 날짜 (예: 2, 7)"
+                widget: select
+                multiple: true
+                required: false
+                options: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
               - { name: image, label: 사진 (정사각형), widget: image, required: false }
               - { name: image_alt, label: 사진 설명, required: false }
 

@@ -25,10 +25,16 @@ const jejugo = data.site.links.jejugo;
     <!-- 2. 그달 제주 -->
     <section class="sec cal wrap" aria-labelledby="h-cal">
       <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
-      <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
-      <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
-      <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
-      <div class="rail" id="railTrip"></div>
+      <div class="cal-fold" id="calFold" hidden>
+        <p id="calSummary"></p>
+        <button type="button" id="calToggle" aria-expanded="false" aria-controls="calBody">자세히</button>
+      </div>
+      <div id="calBody">
+        <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+        <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
+        <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
+        <div class="rail" id="railTrip"></div>
+      </div>
     </section>
 
     <!-- 3~5. 일정 만들기 -->
@@ -36,10 +42,20 @@ const jejugo = data.site.links.jejugo;
       <section class="sec wrap" aria-labelledby="h-concept">
         <div class="head"><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">여러 개 골라도 돼요</span></div>
         <div class="chips" id="concepts"></div>
+        <div class="pl-opts">
+          <label for="arrive">첫날 제주 도착<select id="arrive"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
+          <label for="depart">마지막 날 제주 출발<select id="depart"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00" selected>19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
+          <label for="stay">숙소 근처<select id="stay"></select></label>
+        </div>
+        <div class="plan-all">
+          <button type="button" class="btn orange" id="planAllBtn">추천 일정 한 번에 만들기</button>
+          <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
+          <p class="small">날짜마다 지역을 나눠 하루 5곳과 점심을 채워 드려요. 만든 뒤에 빼고 바꾸면 돼요.</p>
+        </div>
       </section>
 
       <section class="sec wrap pl" aria-labelledby="h-plan">
-        <div class="head"><h2 id="h-plan">하루씩 일정 짜기</h2>
+        <div class="head"><h2 id="h-plan">하루씩 다듬기</h2>
           <label class="ndays" id="nDaysWrap" for="nDays">
             <select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select>
           </label>
@@ -47,6 +63,7 @@ const jejugo = data.site.links.jejugo;
         <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
         <p class="step">이 날 둘러볼 지역</p>
         <div class="chips sm" id="regions"></div>
+        <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 오는 날 · 실내 장소만 보기</label>
         <div class="pl-grid">
           <div class="pl-day">
             <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
@@ -57,7 +74,7 @@ const jejugo = data.site.links.jejugo;
               <button type="button" id="sortBtn">동선대로 정렬</button>
               <button type="button" id="clearBtn">비우기</button>
             </div>
-            <p class="small">09:30 출발 기준. 이동 시간은 거리로 어림한 값이에요.</p>
+            <p class="small">첫날은 도착 1시간 뒤, 다른 날은 09:30 출발. 이동 시간은 거리로 어림한 값이에요.</p>
           </div>
           <div class="pl-recs">
             <div class="pl-day-head"><b id="recTitle">추천</b><span id="recCount"></span></div>
@@ -81,6 +98,9 @@ const jejugo = data.site.links.jejugo;
           <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
         </div>
       </section>
+      <div class="plan-bar" id="planBar" hidden>
+        <div class="plan-bar-in"><span id="planBarText"></span><button type="button" id="planBarBtn">일정 보기</button></div>
+      </div>
     </div>
 
     <!-- 6. 준비 체크리스트 -->

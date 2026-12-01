@@ -14,7 +14,29 @@
       "text": "공항에서 10분. 용머리를 닮은 바위와 해안 산책로.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "jc-yongyeon",
+      "name": "용연구름다리",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 20,
+      "lat": 33.5157,
+      "lng": 126.5108,
+      "text": "용두암 옆 계곡 위 다리. 밤 조명이 예뻐요.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-dongmun",
@@ -30,7 +52,10 @@
       "text": "제주에서 가장 큰 상설시장. 저녁엔 야시장 먹거리.",
       "note": "야시장은 저녁에 열려요",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-guksu",
@@ -46,7 +71,10 @@
       "text": "삼성혈 근처 고기국수 가게가 모인 거리.",
       "note": "",
       "image": "/img/food-guksu.webp",
-      "image_alt": "수육을 얹은 고기국수"
+      "image_alt": "수육을 얹은 고기국수",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-seobudu",
@@ -62,7 +90,10 @@
       "text": "제주항 옆 횟집이 줄지어 선 거리.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-market5",
@@ -78,7 +109,13 @@
       "text": "끝자리 2·7일에 열리는 제주 최대 오일장.",
       "note": "2·7로 끝나는 날만 열려요",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [
+        2,
+        7
+      ]
     },
     {
       "id": "jc-sarabong",
@@ -94,7 +131,10 @@
       "text": "제주항과 바다 위로 지는 노을 명소.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-arboretum",
@@ -110,7 +150,10 @@
       "text": "도심 속 숲길과 계절 꽃. 입장 무료.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-iho",
@@ -127,7 +170,10 @@
       "text": "공항 가까운 해변. 말 모양 등대와 노을, 여름엔 물놀이.",
       "note": "",
       "image": "/img/fest-tewoo.webp",
-      "image_alt": "파도가 밀려오는 이호테우해변"
+      "image_alt": "파도가 밀려오는 이호테우해변",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-dodubong",
@@ -143,7 +189,29 @@
       "text": "10분이면 오르는 오름. 비행기 이착륙이 한눈에.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "jc-rainbow",
+      "name": "도두 무지개해안도로",
+      "region": "제주시내",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 30,
+      "lat": 33.511,
+      "lng": 126.472,
+      "text": "알록달록 방호벽이 이어진 해안도로 사진 명소.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-samyang",
@@ -164,7 +232,10 @@
       "text": "검은 모래 해변. 여름 모래찜질로 유명해요.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-mokgwana",
@@ -180,7 +251,10 @@
       "text": "조선시대 제주 관아 터와 관덕정.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "jc-nexon",
@@ -196,7 +270,67 @@
       "text": "직접 해 보는 게임 박물관. 비 오는 날 좋아요.",
       "note": "휴관일 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "jc-museum",
+      "name": "제주도립미술관",
+      "region": "제주시내",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.4523,
+      "lng": 126.4892,
+      "text": "1100도로 입구의 미술관. 비 오는 날 좋아요.",
+      "note": "휴관일 확인",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "jc-folk",
+      "name": "제주민속자연사박물관",
+      "region": "제주시내",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5068,
+      "lng": 126.5313,
+      "text": "제주의 화산·해녀·옛 생활을 한 번에.",
+      "note": "휴관일 확인",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "jc-arario",
+      "name": "아라리오뮤지엄 탑동시네마",
+      "region": "제주시내",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5168,
+      "lng": 126.5212,
+      "text": "옛 극장을 고친 현대미술관.",
+      "note": "휴관일 확인",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-hamdeok",
@@ -213,7 +347,10 @@
       "text": "에메랄드빛 얕은 바다와 서우봉 산책로.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-seoubong",
@@ -232,7 +369,10 @@
       "text": "봄 유채꽃 너머로 보이는 함덕 바다.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-gimnyeong",
@@ -253,7 +393,10 @@
       "text": "맑은 바다에서 스노클링·패들보드.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-woljeong",
@@ -270,7 +413,10 @@
       "text": "바다 앞 카페가 줄지어 선 해변.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-sehwa",
@@ -286,7 +432,10 @@
       "text": "물빛이 고운 작은 해변과 해안도로.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-sehwa5",
@@ -302,7 +451,32 @@
       "text": "끝자리 5·0일에 열리는 바닷가 오일장.",
       "note": "5·0으로 끝나는 날만 열려요",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": "e-haenyeo",
+      "name": "제주해녀박물관",
+      "region": "동부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.5225,
+      "lng": 126.863,
+      "text": "해녀의 삶과 물질 도구를 보는 박물관.",
+      "note": "휴관일 확인",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-bijarim",
@@ -318,7 +492,10 @@
       "text": "천년 비자나무 숲길. 한여름에도 서늘해요.",
       "note": "",
       "image": "/img/spot-bijarim.webp",
-      "image_alt": "빽빽한 비자나무 숲"
+      "image_alt": "빽빽한 비자나무 숲",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-darangshi",
@@ -335,7 +512,10 @@
       "text": "동부 오름의 여왕. 정상 분화구를 한 바퀴.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-abu",
@@ -355,7 +535,10 @@
       "text": "완만한 오름. 가을 억새와 둥근 분화구.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-sangum",
@@ -375,7 +558,10 @@
       "text": "분화구를 둘러싼 은빛 억새 평원.",
       "note": "입장료",
       "image": "/img/spot-sangum.webp",
-      "image_alt": "산굼부리의 억새 들판"
+      "image_alt": "산굼부리의 억새 들판",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-saryeoni",
@@ -398,7 +584,10 @@
       "text": "삼나무 숲길 걷기. 비 온 다음 날 특히 좋아요.",
       "note": "구간 통제 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-ecoland",
@@ -414,7 +603,10 @@
       "text": "곶자왈 숲을 달리는 기차 테마파크.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-seongsan",
@@ -430,7 +622,10 @@
       "text": "세계자연유산. 이른 아침 일출 산행.",
       "note": "입장료",
       "image": "/img/fest-sun.webp",
-      "image_alt": "바다 위로 솟은 성산일출봉"
+      "image_alt": "바다 위로 솟은 성산일출봉",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-gwangchigi",
@@ -449,7 +644,10 @@
       "text": "봄 유채꽃과 성산일출봉을 한 장에.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-seopji",
@@ -465,7 +663,10 @@
       "text": "바다로 뻗은 언덕과 등대 산책길.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-udo",
@@ -482,7 +683,10 @@
       "text": "성산항에서 배로 15분. 전기자전거로 섬 한 바퀴.",
       "note": "반나절 · 배 시간·기상 확인",
       "image": "/img/fest-sora.webp",
-      "image_alt": "푸른 바다에 둘러싸인 우도"
+      "image_alt": "푸른 바다에 둘러싸인 우도",
+      "indoor": false,
+      "ferry": true,
+      "market_days": []
     },
     {
       "id": "e-jongdal",
@@ -501,7 +705,10 @@
       "text": "해안도로를 따라 수국이 피는 길.",
       "note": "",
       "image": "/img/fest-suguk.webp",
-      "image_alt": "푸른 수국"
+      "image_alt": "푸른 수국",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-honinji",
@@ -519,7 +726,10 @@
       "text": "6월 수국이 가득한 고즈넉한 정원.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-borumwat",
@@ -541,7 +751,10 @@
       "text": "계절마다 튤립·메밀꽃이 피는 꽃밭.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-gasiri",
@@ -560,7 +773,10 @@
       "text": "유채꽃과 벚꽃이 함께 피는 꽃길.",
       "note": "",
       "image": "/img/fest-yuchae.webp",
-      "image_alt": "노란 유채꽃 들판"
+      "image_alt": "노란 유채꽃 들판",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-pony",
@@ -576,7 +792,10 @@
       "text": "제주 조랑말 박물관과 승마 체험.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-seongeup",
@@ -592,7 +811,10 @@
       "text": "초가집과 돌담이 남은 옛 마을.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-pyoseon",
@@ -608,7 +830,10 @@
       "text": "썰물 때 드러나는 넓은 백사장.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-carrot",
@@ -629,7 +854,10 @@
       "text": "제철 구좌 당근으로 만든 주스·케이크.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "e-seongsanfood",
@@ -645,7 +873,10 @@
       "text": "성산항 주변 갈치조림·고등어구이 식당.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-handam",
@@ -661,7 +892,10 @@
       "text": "애월 바다를 따라 걷는 1km 산책로.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-aewolcafe",
@@ -677,7 +911,10 @@
       "text": "바다를 보며 쉬어 가는 카페 거리.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-gwakji",
@@ -698,7 +935,10 @@
       "text": "용천수 노천탕이 있는 해변. 여름 물놀이.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-hyeopjae",
@@ -715,7 +955,10 @@
       "text": "비양도가 보이는 에메랄드빛 바다.",
       "note": "",
       "image": "/img/spot-hyeopjae.webp",
-      "image_alt": "협재해수욕장의 맑은 바다"
+      "image_alt": "협재해수욕장의 맑은 바다",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-hallimpark",
@@ -731,7 +974,10 @@
       "text": "철마다 매화·수국 축제가 열리는 정원.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-biyangdo",
@@ -748,7 +994,10 @@
       "text": "한림항에서 배로 15분. 섬 둘레길 한 바퀴.",
       "note": "배 시간 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": true,
+      "market_days": []
     },
     {
       "id": "w-saebyeol",
@@ -769,7 +1018,10 @@
       "text": "가을 억새가 은빛으로 덮는 오름.",
       "note": "",
       "image": "/img/spot-oreum.webp",
-      "image_alt": "억새가 덮인 새별오름"
+      "image_alt": "억새가 덮인 새별오름",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-981",
@@ -785,7 +1037,10 @@
       "text": "무동력 레이싱 카트 테마파크.",
       "note": "예약 권장",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-arte",
@@ -801,7 +1056,29 @@
       "text": "대형 미디어아트 전시. 비 오는 날 좋아요.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "w-bonte",
+      "name": "본태박물관",
+      "region": "서부",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 70,
+      "lat": 33.304,
+      "lng": 126.3925,
+      "text": "안도 다다오 건축과 전통 공예 전시.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-osulloc",
@@ -818,7 +1095,10 @@
       "text": "녹차밭 산책과 녹차 디저트.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-camellia",
@@ -841,7 +1121,10 @@
       "text": "겨울 동백, 여름 수국이 피는 수목원.",
       "note": "입장료",
       "image": "/img/spot-camhill.webp",
-      "image_alt": "카멜리아힐 숲속 폭포"
+      "image_alt": "카멜리아힐 숲속 폭포",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-sanbang",
@@ -857,7 +1140,10 @@
       "text": "산방산 아래 파도가 깎은 해안 절벽.",
       "note": "용머리해안은 물때·파도로 자주 통제",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-songak",
@@ -873,7 +1159,10 @@
       "text": "마라도·가파도가 보이는 해안 둘레길.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-moseulpo",
@@ -894,7 +1183,10 @@
       "text": "겨울 대방어 회 한 접시.",
       "note": "",
       "image": "/img/spot-port.webp",
-      "image_alt": "모슬포항의 어선들"
+      "image_alt": "모슬포항의 어선들",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-gapado",
@@ -913,7 +1205,10 @@
       "text": "4월이면 섬 전체가 청보리밭.",
       "note": "운진항 배 시간 확인",
       "image": "/img/fest-barley.webp",
-      "image_alt": "초록 청보리밭"
+      "image_alt": "초록 청보리밭",
+      "indoor": false,
+      "ferry": true,
+      "market_days": []
     },
     {
       "id": "w-suwolbong",
@@ -929,7 +1224,10 @@
       "text": "제주 서쪽 끝 해안 절벽과 노을.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-sinchang",
@@ -945,7 +1243,10 @@
       "text": "바다 위 풍력발전기 사이 산책로.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "w-marado",
@@ -962,7 +1263,10 @@
       "text": "국토 최남단 섬. 해물짜장 한 그릇.",
       "note": "배 시간 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": true,
+      "market_days": []
     },
     {
       "id": "s-cheonjiyeon",
@@ -978,7 +1282,10 @@
       "text": "숲길 끝 22m 폭포. 저녁 산책도 좋아요.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-jeongbang",
@@ -994,7 +1301,10 @@
       "text": "바다로 바로 떨어지는 폭포.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-oedolgae",
@@ -1010,7 +1320,10 @@
       "text": "바다 위 홀로 선 바위와 올레 7코스.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-saeyeon",
@@ -1026,7 +1339,10 @@
       "text": "서귀포항 야경 산책 다리.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-olle",
@@ -1042,7 +1358,10 @@
       "text": "회·흑돼지·귤 디저트가 모인 서귀포 시장.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-ijungseop",
@@ -1058,7 +1377,10 @@
       "text": "화가 이중섭이 살던 거리와 미술관.",
       "note": "미술관 휴관일 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-soesokkak",
@@ -1075,7 +1397,10 @@
       "text": "민물과 바다가 만나는 계곡. 카약·테우 체험.",
       "note": "",
       "image": "/img/spot-sso.webp",
-      "image_alt": "쇠소깍의 푸른 물"
+      "image_alt": "쇠소깍의 푸른 물",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-hueree",
@@ -1091,7 +1416,10 @@
       "text": "철마다 매화·수국·핑크뮬리·동백 축제.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-wimi",
@@ -1111,7 +1439,10 @@
       "text": "붉은 동백 터널 아래 산책.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-hyodon",
@@ -1131,7 +1462,10 @@
       "text": "수확철 감귤밭에서 귤 따기.",
       "note": "농장별 예약",
       "image": "/img/spot-gyul.webp",
-      "image_alt": "귤이 달린 감귤밭"
+      "image_alt": "귤이 달린 감귤밭",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-keuneong",
@@ -1147,7 +1481,10 @@
       "text": "해안 절벽 산책로와 숲길.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-jusang",
@@ -1163,7 +1500,10 @@
       "text": "육각기둥 절벽에 부서지는 파도.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-jungmun",
@@ -1186,7 +1526,29 @@
       "text": "파도가 좋아 서핑 입문하기 좋은 해변.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "s-teddy",
+      "name": "테디베어뮤지엄",
+      "region": "서귀포시",
+      "concepts": [
+        "액티비티"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.2485,
+      "lng": 126.4125,
+      "text": "아이와 함께 보기 좋은 곰인형 박물관.",
+      "note": "입장료",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-cheonjeyeon",
@@ -1202,7 +1564,29 @@
       "text": "3단으로 떨어지는 폭포와 선임교.",
       "note": "입장료",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
+    },
+    {
+      "id": "s-yakcheon",
+      "name": "약천사",
+      "region": "서귀포시",
+      "concepts": [
+        "꽃·풍경"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.247,
+      "lng": 126.456,
+      "text": "바다가 보이는 큰 절. 조용한 산책.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-eongdeongmul",
@@ -1220,7 +1604,10 @@
       "text": "3월 계곡을 덮는 유채꽃.",
       "note": "",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-submarine",
@@ -1236,7 +1623,10 @@
       "text": "문섬 앞바다 산호 숲 잠수함 투어.",
       "note": "예약·기상 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-yeongsil",
@@ -1253,7 +1643,10 @@
       "text": "예약 없이 오르는 코스. 윗세오름까지 왕복 약 4시간.",
       "note": "겨울엔 아이젠 · 입산 통제 확인",
       "image": "",
-      "image_alt": ""
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-1100",
@@ -1269,7 +1662,10 @@
       "text": "눈 온 다음 날 눈꽃, 여름엔 습지 산책.",
       "note": "",
       "image": "/img/spot-1100.webp",
-      "image_alt": "서리 내린 1100고지 습지"
+      "image_alt": "서리 내린 1100고지 습지",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-okdom",
@@ -1292,7 +1688,10 @@
       "text": "반건조 옥돔을 노릇하게 구운 백반. 부모님 식사로 실패가 없어요.",
       "note": "",
       "image": "/img/food-okdom.webp",
-      "image_alt": "노릇하게 구운 옥돔"
+      "image_alt": "노릇하게 구운 옥돔",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-bomok",
@@ -1313,7 +1712,10 @@
       "text": "제철 자리돔 물회의 고장.",
       "note": "",
       "image": "/img/food-jari.webp",
-      "image_alt": "자리물회"
+      "image_alt": "자리물회",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     },
     {
       "id": "s-galchi",
@@ -1334,7 +1736,10 @@
       "text": "서귀포항 주변 은갈치조림·구이 식당.",
       "note": "",
       "image": "/img/food-galchi.webp",
-      "image_alt": "갈치조림"
+      "image_alt": "갈치조림",
+      "indoor": false,
+      "ferry": false,
+      "market_days": []
     }
   ]
 }
