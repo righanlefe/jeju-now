@@ -1,0 +1,47 @@
+{
+  "id": "s-okdom",
+  "name": "서귀포 옥돔구이",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stay": 60,
+  "lat": 33.2495,
+  "lng": 126.5615,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "반건조 옥돔을 노릇하게 구운 백반. 부모님 식사로 실패가 없어요.",
+  "note": "",
+  "image": "/img/food-okdom.webp",
+  "image_alt": "노릇하게 구운 옥돔",
+  "checked": "",
+  "order": 94
+}

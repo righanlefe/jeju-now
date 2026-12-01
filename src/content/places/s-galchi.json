@@ -1,0 +1,45 @@
+{
+  "id": "s-galchi",
+  "name": "서귀포 갈치조림",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "stay": 60,
+  "lat": 33.249,
+  "lng": 126.56,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "서귀포항 주변 은갈치조림·구이 식당.",
+  "note": "",
+  "image": "/img/food-galchi.webp",
+  "image_alt": "갈치조림",
+  "checked": "",
+  "order": 96
+}

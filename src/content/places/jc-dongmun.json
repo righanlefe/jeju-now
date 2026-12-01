@@ -1,0 +1,40 @@
+{
+  "id": "jc-dongmun",
+  "name": "동문재래시장",
+  "active": true,
+  "region": "제주시내",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.5122,
+  "lng": 126.5268,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "제주에서 가장 큰 상설시장. 저녁엔 야시장 먹거리.",
+  "note": "야시장은 저녁에 열려요",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 2
+}

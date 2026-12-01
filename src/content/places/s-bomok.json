@@ -1,0 +1,45 @@
+{
+  "id": "s-bomok",
+  "name": "보목포구 자리물회",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "stay": 50,
+  "lat": 33.244,
+  "lng": 126.6,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "제철 자리돔 물회의 고장.",
+  "note": "",
+  "image": "/img/food-jari.webp",
+  "image_alt": "자리물회",
+  "checked": "",
+  "order": 95
+}

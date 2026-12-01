@@ -1,0 +1,41 @@
+{
+  "id": "w-marado",
+  "name": "마라도",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 180,
+  "lat": 33.117,
+  "lng": 126.267,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "국토 최남단 섬. 해물짜장 한 그릇.",
+  "note": "배 시간 확인",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 70
+}

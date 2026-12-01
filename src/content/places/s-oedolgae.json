@@ -1,0 +1,40 @@
+{
+  "id": "s-oedolgae",
+  "name": "외돌개",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.24,
+  "lng": 126.545,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "바다 위 홀로 선 바위와 올레 7코스.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 73
+}

@@ -1,0 +1,40 @@
+{
+  "id": "s-submarine",
+  "name": "서귀포 잠수함",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 90,
+  "lat": 33.2385,
+  "lng": 126.5605,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": true,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "문섬 앞바다 산호 숲 잠수함 투어.",
+  "note": "기상 확인",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 91
+}

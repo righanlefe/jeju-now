@@ -1,0 +1,42 @@
+{
+  "id": "s-eongdeongmul",
+  "name": "엉덩물계곡",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    3
+  ],
+  "stay": 30,
+  "lat": 33.2475,
+  "lng": 126.422,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "3월 계곡을 덮는 유채꽃.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 90
+}

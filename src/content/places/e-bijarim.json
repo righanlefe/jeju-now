@@ -1,0 +1,40 @@
+{
+  "id": "e-bijarim",
+  "name": "비자림",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.49,
+  "lng": 126.81,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "천년 비자나무 숲길. 한여름에도 서늘해요.",
+  "note": "",
+  "image": "/img/spot-bijarim.webp",
+  "image_alt": "빽빽한 비자나무 숲",
+  "checked": "",
+  "order": 29
+}

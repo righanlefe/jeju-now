@@ -1,0 +1,41 @@
+{
+  "id": "e-udo",
+  "name": "우도",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 240,
+  "lat": 33.5,
+  "lng": 126.954,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "성산항에서 배로 15분. 전기자전거로 섬 한 바퀴.",
+  "note": "반나절 · 배 시간 · 기상 확인",
+  "image": "/img/fest-sora.webp",
+  "image_alt": "푸른 바다에 둘러싸인 우도",
+  "checked": "",
+  "order": 38
+}

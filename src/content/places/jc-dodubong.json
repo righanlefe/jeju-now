@@ -1,0 +1,40 @@
+{
+  "id": "jc-dodubong",
+  "name": "도두봉",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.508,
+  "lng": 126.467,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "10분이면 오르는 오름. 비행기 이착륙이 한눈에.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 10
+}

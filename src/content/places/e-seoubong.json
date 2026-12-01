@@ -1,0 +1,43 @@
+{
+  "id": "e-seoubong",
+  "name": "서우봉",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    3,
+    4
+  ],
+  "stay": 40,
+  "lat": 33.5455,
+  "lng": 126.6785,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "봄 유채꽃 너머로 보이는 함덕 바다.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 19
+}

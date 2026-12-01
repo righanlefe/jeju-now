@@ -1,0 +1,40 @@
+{
+  "id": "jc-museum",
+  "name": "제주도립미술관",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.4523,
+  "lng": 126.4892,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": "휴관일 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "1100도로 입구의 미술관. 비 오는 날 좋아요.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 15
+}

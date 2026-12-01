@@ -1,0 +1,40 @@
+{
+  "id": "jc-arboretum",
+  "name": "한라수목원",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.47,
+  "lng": 126.493,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "도심 속 숲길과 계절 꽃. 입장 무료.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 8
+}

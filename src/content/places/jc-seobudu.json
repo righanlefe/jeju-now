@@ -1,0 +1,40 @@
+{
+  "id": "jc-seobudu",
+  "name": "서부두 횟집 거리",
+  "active": true,
+  "region": "제주시내",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.517,
+  "lng": 126.5225,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "제주항 옆 횟집이 줄지어 선 거리.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 4
+}

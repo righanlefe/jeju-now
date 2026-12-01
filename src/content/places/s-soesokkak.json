@@ -1,0 +1,41 @@
+{
+  "id": "s-soesokkak",
+  "name": "쇠소깍",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.252,
+  "lng": 126.623,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "민물과 바다가 만나는 계곡. 카약·테우 체험.",
+  "note": "",
+  "image": "/img/spot-sso.webp",
+  "image_alt": "쇠소깍의 푸른 물",
+  "checked": "",
+  "order": 80
+}

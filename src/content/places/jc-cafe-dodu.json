@@ -1,0 +1,40 @@
+{
+  "id": "jc-cafe-dodu",
+  "name": "도두·이호 해안 카페",
+  "active": true,
+  "region": "제주시내",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.5085,
+  "lng": 126.465,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "비행기가 뜨는 바다를 보며 쉬는 해안 카페들.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 6
+}

@@ -1,0 +1,40 @@
+{
+  "id": "s-cafe-ijungseop",
+  "name": "이중섭거리 카페",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.2468,
+  "lng": 126.5643,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "작은 공방과 카페가 모인 골목.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 78
+}

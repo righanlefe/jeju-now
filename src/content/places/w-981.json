@@ -1,0 +1,40 @@
+{
+  "id": "w-981",
+  "name": "9.81파크",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 90,
+  "lat": 33.3929,
+  "lng": 126.3666,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": true,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "무동력 레이싱 카트 테마파크.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 59
+}

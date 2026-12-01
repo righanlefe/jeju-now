@@ -1,0 +1,40 @@
+{
+  "id": "w-suwolbong",
+  "name": "수월봉·차귀도",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.2955,
+  "lng": 126.163,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "제주 서쪽 끝 해안 절벽과 노을.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 68
+}

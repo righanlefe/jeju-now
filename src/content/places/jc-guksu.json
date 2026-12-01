@@ -1,0 +1,40 @@
+{
+  "id": "jc-guksu",
+  "name": "고기국수 거리",
+  "active": true,
+  "region": "제주시내",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 50,
+  "lat": 33.504,
+  "lng": 126.529,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "삼성혈 근처 고기국수 가게가 모인 거리.",
+  "note": "",
+  "image": "/img/food-guksu.webp",
+  "image_alt": "수육을 얹은 고기국수",
+  "checked": "",
+  "order": 3
+}

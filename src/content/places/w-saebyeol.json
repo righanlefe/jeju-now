@@ -1,0 +1,45 @@
+{
+  "id": "w-saebyeol",
+  "name": "새별오름",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    3,
+    9,
+    10,
+    11
+  ],
+  "stay": 50,
+  "lat": 33.3665,
+  "lng": 126.357,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "가을 억새가 은빛으로 덮는 오름.",
+  "note": "",
+  "image": "/img/spot-oreum.webp",
+  "image_alt": "억새가 덮인 새별오름",
+  "checked": "",
+  "order": 58
+}

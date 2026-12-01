@@ -1,0 +1,93 @@
+---
+// 장소 데이터 확인 현황 (관리용, 검색엔진 제외)
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/global.css';
+import { allPlaces, link } from '../lib/data.js';
+
+const today = new Date(Date.now() + 9 * 3600e3);
+const KIND = { sight: '구경할 곳', meal: '식사 지역', cafe: '카페' };
+const inJeju = (p) => p.lat > 33.1 && p.lat < 33.6 && p.lng > 126.1 && p.lng < 127.0;
+const ago = (d) => (d ? Math.floor((today.getTime() - Date.parse(d)) / 864e5) : null);
+const rows = allPlaces().map((p) => {
+  const hoursSet = !!(p.hours?.open || p.hours?.close || p.hours?.closed_days?.length || p.hours?.note);
+  const feeSet = !!(p.fee?.free || (p.fee?.adult ?? '') !== '' || p.fee?.note);
+  const feeUnknown = !!p.fee?.note && (p.fee?.adult ?? '') === '' && !p.fee?.free;
+  const days = ago(p.checked);
+  const issues = [];
+  if (!inJeju(p)) issues.push('좌표가 제주 밖');
+  if (p.kind === 'sight' && !hoursSet) issues.push('영업시간 없음');
+  if (p.kind === 'sight' && !feeSet) issues.push('관람료 없음');
+  if (feeUnknown) issues.push('관람료 금액 미확인');
+  if (!p.address) issues.push('주소 없음');
+  if (!p.image) issues.push('사진 없음');
+  if (days == null) issues.push('확인한 적 없음');
+  else if (days > 180) issues.push(`${days}일 전 확인`);
+  return { p, hoursSet, feeSet, days, issues };
+});
+const count = (f) => rows.filter(f).length;
+const stats = [
+  ['전체', rows.length], ['보이는 장소', count((r) => r.p.active !== false)],
+  ['영업시간 입력', count((r) => r.hoursSet)], ['관람료 입력', count((r) => r.feeSet)],
+  ['주소 입력', count((r) => r.p.address)], ['사진 있음', count((r) => r.p.image)], ['6개월 안에 확인', count((r) => r.days != null && r.days <= 180)],
+];
+const todo = rows.filter((r) => r.issues.length).sort((a, b) => b.issues.length - a.issues.length);
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>장소 데이터 확인 · 지금제주</title>
+</head>
+<body>
+  <main class="wrap check">
+    <div class="check-head">
+      <h1>장소 데이터 확인</h1>
+      <a class="btn orange" href={link('/admin/#/collections/places')}>관리자 화면에서 고치기 ↗</a>
+    </div>
+    <p class="small">빌드 시점 기준 · 비어 있는 칸은 일정 계산에서 "제한 없음"으로 다뤄요. 영업시간·관람료를 채울수록 일정이 정확해져요.</p>
+    <dl class="check-stats">
+      {stats.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+    <h2>채워야 할 곳 <span class="small">{todo.length}곳 · 빠진 게 많은 순</span></h2>
+    <div class="check-table">
+      <table>
+        <thead><tr><th>장소</th><th>지역</th><th>종류</th><th>영업시간</th><th>관람료</th><th>마지막 확인</th><th>할 일</th></tr></thead>
+        <tbody>
+          {todo.map((r) => (
+            <tr class={r.p.active === false ? 'off' : ''}>
+              <td><b>{r.p.name}</b><br><code>{r.p.id}</code>{r.p.active === false && <span class="off-tag">숨김</span>}</td>
+              <td>{r.p.region}</td>
+              <td>{KIND[r.p.kind] || r.p.kind}</td>
+              <td>{r.hoursSet ? '✓' : '–'}</td>
+              <td>{r.p.fee?.free ? '무료' : (r.p.fee?.adult ?? '') !== '' ? `${Number(r.p.fee.adult).toLocaleString('ko-KR')}원` : r.feeSet ? '메모만' : '–'}</td>
+              <td>{r.p.checked || '–'}</td>
+              <td class="issues">{r.issues.join(' · ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+<style>
+  .check { padding-block: 32px 64px; display: grid; gap: 16px; }
+  .check-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .check-head h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+  .check-head .btn { width: auto; padding: 12px 16px; }
+  .check h2 { font-size: 1.25rem; margin-top: 12px; }
+  .check-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 0; }
+  .check-stats div { padding: 12px 14px; border-radius: 8px; background: var(--tint); }
+  .check-stats dt { font-size: .8125rem; color: var(--sub); }
+  .check-stats dd { margin: 0; font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .check-table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+  .check table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .875rem; }
+  .check th, .check td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .check th { background: var(--tint); font-weight: 600; white-space: nowrap; }
+  .check code { font-size: .75rem; color: var(--sub); }
+  .check .issues { color: var(--accent-ink); font-weight: 600; }
+  .check tr.off { opacity: .55; }
+  .off-tag { margin-left: 6px; font-size: .6875rem; border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
+</style>

@@ -1,0 +1,47 @@
+{
+  "id": "e-saryeoni",
+  "name": "사려니숲길",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "stay": 90,
+  "lat": 33.418,
+  "lng": 126.642,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "삼나무 숲길 걷기. 비 온 다음 날 특히 좋아요.",
+  "note": "구간 통제 확인",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 33
+}

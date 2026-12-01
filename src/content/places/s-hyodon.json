@@ -1,0 +1,44 @@
+{
+  "id": "s-hyodon",
+  "name": "효돈 귤 따기 체험",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [
+    11,
+    12,
+    1
+  ],
+  "stay": 60,
+  "lat": 33.26,
+  "lng": 126.615,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": true,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "수확철 감귤밭에서 귤 따기.",
+  "note": "",
+  "image": "/img/spot-gyul.webp",
+  "image_alt": "귤이 달린 감귤밭",
+  "checked": "",
+  "order": 83
+}

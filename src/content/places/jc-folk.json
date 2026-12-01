@@ -1,0 +1,40 @@
+{
+  "id": "jc-folk",
+  "name": "제주민속자연사박물관",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.5068,
+  "lng": 126.5313,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": "휴관일 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "제주의 화산·해녀·옛 생활을 한 번에.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 16
+}

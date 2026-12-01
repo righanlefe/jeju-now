@@ -1,0 +1,41 @@
+{
+  "id": "w-biyangdo",
+  "name": "비양도",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 180,
+  "lat": 33.4085,
+  "lng": 126.2275,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "한림항에서 배로 15분. 섬 둘레길 한 바퀴.",
+  "note": "배 시간 확인",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 57
+}

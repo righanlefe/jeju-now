@@ -1,0 +1,40 @@
+{
+  "id": "jc-yongduam",
+  "name": "용두암",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 30,
+  "lat": 33.5163,
+  "lng": 126.512,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "공항에서 10분. 용머리를 닮은 바위와 해안 산책로.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 0
+}

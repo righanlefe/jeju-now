@@ -63,7 +63,7 @@
       "months": [],
       "review_button": false,
       "when": {
-        "note": "예약"
+        "flag": "reserve"
       },
       "list_names": true
     },
@@ -78,12 +78,12 @@
     },
     {
       "title": "휴관일 확인",
-      "text": "박물관·미술관은 주 1회 쉬는 곳이 많아요.",
+      "text": "쉬는 날이 있는 곳이에요. 가는 날 문을 여는지 확인하세요.",
       "lead": 3,
       "months": [],
       "review_button": false,
       "when": {
-        "note": "휴관"
+        "flag": "closed"
       },
       "list_names": true
     },
@@ -130,7 +130,7 @@
       "months": [],
       "review_button": false,
       "when": {
-        "note": "입장료"
+        "flag": "paid"
       },
       "list_names": true
     },

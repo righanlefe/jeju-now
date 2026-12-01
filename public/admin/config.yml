@@ -49,43 +49,6 @@ collections:
               - { name: image, label: 사진 (세로 4:5가 잘 맞음), widget: image, required: false }
               - { name: image_alt, label: 사진 설명 (시각장애인용), required: false }
 
-      # ───────── 일정 만들기 장소 ─────────
-      - name: places
-        label: 일정 만들기 장소 (내 여행)
-        file: src/data/places.json
-        fields:
-          - name: items
-            label: 장소 목록
-            widget: list
-            summary: "{{fields.region}} · {{fields.name}}"
-            fields:
-              - { name: id, label: "고유 이름 (영문, 바꾸지 마세요 — 공유 링크에 쓰임)", pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·-만'] }
-              - { name: name, label: 장소 이름 }
-              - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
-              - { name: kind, label: "종류 (구경할 곳 / 식사 지역 → 점심·저녁 칸 / 카페 → 식후 카페 칸)", widget: select, options: [{ label: 구경할 곳, value: sight }, { label: 식사 지역, value: meal }, { label: 카페, value: cafe }], default: sight }
-              - { name: concepts, label: 컨셉, widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리] }
-              - name: months
-                label: 좋은 달 (비우면 일 년 내내)
-                widget: select
-                multiple: true
-                required: false
-                options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-              - { name: stay, label: 머무는 시간(분), widget: number, value_type: int, default: 60 }
-              - { name: lat, label: "위도 (지도 앱에서 복사, 예: 33.4340)", widget: number, value_type: float }
-              - { name: lng, label: "경도 (예: 126.6900)", widget: number, value_type: float }
-              - { name: text, label: 한 줄 설명 }
-              - { name: note, label: "주의 (예: 예약 필요, 화요일 휴무)", required: false }
-              - { name: indoor, label: "실내 (비 오는 날 추천)", widget: boolean, default: false }
-              - { name: ferry, label: "배를 타는 곳 (오전 권장 경고)", widget: boolean, default: false }
-              - name: market_days
-                label: "오일장 끝자리 날짜 (예: 2, 7)"
-                widget: select
-                multiple: true
-                required: false
-                options: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-              - { name: image, label: 사진 (정사각형), widget: image, required: false }
-              - { name: image_alt, label: 사진 설명, required: false }
-
       # ───────── 계절별 가볼 곳 ─────────
       - name: spots
         label: 가볼 곳 (지금 제주 페이지)
@@ -163,7 +126,7 @@ collections:
                 fields:
                   - { name: places, label: "이 장소가 일정에 있을 때 (장소 고유 이름, 예: s-yeongsil)", widget: list, required: false }
                   - { name: note, label: "장소 '주의' 메모에 이 말이 있을 때 (예: 예약)", required: false }
-                  - { name: flag, label: "특별 조건", widget: select, required: false, options: [{ label: 배 타는 곳, value: ferry }, { label: 오일장, value: market }] }
+                  - { name: flag, label: "특별 조건", widget: select, required: false, options: [{ label: 배 타는 곳, value: ferry }, { label: 오일장, value: market }, { label: 예약 필요한 곳, value: reserve }, { label: 휴무일 있는 곳, value: closed }, { label: 관람료 있는 곳, value: paid }] }
                   - { name: kinds, label: "점심·저녁을 넣었을 때", widget: select, multiple: true, required: false, options: [{ label: 점심, value: lunch }, { label: 식후 카페, value: cafe }, { label: 저녁, value: dinner }] }
               - { name: list_names, label: "해당 장소 이름 보여 주기", widget: boolean, default: false }
 
@@ -242,3 +205,74 @@ collections:
               - { name: author, label: 저작자 }
               - { name: license, label: 라이선스 }
               - { name: url, label: 원본 주소 }
+
+  # ───────── 관광지·식당·카페 (내 여행 일정 만들기) ─────────
+  # 장소 하나 = 파일 하나 (src/content/places/<고유 이름>.json). 목록에서 검색·지역별 보기·새 장소 추가가 됩니다.
+  - name: places
+    label: 관광지·식당·카페
+    label_singular: 장소
+    folder: src/content/places
+    extension: json
+    format: json
+    create: true
+    delete: false            # 지우지 말고 '보이기'를 끄세요 (공유 링크가 깨지지 않게)
+    identifier_field: name
+    slug: "{{id}}"
+    summary: "{{region}} · {{name}}"
+    sortable_fields: [name, region, kind, checked]
+    view_groups:
+      - { label: 지역, field: region }
+      - { label: 종류, field: kind }
+    view_filters:
+      - { label: 구경할 곳, field: kind, pattern: sight }
+      - { label: 식사 지역, field: kind, pattern: meal }
+      - { label: 카페, field: kind, pattern: cafe }
+      - { label: 숨긴 장소, field: active, pattern: false }
+    editor: { preview: false }
+    fields:
+      # 기본
+      - { name: name, label: 장소 이름 }
+      - { name: id, label: "고유 이름 (영문 소문자·숫자·-, 한 번 정하면 바꾸지 마세요)", hint: "예: e-udo, s-cheonjiyeon. 공유 링크와 파일 이름에 쓰여요.", pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·-만 쓸 수 있어요'] }
+      - { name: active, label: 보이기, widget: boolean, default: true, hint: "끄면 추천에서 빠져요 (폐업·공사 중일 때)" }
+      - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
+      - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (식후 카페 칸), value: cafe }], default: sight }
+      - { name: concepts, label: "구분 (컨셉)", widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리], hint: "여행자가 고른 그날 컨셉과 맞는 곳을 먼저 추천해요" }
+      - { name: text, label: 한 줄 소개, hint: "추천 카드에 보여요. 40자 안팎" }
+      - { name: image, label: 사진 (정사각형), widget: image, required: false }
+      - { name: image_alt, label: 사진 설명, required: false }
+      # 위치
+      - { name: address, label: 주소, required: false }
+      - { name: lat, label: 위도, widget: number, value_type: float, hint: "카카오맵·네이버지도에서 장소를 누르고 좌표 복사 (예: 33.4585)" }
+      - { name: lng, label: 경도, widget: number, value_type: float, hint: "예: 126.9425" }
+      # 운영
+      - name: hours
+        label: 영업시간
+        widget: object
+        collapsed: false
+        fields:
+          - { name: open, label: "여는 시각 (예: 09:00, 비우면 제한 없음)", required: false, pattern: ['^$|^\d\d:\d\d$', '09:00 형식'] }
+          - { name: close, label: "닫는 시각 (예: 18:00)", required: false, pattern: ['^$|^\d\d:\d\d$', '18:00 형식'] }
+          - { name: last_entry, label: "입장 마감 (예: 17:00, 없으면 닫는 시각 30분 전으로 계산)", required: false, pattern: ['^$|^\d\d:\d\d$', '17:00 형식'] }
+          - { name: closed_days, label: 쉬는 요일, widget: select, multiple: true, required: false, options: [월, 화, 수, 목, 금, 토, 일] }
+          - { name: note, label: "영업 메모 (예: 매달 둘째 주 화요일 휴무, 동절기 17:00까지)", required: false }
+      - name: fee
+        label: 관람료
+        widget: object
+        collapsed: false
+        fields:
+          - { name: free, label: 무료, widget: boolean, default: false }
+          - { name: adult, label: "어른 (원)", widget: number, value_type: int, required: false }
+          - { name: child, label: "어린이 (원)", widget: number, value_type: int, required: false }
+          - { name: note, label: "관람료 메모 (예: 도민 할인, 온라인 10% 할인)", required: false }
+      - { name: stay, label: "머무는 시간 (분)", widget: number, value_type: int, default: 60, hint: "일정 시간 계산에 쓰여요" }
+      - { name: months, label: 좋은 달 (비우면 일 년 내내), widget: select, multiple: true, required: false, options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], hint: "고르면 그 달 여행에만 추천하고 '지금이 제철'로 표시해요" }
+      - { name: reserve, label: 예약 필요, widget: boolean, default: false, hint: "켜면 준비 체크리스트에 '체험·입장 예약'이 생겨요" }
+      - { name: indoor, label: "실내 (비 오는 날 추천)", widget: boolean, default: false }
+      - { name: ferry, label: "배를 타는 곳 (오전 권장, 배 시간 확인)", widget: boolean, default: false }
+      - { name: market_days, label: "오일장 끝자리 날짜 (예: 2, 7)", widget: select, multiple: true, required: false, options: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+      - { name: note, label: "주의 (예: 물때·파도로 자주 통제)", required: false }
+      # 연락처·관리
+      - { name: phone, label: 전화, required: false }
+      - { name: website, label: 홈페이지·지도 링크, required: false }
+      - { name: checked, label: 마지막 확인일, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false, hint: "직접 확인한 날. 확인 현황 페이지(/check/)에서 오래된 곳을 찾을 수 있어요" }
+      - { name: order, label: 정렬 순서, widget: number, value_type: int, required: false, hint: "같은 점수일 때 앞에 보일 순서 (비워도 됨)" }

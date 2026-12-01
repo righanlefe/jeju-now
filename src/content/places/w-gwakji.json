@@ -1,0 +1,45 @@
+{
+  "id": "w-gwakji",
+  "name": "곽지해수욕장",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "stay": 60,
+  "lat": 33.4505,
+  "lng": 126.305,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "용천수 노천탕이 있는 해변. 여름 물놀이.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 54
+}

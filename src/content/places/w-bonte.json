@@ -1,0 +1,40 @@
+{
+  "id": "w-bonte",
+  "name": "본태박물관",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.304,
+  "lng": 126.3925,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "있음 (금액 확인 필요)"
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "안도 다다오 건축과 전통 공예 전시.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 61
+}

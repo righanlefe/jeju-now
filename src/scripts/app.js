@@ -196,7 +196,7 @@ if (document.body.dataset.page === 'trip') {
       dayTabs: $('dayTabs'), regions: $('regions'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'),
-      summary: $('summary'), summaryActions: $('summaryActions'),
+      summary: $('summary'), feeTotal: $('feeTotal'), summaryActions: $('summaryActions'),
       copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
     },
     getContext() {
@@ -227,6 +227,9 @@ if (document.body.dataset.page === 'trip') {
       || (w.note && (p.note || '').includes(w.note))
       || (w.flag === 'ferry' && p.ferry)
       || (w.flag === 'market' && p.market_days?.length)
+      || (w.flag === 'reserve' && p.reserve)
+      || (w.flag === 'closed' && (p.hours?.closed_days?.length || /휴관|휴무/.test(p.hours?.note || '')))
+      || (w.flag === 'paid' && !p.fee?.free && ((p.fee?.adult ?? '') !== '' || p.fee?.note))
       || (w.kinds?.length && w.kinds.includes(kind)));
     return { show: hits.length > 0, hits };
   }

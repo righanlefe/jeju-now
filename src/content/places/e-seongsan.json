@@ -1,0 +1,40 @@
+{
+  "id": "e-seongsan",
+  "name": "성산일출봉",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 80,
+  "lat": 33.4585,
+  "lng": 126.9425,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "있음 (금액 확인 필요)"
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "세계자연유산. 이른 아침 일출 산행.",
+  "note": "",
+  "image": "/img/fest-sun.webp",
+  "image_alt": "바다 위로 솟은 성산일출봉",
+  "checked": "",
+  "order": 35
+}

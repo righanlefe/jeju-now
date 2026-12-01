@@ -1,0 +1,40 @@
+{
+  "id": "e-meal-pyoseon",
+  "name": "표선 식당가",
+  "active": true,
+  "region": "동부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.327,
+  "lng": 126.833,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "표선해변 근처 흑돼지·해물 식당.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 27
+}

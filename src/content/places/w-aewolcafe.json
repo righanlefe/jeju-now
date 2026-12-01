@@ -1,0 +1,40 @@
+{
+  "id": "w-aewolcafe",
+  "name": "애월 카페거리",
+  "active": true,
+  "region": "서부",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 50,
+  "lat": 33.4625,
+  "lng": 126.3095,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "바다를 보며 쉬어 가는 카페 거리.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 49
+}

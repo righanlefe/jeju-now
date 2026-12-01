@@ -1,0 +1,40 @@
+{
+  "id": "w-sanbang",
+  "name": "산방산·용머리해안",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.235,
+  "lng": 126.314,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "산방산 아래 파도가 깎은 해안 절벽.",
+  "note": "용머리해안은 물때 · 파도로 자주 통제",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 64
+}

@@ -1,0 +1,43 @@
+{
+  "id": "e-gasiri",
+  "name": "가시리 녹산로",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    3,
+    4
+  ],
+  "stay": 40,
+  "lat": 33.38,
+  "lng": 126.74,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "유채꽃과 벚꽃이 함께 피는 꽃길.",
+  "note": "",
+  "image": "/img/fest-yuchae.webp",
+  "image_alt": "노란 유채꽃 들판",
+  "checked": "",
+  "order": 42
+}

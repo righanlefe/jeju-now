@@ -57,6 +57,29 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
 const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const kindOf = (p) => p.kind || 'sight';
+// 영업시간·관람료 (관리자 화면에서 입력, 비어 있으면 제약 없음)
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const openAt = (p) => (p.hours?.open ? toMin(p.hours.open) : null);
+const lastIn = (p) => (p.hours?.last_entry ? toMin(p.hours.last_entry) : p.hours?.close ? toMin(p.hours.close) - Math.min(p.stay || 30, 30) : null);
+export const closedOn = (p, date) => !!(date && p.hours?.closed_days?.includes(WD[new Date(date).getUTCDay()]));
+const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`;
+export function hoursText(p) {
+  const h = p.hours || {};
+  const parts = [];
+  if (h.open && h.close) parts.push(`${h.open}–${h.close}${h.last_entry ? ` (입장 ${h.last_entry}까지)` : ''}`);
+  if (h.closed_days?.length) parts.push(`${h.closed_days.join('·')} 휴무`);
+  if (h.note) parts.push(h.note);
+  return parts.join(' · ');
+}
+export function feeText(p) {
+  const f = p.fee || {};
+  if (f.free) return '무료';
+  const parts = [];
+  if (f.adult != null && f.adult !== '') parts.push(`어른 ${won(f.adult)}`);
+  if (f.child != null && f.child !== '') parts.push(`어린이 ${won(f.child)}`);
+  if (f.note) parts.push(f.note);
+  return parts.length ? `관람료 ${parts.join(' · ')}` : '';
+}
 const kmBetween = (a, b) => {
   const R = 6371, rad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
@@ -85,8 +108,9 @@ export function routeOrder(items, start) {
   return out;
 }
 
-export function createPlanner({ places, el, getContext, store, asset = (p) => p, tripUrl, onChange = () => {} }) {
-  const byId = Object.fromEntries(places.map((p) => [p.id, p]));
+export function createPlanner({ places: allPlaces, el, getContext, store, asset = (p) => p, tripUrl, onChange = () => {} }) {
+  const places = allPlaces.filter((p) => p.active !== false);         // '숨기기'한 장소는 추천하지 않음
+  const byId = Object.fromEntries(allPlaces.map((p) => [p.id, p]));   // 옛 공유 링크에 든 숨긴 장소도 읽을 수는 있게
   const fresh = () => ({ concepts: [], region: '', ids: [], lunch: '', cafe: '', dinner: '' });
   const okConcepts = (c) => (Array.isArray(c) ? c.filter((x) => CONCEPTS.some((y) => y.name === x)) : []);
   const okSlot = (id, kind) => (byId[id] && kindOf(byId[id]) === kind ? id : '');
@@ -132,10 +156,14 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
     let lunchDone = !day.lunch, cafeDone = !day.cafe;
     const visit = (p, kind) => {
       const move = prev ? travelMin(prev, p) : 0;
-      let arrive = t + move;
+      let arrive = t + move, wait = 0;
       if (kind === 'dinner') arrive = Math.max(arrive, DINNER_AT);
+      const op = openAt(p);
+      if (op != null && arrive < op) { wait = op - arrive; arrive = op; }   // 문 열 때까지 기다림
+      const li = lastIn(p);
+      const late = li != null && arrive > li;
       const stay = kind === 'sight' ? p.stay : kind === 'cafe' ? (p.stay || 40) : MEAL_MIN;
-      rows.push({ p, kind, move, arrive, leave: arrive + stay });
+      rows.push({ p, kind, move, arrive, leave: arrive + stay, wait, late });
       t = rows.at(-1).leave; prev = p;
     };
     const slots = () => {
@@ -155,6 +183,9 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
     const d = state.days[i], out = [];
     const date = ctx.days[i]?.date;
     tl.rows.forEach((r) => {
+      if (closedOn(r.p, date)) out.push(`${r.p.name}은(는) ${WD[new Date(date).getUTCDay()]}요일 휴무예요. 다른 날로 옮기거나 빼 주세요.`);
+      if (r.late) out.push(`${r.p.name} 입장 마감(${r.p.hours.last_entry || r.p.hours.close})이 지나서 도착해요. 순서를 앞으로 옮겨 보세요.`);
+      if (r.wait >= 30) out.push(`${r.p.name}은(는) ${r.p.hours.open}에 문을 열어요. ${r.wait}분 기다려야 해서 순서를 바꾸면 좋아요.`);
       if (r.move > 60) out.push(`${r.p.name}까지 이동이 약 ${r.move}분이에요. 먼 지역은 다른 날로 나누면 좋아요.`);
       if (r.p.ferry && r.kind === 'sight' && r.arrive > 13 * 60) out.push(`${r.p.name}은(는) 배 시간 때문에 오전에 가는 게 좋아요.`);
       if (date && r.p.market_days?.length) {
@@ -187,6 +218,7 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
     const used = usedIds();
     return places
       .filter((p) => kindOf(p) === 'sight' && fit(p, ctx.month))
+      .filter((p) => !closedOn(p, ctx.days[i]?.date))                     // 그날 쉬는 곳은 빼고
       .filter((p) => !day.region || p.region === day.region)
       .filter((p) => !state.indoor || p.indoor)
       .filter((p) => { const cs = day.concepts.filter((c) => c !== '먹거리'); return state.indoor || !cs.length || p.concepts.some((c) => cs.includes(c)); })
@@ -210,7 +242,7 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
     const used = usedIds();
     const want = kind === 'cafe' ? 'cafe' : 'meal';
     return places
-      .filter((p) => kindOf(p) === want && fit(p, ctx.month) && open(p) && (!used.has(p.id) || day[kind] === p.id))
+      .filter((p) => kindOf(p) === want && fit(p, ctx.month) && open(p) && !closedOn(p, date) && (!used.has(p.id) || day[kind] === p.id))
       .filter((p) => !(kind === 'dinner' && p.market_days?.length))
       .map((p) => ({ p, m: pt ? travelMin(pt, p) : 0, same: !day.region || p.region === day.region || kind === 'dinner' }))
       .sort((a, b) => (b.same - a.same) || a.m - b.m)                     // 그날 지역 안의 식당·카페 먼저
@@ -231,7 +263,7 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
       const sights = tl.rows.filter((r) => r.kind === 'sight');
       const last = sights.at(-1);
       const late = sights.some((r) => r.p.ferry && r.arrive > 12 * 60);   // 섬은 정오 전에 들어가야
-      return !late && (!last || last.leave + (b.last ? travelMin(last.p, AIRPORT) : 0) <= b.end);
+      return !late && !sights.some((r) => r.late || r.wait > 45) && (!last || last.leave + (b.last ? travelMin(last.p, AIRPORT) : 0) <= b.end);
     };
     // 한 곳 담을 때마다 마지막 장소 기준으로 다시 점수를 매겨, 가까운 곳부터 이어 담음
     const tried = new Set();
@@ -359,7 +391,7 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
       return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}
       <li class="${slot ? 'meal' : ''}">
         <time>${hhmm(r.arrive)}</time>
-        <div class="pl-body"><b>${tag}${esc(r.p.name)}${zoneTag}</b><span>${esc(r.p.region)} · ${r.leave - r.arrive}분${r.p.note ? ` · <em>${esc(r.p.note)}</em>` : ''}</span></div>
+        <div class="pl-body"><b>${tag}${esc(r.p.name)}${zoneTag}</b><span>${esc(r.p.region)} · ${r.leave - r.arrive}분${r.wait ? ` · ${r.wait}분 기다림` : ''}${r.p.reserve ? ' · <em>예약 필요</em>' : ''}${r.p.note ? ` · <em>${esc(r.p.note)}</em>` : ''}</span></div>
         <div class="pl-act">
           ${slot ? '' : `<button type="button" data-up="${idx}" aria-label="${esc(r.p.name)} 위로" ${idx === 0 ? 'disabled' : ''}>↑</button>
           <button type="button" data-down="${idx}" aria-label="${esc(r.p.name)} 아래로" ${idx === day.ids.length - 1 ? 'disabled' : ''}>↓</button>
@@ -409,7 +441,8 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
           <b>${esc(p.name)}</b>
           <span class="rec-meta">${esc(p.region)} · ${p.concepts.map(esc).join('·')} · ${p.stay}분${p.indoor ? ' · 실내' : ''}${cafeZone(p) ? ' · <u>카페 많은 곳</u>' : ''}${p.months.length && p.months.includes(ctx.month) ? ' · <strong>지금이 제철</strong>' : ''}</span>
           <p>${esc(p.text)}</p>
-          ${p.note ? `<span class="rec-note">${esc(p.note)}</span>` : ''}
+          ${hoursText(p) || feeText(p) ? `<span class="rec-info">${[hoursText(p), feeText(p)].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
+          ${p.reserve ? '<span class="rec-note">예약 필요</span>' : ''}${p.note ? `<span class="rec-note">${esc(p.note)}</span>` : ''}
         </div>
         ${btn}
       </li>`;
@@ -432,6 +465,12 @@ export function createPlanner({ places, el, getContext, store, asset = (p) => p,
       return `<div class="sum-day"><h3>${k + 1}일차 <span>${esc(ctx.days[k].label)}${d.region ? ' · ' + esc(d.region) : ''}</span></h3><ol>${tl.rows.map((r) => `<li><time>${hhmm(r.arrive)}</time><span>${r.kind !== 'sight' ? `${SLOTS[r.kind]} · ` : ''}${esc(r.p.name)}</span></li>`).join('')}</ol></div>`;
     }).join('') : '<p class="plan-empty">일정을 담으면 여기에 날짜별로 모여요.</p>';
     el.summaryActions.hidden = !any;
+    // 예상 관람료 (어른 1인, 금액을 입력한 곳만)
+    const sights = state.days.flatMap((d) => d.ids.map((id) => byId[id]));
+    const priced = sights.filter((p) => !p.fee?.free && p.fee?.adult != null && p.fee.adult !== '');
+    const unknown = sights.filter((p) => !p.fee?.free && (p.fee?.adult == null || p.fee.adult === '') && p.fee?.note);
+    el.feeTotal.hidden = !priced.length && !unknown.length;
+    el.feeTotal.textContent = `예상 관람료 (어른 1인) ${won(priced.reduce((s, p) => s + Number(p.fee.adult), 0))}${unknown.length ? ` + 금액 미확인 ${unknown.length}곳 (${unknown.map((p) => p.name).join(', ')})` : ''}`;
     el.bar.hidden = !any;
     el.barText.textContent = `${total}곳 담음 · ${n === 1 ? '당일' : `${n - 1}박 ${n}일`}`;
   }

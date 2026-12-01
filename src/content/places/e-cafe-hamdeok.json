@@ -1,0 +1,40 @@
+{
+  "id": "e-cafe-hamdeok",
+  "name": "함덕 해변 카페",
+  "active": true,
+  "region": "동부",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.5436,
+  "lng": 126.6685,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "서우봉과 에메랄드빛 바다 앞 카페.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 24
+}

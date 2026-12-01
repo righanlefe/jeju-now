@@ -1,0 +1,43 @@
+{
+  "id": "jc-market5",
+  "name": "제주시 민속오일장",
+  "active": true,
+  "region": "제주시내",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.4925,
+  "lng": 126.4765,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [
+    2,
+    7
+  ],
+  "phone": "",
+  "website": "",
+  "text": "끝자리 2·7일에 열리는 제주 최대 오일장.",
+  "note": "2 · 7로 끝나는 날만 열려요",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 5
+}

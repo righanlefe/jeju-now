@@ -429,3 +429,5 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 @media (max-width: 560px) {
   .dc-row { grid-template-columns: 1fr; gap: 8px; }
 }
+.rec-info { font-size: .75rem; color: var(--sub); line-height: 1.5; }
+.fee-total { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--tint); font-size: .9375rem; font-weight: 600; }

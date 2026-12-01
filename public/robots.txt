@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /jeju-now/admin/
+Disallow: /check/
+Disallow: /jeju-now/check/

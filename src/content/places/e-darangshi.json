@@ -1,0 +1,41 @@
+{
+  "id": "e-darangshi",
+  "name": "다랑쉬오름",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.478,
+  "lng": 126.822,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "동부 오름의 여왕. 정상 분화구를 한 바퀴.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 30
+}

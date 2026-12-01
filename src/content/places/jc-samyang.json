@@ -1,0 +1,45 @@
+{
+  "id": "jc-samyang",
+  "name": "삼양 검은모래해변",
+  "active": true,
+  "region": "제주시내",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "stay": 50,
+  "lat": 33.526,
+  "lng": 126.585,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "검은 모래 해변. 여름 모래찜질로 유명해요.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 12
+}

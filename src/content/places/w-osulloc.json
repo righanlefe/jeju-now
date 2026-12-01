@@ -1,0 +1,41 @@
+{
+  "id": "w-osulloc",
+  "name": "오설록 티뮤지엄",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.306,
+  "lng": 126.2895,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "녹차밭 산책과 녹차 디저트.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 62
+}

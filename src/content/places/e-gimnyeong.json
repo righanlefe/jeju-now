@@ -1,0 +1,45 @@
+{
+  "id": "e-gimnyeong",
+  "name": "김녕해수욕장",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "stay": 60,
+  "lat": 33.5585,
+  "lng": 126.759,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "맑은 바다에서 스노클링·패들보드.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 20
+}

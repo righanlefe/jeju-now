@@ -1,0 +1,47 @@
+{
+  "id": "w-camellia",
+  "name": "카멜리아힐",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    11,
+    12,
+    1,
+    2,
+    6,
+    7
+  ],
+  "stay": 70,
+  "lat": 33.29,
+  "lng": 126.37,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "있음 (금액 확인 필요)"
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "겨울 동백, 여름 수국이 피는 수목원.",
+  "note": "",
+  "image": "/img/spot-camhill.webp",
+  "image_alt": "카멜리아힐 숲속 폭포",
+  "checked": "",
+  "order": 63
+}

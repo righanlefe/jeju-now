@@ -1,0 +1,40 @@
+{
+  "id": "w-arte",
+  "name": "아르떼뮤지엄 제주",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "액티비티"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.3965,
+  "lng": 126.345,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "있음 (금액 확인 필요)"
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "대형 미디어아트 전시. 비 오는 날 좋아요.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 60
+}

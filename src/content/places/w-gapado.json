@@ -1,0 +1,43 @@
+{
+  "id": "w-gapado",
+  "name": "가파도",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경"
+  ],
+  "months": [
+    4,
+    5
+  ],
+  "stay": 180,
+  "lat": 33.173,
+  "lng": 126.273,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "4월이면 섬 전체가 청보리밭.",
+  "note": "운진항 배 시간 확인",
+  "image": "/img/fest-barley.webp",
+  "image_alt": "초록 청보리밭",
+  "checked": "",
+  "order": 67
+}

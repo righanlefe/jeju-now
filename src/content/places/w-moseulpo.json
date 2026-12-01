@@ -1,0 +1,45 @@
+{
+  "id": "w-moseulpo",
+  "name": "모슬포항 방어",
+  "active": true,
+  "region": "서부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [
+    11,
+    12,
+    1,
+    2
+  ],
+  "stay": 60,
+  "lat": 33.216,
+  "lng": 126.251,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "겨울 대방어 회 한 접시.",
+  "note": "",
+  "image": "/img/spot-port.webp",
+  "image_alt": "모슬포항의 어선들",
+  "checked": "",
+  "order": 66
+}

@@ -1,0 +1,41 @@
+{
+  "id": "e-woljeong",
+  "name": "월정리 해변·카페거리",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃·풍경",
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.5565,
+  "lng": 126.796,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": true,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "바다 앞 카페가 줄지어 선 해변.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 21
+}

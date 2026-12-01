@@ -15,7 +15,6 @@ Astro(정적 사이트) + GitHub Pages(호스팅, GitHub Actions로 자동 배�
 ```
 src/data/          ← 모든 콘텐츠 (관리자 화면이 이 파일들을 고침)
   festivals.json     축제
-  places.json        일정 만들기 장소 (지역·컨셉·좋은 달·머무는 시간·좌표·실내·배·오일장 날짜)
                      kind: sight(구경할 곳) · meal(식사 지역 → 점심·저녁 칸) · cafe(카페 → 식후 카페 칸)
                      카페가 모인 곳(CAFE_ZONES, planner.js)에서 점심을 먹으면 15분 이내 카페를 식후 카페로 넣음
   spots.json         계절별 가볼 곳
@@ -23,6 +22,8 @@ src/data/          ← 모든 콘텐츠 (관리자 화면이 이 파일들을 �
   months.json        월별 캘린더·평년 기온
   checklist.json     여행 준비 체크리스트 (when 조건: 일정에 특정 장소·배·오일장·'예약/휴관/입장료/물때' 메모·식사가 있을 때만 보임)
   site.json          첫 화면, 이번 주 리포트, 시즌 일정, 부릉제주 배너, 링크, 사진 출처
+src/content/places/ ← 관광지·식당·카페 (장소 하나 = 파일 하나). 위치·주소·영업시간·관람료·구분·예약·실내·배·오일장·마지막 확인일
+                     kind: sight(구경할 곳) · meal(식사 지역) · cafe(카페), active=false면 추천에서 숨김
 public/img/        ← 사진 (관리자 화면에서 올리면 여기 저장, WebP로 자동 변환)
 public/admin/      ← 관리자 화면 설정 (config.yml)
 src/pages/         ← index.astro(지금 제주), trip.astro(내 여행)
@@ -56,6 +57,16 @@ npm run dev        # http://localhost:4321
 1. Cloudflare DNS에 `CNAME now → righanlefe.github.io` 추가 (프록시 끔, 회색 구름)
 2. 저장소 Settings → Pages → Custom domain에 `now.jejugo.net` 입력, Enforce HTTPS 체크
 3. Variables에 `SITE_URL` = `https://now.jejugo.net`, `BASE_PATH` = `/` 추가 후 Run workflow
+
+## 관광지 데이터 관리
+
+- **추가·수정**: 관리자 화면 → **관광지·식당·카페**. 지역별·종류별로 묶어 보거나 이름으로 찾고, "새 장소"로 추가합니다.
+- **폐업·공사**: 지우지 말고 "보이기"를 끄세요. 추천에서 빠지고, 예전 공유 링크는 깨지지 않습니다.
+- **확인 현황**: https://righanlefe.github.io/jeju-now/check/ 에서 영업시간·관람료·주소·사진이 빠졌거나 6개월 넘게 확인하지 않은 곳을 빠진 게 많은 순으로 봅니다.
+- **일정 계산에 쓰는 값**
+  - 영업시간: 여는 시각 전에 도착하면 기다림을 넣고, 입장 마감을 넘기거나 쉬는 요일이면 경고하며 자동 채우기에서 뺍니다. 비어 있으면 제한 없음.
+  - 관람료: 추천 카드에 보이고, 완성 일정에 어른 1인 예상 관람료 합계를 냅니다.
+  - 예약 필요·쉬는 요일·관람료: 준비 체크리스트 항목이 켜집니다.
 
 ## 관리자 화면 (/admin) 켜기
 
