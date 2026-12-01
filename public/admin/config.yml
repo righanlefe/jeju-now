@@ -156,6 +156,16 @@ collections:
                 required: false
                 options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
               - { name: review_button, label: "'신청하기' 버튼 붙이기", widget: boolean, default: false }
+              - name: when
+                label: "보이는 조건 (모두 비우면 늘 보임)"
+                widget: object
+                required: false
+                fields:
+                  - { name: places, label: "이 장소가 일정에 있을 때 (장소 고유 이름, 예: s-yeongsil)", widget: list, required: false }
+                  - { name: note, label: "장소 '주의' 메모에 이 말이 있을 때 (예: 예약)", required: false }
+                  - { name: flag, label: "특별 조건", widget: select, required: false, options: [{ label: 배 타는 곳, value: ferry }, { label: 오일장, value: market }] }
+                  - { name: kinds, label: "점심·저녁을 넣었을 때", widget: select, multiple: true, required: false, options: [{ label: 점심, value: lunch }, { label: 식후 카페, value: cafe }, { label: 저녁, value: dinner }] }
+              - { name: list_names, label: "해당 장소 이름 보여 주기", widget: boolean, default: false }
 
       # ───────── 사이트 문구 (시즌 전환·주간 리포트) ─────────
       - name: site

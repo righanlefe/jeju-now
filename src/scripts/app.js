@@ -185,10 +185,11 @@ if (document.body.dataset.page === 'trip') {
   const planner = createPlanner({
     places: DATA.places,
     store,
+    onChange: () => renderChecks(),
     asset,
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
-      root: $('planner'), concepts: $('concepts'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'),
+      root: $('planner'), dayConcepts: $('dayConcepts'), regionAside: $('regionAside'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'),
       arrive: $('arrive'), depart: $('depart'), stay: $('stay'), indoor: $('indoorOnly'), cafeAfter: $('cafeAfter'),
       regionMap: $('regionMap'), regionLegend: $('regionLegend'), regionRows: $('regionRows'), slots: $('slots'), planAllBtn: $('planAllBtn'), undo: $('undoBtn'),
       bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'), summaryTitle: $('h-sum'),
@@ -216,13 +217,28 @@ if (document.body.dataset.page === 'trip') {
   // 준비 체크리스트
   const checked = new Set(store.get('jeju-checks') || []);
   const keyOf = (t) => t.title;
+  // 일정에 들어간 장소에 맞춰 항목을 고름: when 조건이 없으면 늘 보이고, 있으면 일정에 해당 장소가 있을 때만
+  function matchTask(t, items) {
+    const w = t.when || {};
+    const keys = Object.keys(w).filter((k) => (Array.isArray(w[k]) ? w[k].length : w[k]));
+    if (!keys.length) return { show: true, hits: [] };
+    const hits = items.filter(({ p, kind }) =>
+      (w.places?.length && w.places.includes(p.id))
+      || (w.note && (p.note || '').includes(w.note))
+      || (w.flag === 'ferry' && p.ferry)
+      || (w.flag === 'market' && p.market_days?.length)
+      || (w.kinds?.length && w.kinds.includes(kind)));
+    return { show: hits.length > 0, hits };
+  }
   function renderChecks() {
     const months = trip ? [...new Set([mon(trip.s), mon(trip.e)])] : [selMonth];
     const y = trip ? new Date(trip.s).getUTCFullYear() : 0;
     const peak = trip && trip.s <= day(`${y}-12-31`) && trip.e >= day(`${y}-12-24`);
+    const items = planner.items();
     const list = DATA.checklist
       .filter((t) => !t.months?.length || t.months.some((x) => months.includes(+x)))
-      .map((t) => ({ ...t, due: trip ? trip.s - t.lead * DAY : null }))
+      .map((t) => ({ ...t, m: matchTask(t, items), due: trip ? trip.s - t.lead * DAY : null }))
+      .filter((t) => t.m.show)
       .sort((a, b) => b.lead - a.lead);
     $('checks').innerHTML = list.map((t, i) => {
       let due, cls = '';
@@ -230,20 +246,23 @@ if (document.body.dataset.page === 'trip') {
       else if (t.due <= TODAY) { due = '지금'; cls = 'now'; }
       else { due = `${md(t.due)}까지`; if (t.due - TODAY <= 3 * DAY) cls = 'now'; }
       const done = checked.has(keyOf(t));
+      const names = t.list_names ? [...new Set(t.m.hits.map((h) => h.p.name))] : [];
       return `<li class="${done ? 'done' : ''}"><input type="checkbox" id="c-${i}" data-k="${esc(keyOf(t))}" ${done ? 'checked' : ''}>
-        <label for="c-${i}"><b>${esc(t.title)}</b><span>${esc(t.text)}</span></label>
+        <label for="c-${i}"><b>${esc(t.title)}</b><span>${esc(t.text)}</span>${names.length ? `<span class="hit">내 일정: ${names.map(esc).join(', ')}</span>` : ''}</label>
         <span class="due ${cls}">${due}</span>${t.review_button ? `<a class="inline" href="${esc(DATA.site.links.jejugo)}" target="_blank" rel="noopener">제주GO에서 신청 ↗</a>` : ''}</li>`;
     }).join('');
     const left = list.filter((t) => !checked.has(keyOf(t))).length;
     const nowCount = trip ? list.filter((t) => !checked.has(keyOf(t)) && t.due - TODAY <= 3 * DAY).length : 0;
     $('prepCount').textContent = trip && nowCount ? `지금 할 일 ${nowCount}` : `남은 일 ${left}`;
-    $('prepNote').textContent = !trip ? '여행 날짜를 넣으면 언제까지 하면 되는지 날짜로 알려 드려요.'
-      : peak ? '연말 성수기에 걸려 있어요. 숙소와 렌터카는 서두르세요.' : '체크한 항목은 이 기기에 저장돼요.';
+    $('prepNote').textContent = !items.length ? '일정을 만들면 일정에 들어간 장소에 맞춰 항목이 바뀌어요 (배 시간, 예약, 휴관일 등).'
+      : !trip ? '여행 날짜를 넣으면 언제까지 하면 되는지 날짜로 알려 드려요.'
+      : peak ? '연말 성수기에 걸려 있어요. 숙소와 렌터카는 서두르세요.' : '내 일정에 맞춘 목록이에요. 체크한 항목은 이 기기에 저장돼요.';
     $('checks').querySelectorAll('input').forEach((el) => el.addEventListener('change', () => {
       el.checked ? checked.add(el.dataset.k) : checked.delete(el.dataset.k);
       store.set('jeju-checks', [...checked]); renderChecks();
     }));
   }
+
 
   let calOpen = false;
   function renderFold() {

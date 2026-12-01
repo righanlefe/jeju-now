@@ -5,71 +5,73 @@ const jejugo = data.site.links.jejugo;
 ---
 <Layout title="내 여행 · 지금제주" description="여행 날짜와 컨셉을 고르면 그때 제주에서 볼 곳·먹을 곳을 골라 하루 5곳 일정을 만들어 드려요." page="trip">
   <main>
-    <!-- 1. 날짜 -->
+    <div id="planner">
+    <!-- 1. 날짜·비행기·숙소 -->
     <section class="trip wrap" aria-labelledby="h-trip">
       <div class="trip-head">
         <h1 id="h-trip">내 여행</h1>
-        <p>날짜를 넣고, 컨셉과 지역을 고르고, 가고 싶은 곳을 담으면 하루 5곳 일정이 완성돼요.</p>
+        <p>날짜 → 날짜별 컨셉 → 일정 만들기 순서로, 하루 5곳 일정을 만들어 드려요.</p>
       </div>
+      <div class="head step-head"><span class="stepno">1</span><h2>언제 가세요?</h2></div>
       <div class="trip-in">
         <label for="t-start">가는 날<input type="date" id="t-start"></label>
         <span aria-hidden="true">–</span>
         <label for="t-end">오는 날<input type="date" id="t-end"></label>
       </div>
-      <p class="small" id="tripHint">날짜를 아직 정하지 않았다면 아래에서 달을 먼저 골라 보세요.</p>
+      <p class="small" id="tripHint">날짜를 아직 정하지 않았다면 여행 기간과 아래 달만 골라도 돼요.</p>
       <div class="trip-sum" id="tripSum" hidden>
         <div class="ts-top"><b id="tsRange"></b><span id="tsD"></span><button type="button" id="tripClear">날짜 지우기</button></div>
       </div>
-    </section>
-
-    <!-- 2. 그달 제주 -->
-    <section class="sec cal wrap" aria-labelledby="h-cal">
-      <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
-      <div class="cal-fold" id="calFold" hidden>
-        <p id="calSummary"></p>
-        <button type="button" id="calToggle" aria-expanded="false" aria-controls="calBody">자세히</button>
-      </div>
-      <div id="calBody">
-        <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
-        <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
-        <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
-        <div class="rail" id="railTrip"></div>
+      <div class="pl-opts">
+        <label for="nDays" id="nDaysWrap">여행 기간<select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select></label>
+        <label for="arrive">첫날 제주 도착<select id="arrive"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
+        <label for="depart">마지막 날 제주 출발<select id="depart"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00" selected>19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
+        <label for="stay">숙소 근처<select id="stay"></select></label>
       </div>
     </section>
 
-    <!-- 3~5. 일정 만들기 -->
-    <div id="planner">
-      <section class="sec wrap" aria-labelledby="h-concept">
-        <div class="head"><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">여러 개 골라도 돼요</span></div>
-        <div class="chips" id="concepts"></div>
-        <div class="pl-opts">
-          <label for="nDays" id="nDaysWrap">여행 기간<select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select></label>
-          <label for="arrive">첫날 제주 도착<select id="arrive"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
-          <label for="depart">마지막 날 제주 출발<select id="depart"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00" selected>19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
-          <label for="stay">숙소 근처<select id="stay"></select></label>
+    <!-- 그달 제주 (날짜를 넣으면 한 줄로 접힘) -->
+        <section class="sec cal wrap" aria-labelledby="h-cal">
+        <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
+        <div class="cal-fold" id="calFold" hidden>
+          <p id="calSummary"></p>
+          <button type="button" id="calToggle" aria-expanded="false" aria-controls="calBody">자세히</button>
+        </div>
+        <div id="calBody">
+          <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+          <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
+          <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
+          <div class="rail" id="railTrip"></div>
         </div>
       </section>
 
-      <section class="sec wrap" aria-labelledby="h-region">
-        <div class="head"><h2 id="h-region">날짜별 지역 정하기</h2><span class="aside">비워 두면 추천대로</span></div>
-        <p class="lead-s">제주는 동서로 차로 1시간 반이 넘어요. 하루에 한 지역씩 도는 게 덜 지쳐요.</p>
-        <div class="region-step">
-          <div class="region-map" id="regionMap"></div>
-          <ul class="region-legend" id="regionLegend"></ul>
-        </div>
-        <div class="region-rows" id="regionRows"></div>
-        <div class="plan-all">
-          <button type="button" class="btn orange" id="planAllBtn">추천 일정 한 번에 만들기</button>
-          <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
-          <label class="indoor" for="cafeAfter"><input type="checkbox" id="cafeAfter" checked> 점심 먹은 곳 근처에 카페가 많으면 식후 카페 넣기</label>
-          <p class="small">정한 지역대로 하루 5곳, 점심(카페가 모인 곳이면 식후 카페까지)을 채워 드려요. 먹거리를 고르면 저녁도 넣어요.</p>
-        </div>
-      </section>
+    <!-- 2. 날짜별 컨셉 → 만들기 -->
+    <section class="sec wrap" aria-labelledby="h-concept">
+      <div class="head step-head"><span class="stepno">2</span><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">날마다 다르게 골라도 돼요</span></div>
+      <div class="day-concepts" id="dayConcepts"></div>
+      <div class="plan-all">
+        <button type="button" class="btn orange" id="planAllBtn">이 컨셉으로 일정 만들기</button>
+        <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
+        <label class="indoor" for="cafeAfter"><input type="checkbox" id="cafeAfter" checked> 점심 먹은 곳 근처에 카페가 많으면 식후 카페 넣기</label>
+        <p class="small">날마다 컨셉에 맞는 지역을 골라 하루 5곳과 점심(카페가 모인 곳이면 식후 카페까지)을 채워요. 먹거리를 고른 날은 저녁도 넣어요.</p>
+      </div>
+    </section>
 
-      <section class="sec wrap pl" aria-labelledby="h-plan">
-        <div class="head"><h2 id="h-plan">하루씩 다듬기</h2></div>
+    <!-- 3. 만든 일정의 지역 (지도) -->
+    <section class="sec wrap" aria-labelledby="h-region" id="regionSec">
+      <div class="head step-head"><span class="stepno">3</span><h2 id="h-region">날짜별 지역</h2><span class="aside" id="regionAside"></span></div>
+      <p class="lead-s" id="regionLead">제주는 동서로 차로 1시간 반이 넘어서, 하루에 한 지역씩 돌게 짜요. 지역을 바꾸면 그날 일정을 다시 채워요.</p>
+      <div class="region-step">
+        <div class="region-map" id="regionMap"></div>
+        <ul class="region-legend" id="regionLegend"></ul>
+      </div>
+      <div class="region-rows" id="regionRows"></div>
+    </section>
+
+    <section class="sec wrap pl" aria-labelledby="h-plan">
+        <div class="head step-head"><span class="stepno">4</span><h2 id="h-plan">하루씩 다듬기</h2></div>
         <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
-        <p class="step">이 날 둘러볼 지역</p>
+        <p class="step">이 날 지역 (바꾸면 추천 목록이 바뀌어요)</p>
         <div class="chips sm" id="regions"></div>
         <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 오는 날 · 실내 장소만 보기</label>
         <div class="pl-grid">
@@ -93,8 +95,8 @@ const jejugo = data.site.links.jejugo;
         </div>
       </section>
 
-      <section class="sec wrap" aria-labelledby="h-sum">
-        <div class="head"><h2 id="h-sum">완성된 일정</h2></div>
+    <section class="sec wrap" aria-labelledby="h-sum">
+        <div class="head step-head"><span class="stepno">5</span><h2 id="h-sum">완성된 일정</h2></div>
         <div class="summary" id="summary"></div>
         <div class="sum-actions" id="summaryActions" hidden>
           <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>

@@ -5,46 +5,159 @@
       "text": "연말·축제 기간은 한 달 전에도 빠듯해요.",
       "lead": 30,
       "months": [],
-      "review_button": false
-    },
-    {
-      "title": "한라산 탐방 예약",
-      "text": "성판악·관음사 코스는 예약해야 오를 수 있어요.",
-      "lead": 30,
-      "months": [],
-      "review_button": false
+      "review_button": false,
+      "when": {},
+      "list_names": false
     },
     {
       "title": "렌터카 예약",
-      "text": "버스투어로 다닐 날은 빼고 빌리면 비용이 줄어요.",
+      "text": "일정이 차로 다니는 기준이에요. 버스투어로 다닐 날은 빼고 빌리면 비용이 줄어요.",
       "lead": 21,
       "months": [],
-      "review_button": false
+      "review_button": false,
+      "when": {},
+      "list_names": false
+    },
+    {
+      "title": "한라산 정상(성판악·관음사) 탐방 예약",
+      "text": "정상 코스는 예약해야 오를 수 있어요.",
+      "lead": 30,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "places": [
+          "s-seongpanak",
+          "s-gwaneumsa"
+        ]
+      },
+      "list_names": false
+    },
+    {
+      "title": "한라산 입산 통제·장비 확인",
+      "text": "영실코스는 예약은 필요 없지만 날씨로 통제될 수 있어요. 겨울엔 아이젠을 챙기세요.",
+      "lead": 1,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "places": [
+          "s-yeongsil"
+        ]
+      },
+      "list_names": false
+    },
+    {
+      "title": "배 시간표·결항 확인",
+      "text": "바람이 세면 배가 뜨지 않아요. 전날 밤과 당일 아침에 운항 여부를 확인하세요.",
+      "lead": 1,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "flag": "ferry"
+      },
+      "list_names": true
+    },
+    {
+      "title": "체험·입장 예약",
+      "text": "주말·성수기엔 자리가 빨리 차요.",
+      "lead": 7,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "note": "예약"
+      },
+      "list_names": true
     },
     {
       "title": "일정 검수 받기",
       "text": "동선·이동 시간·휴무일을 한 번에 점검해요.",
       "lead": 7,
       "months": [],
-      "review_button": true
+      "review_button": true,
+      "when": {},
+      "list_names": false
     },
     {
-      "title": "귤 따기 체험 예약",
-      "text": "11~1월에만 해요. 농장마다 예약 방법이 달라요.",
-      "lead": 7,
-      "months": [
-        11,
-        12,
-        1
-      ],
-      "review_button": false
+      "title": "휴관일 확인",
+      "text": "박물관·미술관은 주 1회 쉬는 곳이 많아요.",
+      "lead": 3,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "note": "휴관"
+      },
+      "list_names": true
     },
     {
       "title": "식당 휴무일·브레이크타임 확인",
-      "text": "주 1회 쉬는 곳이 많아요. 가려는 곳만 미리 확인.",
+      "text": "제주 식당은 주 1회 쉬거나 오후에 쉬는 곳이 많아요.",
       "lead": 3,
       "months": [],
-      "review_button": false
+      "review_button": false,
+      "when": {
+        "kinds": [
+          "lunch",
+          "dinner"
+        ]
+      },
+      "list_names": true
+    },
+    {
+      "title": "오일장 날짜 확인",
+      "text": "오일장은 정해진 날에만 열려요.",
+      "lead": 3,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "flag": "market"
+      },
+      "list_names": true
+    },
+    {
+      "title": "물때·통제 확인",
+      "text": "파도와 물때에 따라 들어가지 못하는 날이 있어요.",
+      "lead": 1,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "note": "물때"
+      },
+      "list_names": true
+    },
+    {
+      "title": "입장권 미리 사기",
+      "text": "온라인으로 사면 할인되거나 줄을 덜 서는 곳이 많아요.",
+      "lead": 1,
+      "months": [],
+      "review_button": false,
+      "when": {
+        "note": "입장료"
+      },
+      "list_names": true
+    },
+    {
+      "title": "물놀이 준비",
+      "text": "수영복·아쿠아슈즈·비치타월. 해수욕장 개장 기간을 확인하세요.",
+      "lead": 1,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "review_button": false,
+      "when": {
+        "places": [
+          "jc-iho",
+          "jc-samyang",
+          "e-hamdeok",
+          "e-gimnyeong",
+          "w-gwakji",
+          "w-hyeopjae",
+          "s-jungmun",
+          "s-soesokkak"
+        ]
+      },
+      "list_names": true
     },
     {
       "title": "바람막이·목도리 챙기기",
@@ -57,7 +170,9 @@
         2,
         3
       ],
-      "review_button": false
+      "review_button": false,
+      "when": {},
+      "list_names": false
     },
     {
       "title": "눈길 대비",
@@ -68,7 +183,14 @@
         1,
         2
       ],
-      "review_button": false
+      "review_button": false,
+      "when": {
+        "places": [
+          "s-1100",
+          "s-yeongsil"
+        ]
+      },
+      "list_names": true
     }
   ]
 }

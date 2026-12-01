@@ -407,3 +407,25 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 @media (min-width: 860px) {
   .region-step { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
 }
+
+/* ── 단계 표시 · 날짜별 컨셉 ── */
+.step-head { justify-content: flex-start; flex-wrap: wrap; }
+.step-head .aside { margin-left: auto; }
+.stepno { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; flex: none; align-self: center; }
+.trip .step-head { margin: 4px 0 14px; }
+.trip .pl-opts { margin-top: 16px; }
+.day-concepts { display: grid; gap: 8px; }
+.dc-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.dc-row.all { background: var(--tint); border-color: transparent; }
+.dc-day { display: grid; gap: 1px; min-width: 0; }
+.dc-day b { font-size: .9375rem; }
+.dc-day i { font-style: normal; font-size: .75rem; color: var(--sub); }
+.dc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.cc { padding: 8px 12px; border-radius: 999px; }
+.chip.cc b { font-size: .875rem; }
+.dc-help { font-size: .8125rem; color: var(--sub); margin-top: 4px; line-height: 1.6; }
+.dc-help b { color: var(--fg); font-weight: 600; }
+.checks .hit { font-size: .8125rem; font-weight: 600; color: var(--accent-ink); }
+@media (max-width: 560px) {
+  .dc-row { grid-template-columns: 1fr; gap: 8px; }
+}
