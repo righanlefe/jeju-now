@@ -43,23 +43,31 @@ const jejugo = data.site.links.jejugo;
         <div class="head"><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">여러 개 골라도 돼요</span></div>
         <div class="chips" id="concepts"></div>
         <div class="pl-opts">
+          <label for="nDays" id="nDaysWrap">여행 기간<select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select></label>
           <label for="arrive">첫날 제주 도착<select id="arrive"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
           <label for="depart">마지막 날 제주 출발<select id="depart"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00" selected>19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
           <label for="stay">숙소 근처<select id="stay"></select></label>
         </div>
+      </section>
+
+      <section class="sec wrap" aria-labelledby="h-region">
+        <div class="head"><h2 id="h-region">날짜별 지역 정하기</h2><span class="aside">비워 두면 추천대로</span></div>
+        <p class="lead-s">제주는 동서로 차로 1시간 반이 넘어요. 하루에 한 지역씩 도는 게 덜 지쳐요.</p>
+        <div class="region-step">
+          <div class="region-map" id="regionMap"></div>
+          <ul class="region-legend" id="regionLegend"></ul>
+        </div>
+        <div class="region-rows" id="regionRows"></div>
         <div class="plan-all">
           <button type="button" class="btn orange" id="planAllBtn">추천 일정 한 번에 만들기</button>
           <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
-          <p class="small">날짜마다 지역을 나눠 하루 5곳과 점심을 채워 드려요. 만든 뒤에 빼고 바꾸면 돼요.</p>
+          <label class="indoor" for="cafeAfter"><input type="checkbox" id="cafeAfter" checked> 점심 먹은 곳 근처에 카페가 많으면 식후 카페 넣기</label>
+          <p class="small">정한 지역대로 하루 5곳, 점심(카페가 모인 곳이면 식후 카페까지)을 채워 드려요. 먹거리를 고르면 저녁도 넣어요.</p>
         </div>
       </section>
 
       <section class="sec wrap pl" aria-labelledby="h-plan">
-        <div class="head"><h2 id="h-plan">하루씩 다듬기</h2>
-          <label class="ndays" id="nDaysWrap" for="nDays">
-            <select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select>
-          </label>
-        </div>
+        <div class="head"><h2 id="h-plan">하루씩 다듬기</h2></div>
         <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
         <p class="step">이 날 둘러볼 지역</p>
         <div class="chips sm" id="regions"></div>
@@ -69,6 +77,7 @@ const jejugo = data.site.links.jejugo;
             <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
             <div id="dayPlan"></div>
             <div class="warn" id="dayWarn" hidden></div>
+            <div class="slots" id="slots" aria-label="점심·식후 카페·저녁"></div>
             <div class="pl-tools">
               <button type="button" id="fillBtn">자동으로 채우기</button>
               <button type="button" id="sortBtn">동선대로 정렬</button>
@@ -77,7 +86,7 @@ const jejugo = data.site.links.jejugo;
             <p class="small">첫날은 도착 1시간 뒤, 다른 날은 09:30 출발. 이동 시간은 거리로 어림한 값이에요.</p>
           </div>
           <div class="pl-recs">
-            <div class="pl-day-head"><b id="recTitle">추천</b><span id="recCount"></span></div>
+            <div class="pl-day-head"><b id="recTitle">구경할 곳</b><span id="recCount"></span></div>
             <ul class="recs" id="recs"></ul>
             <button type="button" class="more" id="more" hidden></button>
           </div>

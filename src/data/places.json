@@ -17,7 +17,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-yongyeon",
@@ -36,7 +37,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-dongmun",
@@ -55,7 +57,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "jc-guksu",
@@ -74,7 +77,8 @@
       "image_alt": "수육을 얹은 고기국수",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "jc-seobudu",
@@ -93,7 +97,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "jc-market5",
@@ -115,7 +120,28 @@
       "market_days": [
         2,
         7
-      ]
+      ],
+      "kind": "meal"
+    },
+    {
+      "id": "jc-cafe-dodu",
+      "name": "도두·이호 해안 카페",
+      "region": "제주시내",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.5085,
+      "lng": 126.465,
+      "text": "비행기가 뜨는 바다를 보며 쉬는 해안 카페들.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
     },
     {
       "id": "jc-sarabong",
@@ -134,7 +160,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-arboretum",
@@ -153,7 +180,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-iho",
@@ -173,7 +201,8 @@
       "image_alt": "파도가 밀려오는 이호테우해변",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-dodubong",
@@ -192,7 +221,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-rainbow",
@@ -211,7 +241,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-samyang",
@@ -235,7 +266,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-mokgwana",
@@ -254,7 +286,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-nexon",
@@ -273,7 +306,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-museum",
@@ -292,7 +326,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-folk",
@@ -311,7 +346,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "jc-arario",
@@ -330,7 +366,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-hamdeok",
@@ -350,7 +387,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-seoubong",
@@ -372,7 +410,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-gimnyeong",
@@ -396,7 +435,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-woljeong",
@@ -416,7 +456,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-sehwa",
@@ -435,7 +476,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-sehwa5",
@@ -457,7 +499,88 @@
       "market_days": [
         5,
         0
-      ]
+      ],
+      "kind": "meal"
+    },
+    {
+      "id": "e-cafe-hamdeok",
+      "name": "함덕 해변 카페",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.5436,
+      "lng": 126.6685,
+      "text": "서우봉과 에메랄드빛 바다 앞 카페.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
+    },
+    {
+      "id": "e-cafe-sehwa",
+      "name": "세화 해변 카페",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.5258,
+      "lng": 126.8585,
+      "text": "해안도로를 따라 늘어선 바다 카페.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
+    },
+    {
+      "id": "e-meal-hamdeok",
+      "name": "함덕 식당가",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.542,
+      "lng": 126.67,
+      "text": "해변 앞 고기국수·해물 식당들.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
+    },
+    {
+      "id": "e-meal-pyoseon",
+      "name": "표선 식당가",
+      "region": "동부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.327,
+      "lng": 126.833,
+      "text": "표선해변 근처 흑돼지·해물 식당.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "e-haenyeo",
@@ -476,7 +599,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-bijarim",
@@ -495,7 +619,8 @@
       "image_alt": "빽빽한 비자나무 숲",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-darangshi",
@@ -515,7 +640,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-abu",
@@ -538,7 +664,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-sangum",
@@ -561,7 +688,8 @@
       "image_alt": "산굼부리의 억새 들판",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-saryeoni",
@@ -587,7 +715,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-ecoland",
@@ -606,7 +735,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-seongsan",
@@ -625,7 +755,8 @@
       "image_alt": "바다 위로 솟은 성산일출봉",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-gwangchigi",
@@ -647,7 +778,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-seopji",
@@ -666,7 +798,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-udo",
@@ -686,7 +819,8 @@
       "image_alt": "푸른 바다에 둘러싸인 우도",
       "indoor": false,
       "ferry": true,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-jongdal",
@@ -708,7 +842,8 @@
       "image_alt": "푸른 수국",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-honinji",
@@ -729,7 +864,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-borumwat",
@@ -754,7 +890,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-gasiri",
@@ -776,7 +913,8 @@
       "image_alt": "노란 유채꽃 들판",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-pony",
@@ -795,7 +933,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-seongeup",
@@ -814,7 +953,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-pyoseon",
@@ -833,7 +973,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "e-carrot",
@@ -857,7 +998,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "cafe"
     },
     {
       "id": "e-seongsanfood",
@@ -876,7 +1018,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "w-handam",
@@ -895,7 +1038,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-aewolcafe",
@@ -914,7 +1058,88 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "cafe"
+    },
+    {
+      "id": "w-cafe-hyeopjae",
+      "name": "협재·금능 해변 카페",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.3925,
+      "lng": 126.242,
+      "text": "비양도가 보이는 해변 카페들.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
+    },
+    {
+      "id": "w-meal-aewol",
+      "name": "애월 식당가",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.462,
+      "lng": 126.315,
+      "text": "애월 해안의 흑돼지·해물 식당.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
+    },
+    {
+      "id": "w-meal-hallim",
+      "name": "한림항 식당가",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.413,
+      "lng": 126.265,
+      "text": "갓 잡은 생선회와 고등어구이.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
+    },
+    {
+      "id": "w-meal-moseulpo",
+      "name": "모슬포 식당가",
+      "region": "서부",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.218,
+      "lng": 126.253,
+      "text": "사계절 회·해물 식당이 모인 항구.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "w-gwakji",
@@ -938,7 +1163,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-hyeopjae",
@@ -958,7 +1184,8 @@
       "image_alt": "협재해수욕장의 맑은 바다",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-hallimpark",
@@ -977,7 +1204,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-biyangdo",
@@ -997,7 +1225,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": true,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-saebyeol",
@@ -1021,7 +1250,8 @@
       "image_alt": "억새가 덮인 새별오름",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-981",
@@ -1040,7 +1270,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-arte",
@@ -1059,7 +1290,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-bonte",
@@ -1078,7 +1310,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-osulloc",
@@ -1098,7 +1331,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-camellia",
@@ -1124,7 +1358,8 @@
       "image_alt": "카멜리아힐 숲속 폭포",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-sanbang",
@@ -1143,7 +1378,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-songak",
@@ -1162,7 +1398,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-moseulpo",
@@ -1186,7 +1423,8 @@
       "image_alt": "모슬포항의 어선들",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "w-gapado",
@@ -1208,7 +1446,8 @@
       "image_alt": "초록 청보리밭",
       "indoor": false,
       "ferry": true,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-suwolbong",
@@ -1227,7 +1466,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-sinchang",
@@ -1246,7 +1486,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "w-marado",
@@ -1266,7 +1507,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": true,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-cheonjiyeon",
@@ -1285,7 +1527,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-jeongbang",
@@ -1304,7 +1547,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-oedolgae",
@@ -1323,7 +1567,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-saeyeon",
@@ -1342,7 +1587,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-olle",
@@ -1361,7 +1607,68 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
+    },
+    {
+      "id": "s-meal-jungmun",
+      "name": "중문 식당가",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 60,
+      "lat": 33.251,
+      "lng": 126.425,
+      "text": "중문관광단지 주변 흑돼지·갈치 식당.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": false,
+      "ferry": false,
+      "market_days": [],
+      "kind": "meal"
+    },
+    {
+      "id": "s-cafe-jungmun",
+      "name": "중문·대포 바다 카페",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.24,
+      "lng": 126.43,
+      "text": "주상절리 근처 바다가 보이는 카페.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
+    },
+    {
+      "id": "s-cafe-ijungseop",
+      "name": "이중섭거리 카페",
+      "region": "서귀포시",
+      "concepts": [
+        "먹거리"
+      ],
+      "months": [],
+      "stay": 40,
+      "lat": 33.2468,
+      "lng": 126.5643,
+      "text": "작은 공방과 카페가 모인 골목.",
+      "note": "",
+      "image": "",
+      "image_alt": "",
+      "indoor": true,
+      "ferry": false,
+      "market_days": [],
+      "kind": "cafe"
     },
     {
       "id": "s-ijungseop",
@@ -1380,7 +1687,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-soesokkak",
@@ -1400,7 +1708,8 @@
       "image_alt": "쇠소깍의 푸른 물",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-hueree",
@@ -1419,7 +1728,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-wimi",
@@ -1442,7 +1752,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-hyodon",
@@ -1465,7 +1776,8 @@
       "image_alt": "귤이 달린 감귤밭",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-keuneong",
@@ -1484,7 +1796,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-jusang",
@@ -1503,7 +1816,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-jungmun",
@@ -1529,7 +1843,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-teddy",
@@ -1548,7 +1863,8 @@
       "image_alt": "",
       "indoor": true,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-cheonjeyeon",
@@ -1567,7 +1883,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-yakcheon",
@@ -1586,7 +1903,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-eongdeongmul",
@@ -1607,7 +1925,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-submarine",
@@ -1626,7 +1945,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-yeongsil",
@@ -1646,7 +1966,8 @@
       "image_alt": "",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-1100",
@@ -1665,7 +1986,8 @@
       "image_alt": "서리 내린 1100고지 습지",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "sight"
     },
     {
       "id": "s-okdom",
@@ -1691,7 +2013,8 @@
       "image_alt": "노릇하게 구운 옥돔",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "s-bomok",
@@ -1715,7 +2038,8 @@
       "image_alt": "자리물회",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     },
     {
       "id": "s-galchi",
@@ -1739,7 +2063,8 @@
       "image_alt": "갈치조림",
       "indoor": false,
       "ferry": false,
-      "market_days": []
+      "market_days": [],
+      "kind": "meal"
     }
   ]
 }

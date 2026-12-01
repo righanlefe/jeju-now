@@ -363,3 +363,47 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
   .pl-opts { grid-template-columns: 1fr 1fr; }
   .pl-opts label:last-child { grid-column: 1 / -1; }
 }
+
+/* ── 지역 정하기 · 점심/카페/저녁 칸 ── */
+.pl-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.pl-opts label#nDaysWrap[hidden] { display: none; }
+.lead-s { color: var(--sub); font-size: .9375rem; margin: -6px 0 16px; }
+.region-step { display: grid; gap: 16px; align-items: center; }
+.region-map svg { width: 100%; height: auto; display: block; }
+.region-map .zone rect { fill: var(--tint); stroke: var(--bg); stroke-width: 3; }
+.region-map .zone.on rect { fill: var(--accent); fill-opacity: .28; }
+.region-map .zn { font-size: 13px; font-weight: 700; fill: var(--fg); text-anchor: middle; }
+.region-map .zd { font-size: 11px; font-weight: 600; fill: var(--accent-ink); text-anchor: middle; }
+.region-map .zone:not(.on) .zd { fill: var(--sub); }
+.region-map .isl-edge { fill: none; stroke: var(--sub); stroke-width: 1; }
+.region-map .apt { fill: var(--fg); }
+.region-map .halla { fill: var(--sub); }
+.region-map .apt-t { font-size: 10px; fill: var(--sub); }
+.region-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.region-legend li { display: grid; gap: 1px; padding-left: 10px; border-left: 2px solid var(--rule); }
+.region-legend b { font-size: .9375rem; }
+.region-legend span { font-size: .8125rem; color: var(--sub); }
+.region-legend .cafe-line { color: var(--accent-ink); font-weight: 600; }
+.region-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 18px; }
+.rr { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; font-size: .875rem; color: var(--sub); }
+.rr b { color: var(--fg); }
+.rr select { font: inherit; font-size: .9375rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 0; border-radius: 6px; padding: 9px; }
+.plan-all .indoor { grid-column: 1 / -1; margin-top: 4px; font-weight: 500; font-size: .875rem; }
+
+.slots { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.slot-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.slot-head b { font-size: .875rem; }
+.slot-head span { font-size: .8125rem; color: var(--sub); min-width: 0; }
+.slot-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { display: grid; text-align: left; gap: 1px; font: inherit; font-size: .8125rem; font-weight: 600; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+.opt i { font-style: normal; font-weight: 400; font-size: .75rem; color: var(--sub); }
+.opt.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.opt.on i { color: var(--bg); opacity: .75; }
+.opt.none { align-self: stretch; display: flex; align-items: center; color: var(--sub); }
+.meal-tag.cafe { background: var(--fg); color: var(--bg); }
+.zone-tag { display: inline-block; margin-left: 6px; font-size: .6875rem; font-weight: 600; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
+.rec-meta u { text-decoration: none; color: var(--accent-ink); font-weight: 600; }
+
+@media (min-width: 860px) {
+  .region-step { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+}

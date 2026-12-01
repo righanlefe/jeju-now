@@ -189,7 +189,8 @@ if (document.body.dataset.page === 'trip') {
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
       root: $('planner'), concepts: $('concepts'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'),
-      arrive: $('arrive'), depart: $('depart'), stay: $('stay'), indoor: $('indoorOnly'), planAllBtn: $('planAllBtn'), undo: $('undoBtn'),
+      arrive: $('arrive'), depart: $('depart'), stay: $('stay'), indoor: $('indoorOnly'), cafeAfter: $('cafeAfter'),
+      regionMap: $('regionMap'), regionLegend: $('regionLegend'), regionRows: $('regionRows'), slots: $('slots'), planAllBtn: $('planAllBtn'), undo: $('undoBtn'),
       bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'), summaryTitle: $('h-sum'),
       dayTabs: $('dayTabs'), regions: $('regions'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
