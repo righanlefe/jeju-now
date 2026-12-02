@@ -1,0 +1,18 @@
+{
+  "id": "bangeo",
+  "active": true,
+  "name": "최남단 방어축제",
+  "start": "11-15",
+  "end": "11-25",
+  "when": "11월 중하순",
+  "place": "서귀포 모슬포항",
+  "line": "대방어 맨손 잡기, 해체 쇼와 시식.",
+  "tag": "",
+  "last": "",
+  "confirmed_start": "2026-11-19",
+  "confirmed_end": "2026-11-22",
+  "url": "https://www.jeju.com/blog/jeju-mosulpo-yellowtail-festival",
+  "image": "/img/fest-bang.webp",
+  "image_alt": "모슬포항 방파제와 어선",
+  "checked": "2026-11-19"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sora",
+  "active": true,
+  "name": "우도소라축제",
+  "start": "04-20",
+  "end": "04-30",
+  "when": "4월 말",
+  "place": "우도 천진항",
+  "line": "우도 뿔소라 요리와 소라 경매.",
+  "tag": "도 지정 최우수",
+  "last": "2026년 4.24–25",
+  "confirmed_start": "",
+  "confirmed_end": "",
+  "url": "",
+  "image": "/img/fest-sora.webp",
+  "image_alt": "푸른 바다에 둘러싸인 우도 해안 언덕",
+  "checked": ""
+}

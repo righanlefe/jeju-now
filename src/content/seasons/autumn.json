@@ -1,0 +1,141 @@
+{
+  "season": "가을",
+  "months_label": "9~10월",
+  "months": [
+    9,
+    10
+  ],
+  "ready": false,
+  "hero": {
+    "image": "/img/spot-sangum.webp",
+    "image_alt": "산굼부리를 덮은 억새 들판",
+    "headline": "억새가 은빛으로 흔들리는 오름의 계절",
+    "keywords": "억새 · 갈치 · 오름"
+  },
+  "plan": {
+    "title": "가을 2박 3일, 오름과 억새 따라",
+    "lead": "선선한 날씨에 오름을 하나씩. 저녁은 제철 갈치로.",
+    "days": [
+      {
+        "title": "1일차 · 서부",
+        "stops": [
+          {
+            "time": "11:00",
+            "place": "제주공항 도착"
+          },
+          {
+            "time": "12:30",
+            "place": "새별오름"
+          },
+          {
+            "time": "14:30",
+            "place": "오설록"
+          },
+          {
+            "time": "16:30",
+            "place": "협재해수욕장 노을"
+          }
+        ]
+      },
+      {
+        "title": "2일차 · 동부",
+        "stops": [
+          {
+            "time": "09:30",
+            "place": "아부오름"
+          },
+          {
+            "time": "11:00",
+            "place": "산굼부리"
+          },
+          {
+            "time": "13:00",
+            "place": "성산포 갈치 점심"
+          },
+          {
+            "time": "15:00",
+            "place": "성산일출봉"
+          }
+        ]
+      },
+      {
+        "title": "3일차 · 서귀포",
+        "stops": [
+          {
+            "time": "09:30",
+            "place": "쇠소깍"
+          },
+          {
+            "time": "11:00",
+            "place": "휴애리 핑크뮬리"
+          },
+          {
+            "time": "12:30",
+            "place": "서귀포 갈치조림"
+          },
+          {
+            "time": "15:00",
+            "place": "제주공항"
+          }
+        ]
+      }
+    ]
+  },
+  "bus": {
+    "label": "부릉제주 버스투어",
+    "title": "운전 없이 가을 오름 하루",
+    "text": "새별오름 억새 · 오설록 · 노을 →",
+    "image": "/img/spot-oreum.webp",
+    "image_alt": "억새가 덮인 새별오름"
+  },
+  "spots": [
+    {
+      "name": "새별오름",
+      "text": "10월 억새가 은빛으로 가장 좋을 때.",
+      "image": "/img/spot-oreum.webp",
+      "image_alt": "억새가 덮인 새별오름"
+    },
+    {
+      "name": "산굼부리",
+      "text": "분화구를 둘러싼 억새 평원.",
+      "image": "/img/spot-sangum.webp",
+      "image_alt": "산굼부리의 억새 들판"
+    },
+    {
+      "name": "쇠소깍",
+      "text": "선선한 날씨에 걷기 좋은 계곡 산책.",
+      "image": "/img/spot-sso.webp",
+      "image_alt": "숲으로 둘러싸인 쇠소깍의 푸른 물"
+    },
+    {
+      "name": "추자도",
+      "text": "올레 18-1코스를 걷고 참굴비 한 상.",
+      "image": "/img/fest-gulbi.webp",
+      "image_alt": "항구와 마을이 내려다보이는 추자도"
+    }
+  ],
+  "foods": [
+    {
+      "name": "고기국수",
+      "where": "제주시 국수거리 · 사계절",
+      "text": "돼지 뼈 국물에 두툼한 수육을 얹은 제주식 국수.",
+      "image": "/img/food-guksu.webp",
+      "image_alt": "수육을 얹은 뽀얀 국물의 고기국수"
+    },
+    {
+      "name": "몸국",
+      "where": "제주 전역 · 사계절",
+      "text": "모자반(몸)과 돼지 육수로 끓인 걸쭉한 국. 잔칫날 먹던 제주 음식이에요.",
+      "image": "/img/food-momguk.webp",
+      "image_alt": "모자반이 듬뿍 들어간 몸국"
+    },
+    {
+      "name": "갈치조림",
+      "where": "서귀포 · 9~12월",
+      "text": "통통한 은갈치를 무와 함께 매콤하게. 대부분 2인분부터 주문받아요.",
+      "image": "/img/food-galchi.webp",
+      "image_alt": "무와 함께 끓인 매콤한 갈치조림"
+    }
+  ],
+  "food_note": "가게 이름은 JJ가 직접 먹어 본 곳으로 채워 넣을 자리예요."
+}

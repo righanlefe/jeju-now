@@ -1,0 +1,18 @@
+{
+  "id": "gyul",
+  "active": true,
+  "name": "제주감귤박람회",
+  "start": "11-15",
+  "end": "11-25",
+  "when": "11월 중하순",
+  "place": "서귀포",
+  "line": "품종별 귤 시식과 감귤 가공품 장터.",
+  "tag": "",
+  "last": "",
+  "confirmed_start": "2026-11-19",
+  "confirmed_end": "2026-11-23",
+  "url": "https://travelmapjourney.com/jeju-citrus-expo-2026-dates-overlap/",
+  "image": "/img/fest-gyul.webp",
+  "image_alt": "노랗게 익은 귤과 반으로 자른 귤",
+  "checked": "2026-11-19"
+}

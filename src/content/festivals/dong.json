@@ -1,0 +1,18 @@
+{
+  "id": "dong",
+  "active": true,
+  "name": "동백꽃 축제",
+  "start": "12-01",
+  "end": "12-31",
+  "when": "12월",
+  "place": "카멜리아힐·휴애리 등",
+  "line": "붉은 동백 아래에서 겨울 사진 한 장.",
+  "tag": "",
+  "last": "",
+  "confirmed_start": "",
+  "confirmed_end": "",
+  "url": "https://www.jeju.com/blog/spots-jeju-december-festivals-events",
+  "image": "/img/fest-dong.webp",
+  "image_alt": "활짝 핀 붉은 동백꽃",
+  "checked": ""
+}

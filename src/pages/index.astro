@@ -2,12 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import Spots from '../components/Spots.astro';
 import Foods from '../components/Foods.astro';
-import { data, seasonOf, kstMonth, asset, link } from '../lib/data.js';
+import { data, seasonFor, asset, link } from '../lib/data.js';
 
-const { site } = data;
-const season = seasonOf(kstMonth());
-const spots = data.spots.filter((x) => x.seasons.includes(season));
-const foods = data.foods.filter((x) => x.seasons.includes(season));
+const { site, report } = data;
+const S = seasonFor();                       // 이번 달의 계절 화면 (관리자 화면 '계절 화면')
+const season = S.season;
+const spots = S.spots || [];
+const foods = S.foods || [];
+// 이번 주 리포트: 날짜로 '11월 셋째 주 · 11.18 확인'을 만들고, 4주가 지나면 자동으로 숨김
+const rd = report.date ? new Date(report.date + 'T00:00:00+09:00') : null;
+const kstNow = new Date(Date.now() + 9 * 3600e3);
+const reportAge = rd ? Math.floor((kstNow.getTime() - rd.getTime() - 9 * 3600e3) / 864e5) : null;
+const showReport = report.show !== false && report.title && (reportAge == null || reportAge <= 28);
+const rM = rd ? Number(report.date.slice(5, 7)) : 0, rD = rd ? Number(report.date.slice(8, 10)) : 0;
+const week = rd ? `${rM}월 ${['첫째', '둘째', '셋째', '넷째', '다섯째'][Math.ceil(rD / 7) - 1]} 주` : '';
 // 날짜가 확정된 축제는 검색엔진용 구조화 데이터로도 내보냄
 const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
   '@context': 'https://schema.org', '@type': 'Event', name: f.name,
@@ -17,15 +25,15 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
   description: f.line, ...(f.url ? { url: f.url } : {}),
 }));
 ---
-<Layout title="지금제주 · 지금 제주에서 할 것" description={`${site.hero.headline}. 이번 달 제주 축제, 지금 가면 좋은 곳과 제철 먹거리.`} page="now">
+<Layout title="지금제주 · 지금 제주에서 할 것" description={`${S.hero.headline}. 이번 달 제주 축제, 지금 가면 좋은 곳과 제철 먹거리.`} page="now">
   {events.length > 0 && <script slot="head" type="application/ld+json" set:html={JSON.stringify(events)} />}
   <header class="hero">
-    <img src={asset(site.hero.image)} alt={site.hero.image_alt} fetchpriority="high" width="1600" height="1148" />
+    <img src={asset(S.hero.image)} alt={S.hero.image_alt} fetchpriority="high" width="1600" height="1148" />
     <div class="copy">
       <div class="wrap">
         <span class="when" id="when">{season}</span>
-        <h1>{site.hero.headline}</h1>
-        <span class="kw">{site.hero.keywords}</span>
+        <h1>{S.hero.headline}</h1>
+        <span class="kw">{S.hero.keywords}</span>
       </div>
     </div>
   </header>
@@ -37,18 +45,20 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       <p class="small">{site.festival_checked.replaceAll('-', '.')} 확인 · {site.festival_note}</p>
     </section>
 
+    {showReport && (
     <section class="sec now wrap" aria-labelledby="h-now">
-      <div class="head"><h2 id="h-now">이번 주 제주</h2><span class="aside">{site.report.checked}</span></div>
+      <div class="head"><h2 id="h-now">이번 주 제주</h2><span class="aside">{rM}.{rD} 확인</span></div>
       <article class="report" aria-labelledby="h-report">
-        <img src={asset(site.report.image)} alt={site.report.image_alt} loading="lazy" width="1200" height="800" />
+        {report.image && <img src={asset(report.image)} alt={report.image_alt} loading="lazy" width="1200" height="800" />}
         <div>
-          <div class="t"><span>{site.report.label}</span><span>{site.report.week}</span></div>
-          <h3 id="h-report">{site.report.title}</h3>
-          <p>{site.report.text}</p>
-          {site.report.link && <a href={site.report.link} class="small" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{site.report.link_text}</a>}
+          <div class="t"><span>이번 주 리포트</span><span>{week}</span></div>
+          <h3 id="h-report">{report.title}</h3>
+          <p>{report.text}</p>
+          {report.link && <a href={report.link} class="small" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{report.link_text || '자세히 보기'}</a>}
         </div>
       </article>
     </section>
+    )}
 
     <section class="sec wrap" aria-labelledby="h-spots">
       <div class="head"><h2 id="h-spots">{season}에 가면 좋은 곳</h2><span class="aside" id="spotsCount">{spots.length}곳</span></div>
@@ -58,14 +68,14 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
     <section class="sec food wrap" aria-labelledby="h-food">
       <div class="head"><h2 id="h-food">{season}에 먹어야 할 것</h2><span class="aside" id="foodCount">{foods.length}가지</span></div>
       <Foods items={foods} id="foodNow" />
-      {site.food_note && <p class="small">{site.food_note}</p>}
+      {S.food_note && <p class="small">{S.food_note}</p>}
     </section>
 
     <section class="sec plan wrap" aria-labelledby="h-plan">
-      <div class="head"><h2 id="h-plan">{site.plan.title}</h2></div>
-      <p class="lead">{site.plan.lead}</p>
+      <div class="head"><h2 id="h-plan">{S.plan.title}</h2></div>
+      <p class="lead">{S.plan.lead}</p>
       <div class="days">
-        {site.plan.days.map((d) => (
+        {S.plan.days.map((d) => (
           <div class="day"><h3>{d.title}</h3><ol>
             {d.stops.map((s) => <li><time>{s.time}</time><span>{s.place}</span></li>)}
           </ol></div>
@@ -83,10 +93,10 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       </a>
     </section>
 
-    <section class="sec wrap" aria-label={site.bus.label}>
-      <a class="bus" href={site.bus.link} target="_blank" rel="noopener">
-        <img src={asset(site.bus.image)} alt={site.bus.image_alt} loading="lazy" width="1600" height="1000" />
-        <div><small>{site.bus.label}</small><strong>{site.bus.title}</strong><span>{site.bus.text}</span></div>
+    <section class="sec wrap" aria-label={S.bus.label}>
+      <a class="bus" href={site.links.bus} target="_blank" rel="noopener">
+        <img src={asset(S.bus.image)} alt={S.bus.image_alt} loading="lazy" width="1600" height="1000" />
+        <div><small>{S.bus.label}</small><strong>{S.bus.title}</strong><span>{S.bus.text}</span></div>
       </a>
     </section>
   </main>

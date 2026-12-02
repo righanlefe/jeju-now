@@ -1,107 +1,13 @@
 {
-  "hero": {
-    "image": "/img/hero.webp",
-    "image_alt": "귤이 노랗게 익은 제주 감귤밭과 돌담 너머 나무들",
-    "headline": "바람이 차가워지면, 귤이 가장 달아요",
-    "keywords": "감귤 · 방어 · 동백"
-  },
-  "report": {
-    "image": "/img/report.webp",
-    "image_alt": "상고대로 하얗게 덮인 한라산 정상 부근",
-    "label": "이번 주 리포트",
-    "week": "11월 셋째 주",
-    "checked": "11.18 확인",
-    "title": "한라산 위쪽, 상고대가 피기 시작했어요",
-    "text": "18일 아침 영하로 떨어지면서 1100고지 위쪽 나뭇가지가 하얗게 얼었어요. 해가 오르면 금방 녹으니 오전 10시 전에 도착하는 게 좋아요.",
-    "link": "https://www.instagram.com/",
-    "link_text": "인스타그램에서 영상으로 보기"
-  },
-  "plan": {
-    "title": "겨울 2박 3일, 서쪽에서 남쪽으로",
-    "lead": "렌터카로 하루 이동 2시간 안쪽. 부모님과 함께여도 무리 없는 동선이에요.",
-    "days": [
-      {
-        "title": "1일차 · 서부",
-        "stops": [
-          {
-            "time": "11:00",
-            "place": "제주공항 도착"
-          },
-          {
-            "time": "13:00",
-            "place": "모슬포항 방어 점심"
-          },
-          {
-            "time": "15:00",
-            "place": "카멜리아힐"
-          },
-          {
-            "time": "17:00",
-            "place": "새별오름 노을"
-          }
-        ]
-      },
-      {
-        "title": "2일차 · 서귀포",
-        "stops": [
-          {
-            "time": "10:00",
-            "place": "감귤밭 귤 따기"
-          },
-          {
-            "time": "12:30",
-            "place": "매일올레시장 점심"
-          },
-          {
-            "time": "14:30",
-            "place": "위미 동백길"
-          },
-          {
-            "time": "16:30",
-            "place": "쇠소깍 산책"
-          }
-        ]
-      },
-      {
-        "title": "3일차 · 한라산 넘어",
-        "stops": [
-          {
-            "time": "09:30",
-            "place": "1100고지 습지"
-          },
-          {
-            "time": "12:00",
-            "place": "제주시 고기국수"
-          },
-          {
-            "time": "14:00",
-            "place": "동문시장 귤 택배"
-          },
-          {
-            "time": "16:00",
-            "place": "제주공항"
-          }
-        ]
-      }
-    ]
-  },
-  "bus": {
-    "label": "부릉제주 버스투어",
-    "title": "운전 없이 겨울 서쪽 하루",
-    "text": "방어 점심 · 동백 수목원 · 오름 노을 →",
-    "link": "https://righanlefe.github.io/VROOMJEJU/?utm_source=jejunow&utm_medium=referral&utm_campaign=bus",
-    "image": "/img/bus.webp",
-    "image_alt": "넓은 들판 너머로 보이는 새별오름"
-  },
   "links": {
     "jejugo": "https://jejugo.net/?utm_source=jejunow&utm_medium=referral&utm_campaign=review",
     "kakao": "https://pf.kakao.com/_Kkttn",
     "instagram": "https://www.instagram.com/",
-    "select": "https://example.com/"
+    "select": "https://example.com/",
+    "bus": "https://righanlefe.github.io/VROOMJEJU/?utm_source=jejunow&utm_medium=referral&utm_campaign=bus"
   },
   "festival_note": "'예정'은 해마다 열리는 시기예요. 가기 전에 공식 페이지를 확인하세요.",
   "festival_checked": "2026-11-19",
-  "food_note": "가게 이름은 JJ가 직접 먹어 본 곳으로 채워 넣을 자리예요.",
   "credits": [
     {
       "title": "Moseulpo Port 01.jpg",

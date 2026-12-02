@@ -1,10 +1,10 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { data, asset, link } from '../lib/data.js';
+import { data, asset, link, seasonFor } from '../lib/data.js';
 
 interface Props { title: string; description: string; page: 'now' | 'trip'; ogImage?: string }
-const { title, description, page, ogImage = data.site.hero.image } = Astro.props;
+const { title, description, page, ogImage = seasonFor()?.hero?.image } = Astro.props;
 const { site } = data;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
