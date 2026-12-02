@@ -65,20 +65,18 @@ npm run dev        # http://localhost:4321
   - 관람료: 추천 카드에 보이고, 완성 일정에 어른 1인 예상 관람료 합계를 냅니다.
   - 예약 필요·쉬는 요일·관람료: 준비 체크리스트 항목이 켜집니다.
 
-## 관리자 화면 (/admin) 켜기
+## 관리자 화면 (/admin) 로그인 — 비밀번호
 
-로그인 방법은 둘 중 하나입니다.
+제주셀렉트·부릉제주 관리자 페이지와 같은 방식입니다.
 
-   **A. 토큰으로 로그인 (설정 5분, 혼자 관리할 때)**
-   GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token
-   → Repository access: 이 저장소만 → Permissions: **Contents: Read and write** → 만들기.
-   `https://righanlefe.github.io/jeju-now/admin/` 에서 "Sign In with Token"을 누르고 붙여 넣습니다. 토큰은 그 브라우저에만 저장됩니다.
+1. **처음 한 번**: https://righanlefe.github.io/jeju-now/admin/ 을 열면 "관리자 비밀번호 만들기"가 나옵니다.
+   GitHub 토큰(jeju-now만, Contents: Read and write)을 붙여 넣고 새 비밀번호(10자 이상)를 정하면,
+   토큰이 비밀번호로 암호화(PBKDF2-SHA256 60만 회 + AES-GCM)되어 `public/admin/admin-key.json`에 저장됩니다.
+2. **그다음부터**: 어느 기기에서든 비밀번호만 넣으면 들어갑니다. 한 번 들어간 기기는 관리자 화면에서 로그아웃할 때까지 바로 열립니다.
+3. **비밀번호를 잊었거나 토큰이 만료되면**: 비밀번호 화면 아래 "다시 설정"에서 새 토큰과 새 비밀번호를 넣습니다.
 
-   **B. "GitHub로 로그인" 버튼 (여러 사람이 관리할 때)**
-   [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) 워커를 Cloudflare(jejugo.net과 같은 계정)에 배포하고 GitHub OAuth App을 만든 뒤,
-   `config.yml`의 `base_url`에 워커 주소를 넣습니다. 함께 관리할 사람은 저장소 Collaborator로 초대합니다.
-
-휴대폰 브라우저에서도 열립니다.
+- 열쇠 파일은 공개 저장소에 있으므로 추측하기 어려운 긴 비밀번호를 쓰세요. 토큰은 jeju-now 저장소 하나만 고칠 수 있게 만들어 피해 범위를 줄입니다.
+- 관리자 화면 프로그램(Sveltia CMS)은 0.268.0으로 고정했습니다. 올릴 때는 `public/admin/index.html`의 `CMS_SRC` 버전을 바꾸고 한 번 확인하세요.
 
 ## 운영 루틴 → 관리자 화면 메뉴
 

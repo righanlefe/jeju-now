@@ -5,7 +5,189 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>지금제주 콘텐츠 관리</title>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+  <style>
+    :root { --bg: #fff; --fg: #111214; --sub: #6b6e75; --rule: #e6e7ea; --tint: #f3f4f6; --accent: #ff7a1a; --err: #c2410c; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111214; --fg: #f2f2f3; --sub: #9a9ca3; --rule: #26282c; --tint: #1b1c1f; --err: #ff9a4d; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+    .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+    .box { width: 100%; max-width: 420px; display: grid; gap: 16px; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--sub); }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.03em; }
+    p { margin: 0; color: var(--sub); font-size: .9375rem; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; }
+    input { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--rule); background: var(--tint); color: var(--fg); width: 100%; }
+    input:focus { outline: none; border-color: var(--fg); }
+    button { font: inherit; cursor: pointer; }
+    .btn { border: 0; border-radius: 8px; padding: 14px; font-weight: 700; background: var(--fg); color: var(--bg); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .link { background: none; border: 0; padding: 0; color: var(--sub); font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+    .msg { font-size: .9375rem; font-weight: 600; color: var(--err); min-height: 1.5em; }
+    ol { margin: 0; padding-left: 20px; font-size: .875rem; color: var(--sub); display: grid; gap: 4px; }
+    ol a { color: var(--fg); font-weight: 600; }
+    .note { font-size: .8125rem; color: var(--sub); background: var(--tint); border-radius: 8px; padding: 10px 12px; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
-<body></body>
+<body>
+  <!-- 관리자 비밀번호 로그인
+       GitHub 토큰을 비밀번호로 암호화(PBKDF2-SHA256 60만 회 + AES-GCM)해 admin-key.json에 두고,
+       비밀번호로 풀어 Sveltia CMS에 로그인시킨다 (제주셀렉트·부릉제주 관리자 페이지와 같은 방식). -->
+  <div class="gate" id="gate">
+    <div class="box">
+      <span class="brand">지금제주 관리자</span>
+
+      <section id="vLoading"><p>불러오는 중…</p></section>
+
+      <section id="vLogin" hidden>
+        <form id="fLogin">
+          <h1>관리자 비밀번호</h1>
+          <label for="pw">비밀번호<input type="password" id="pw" autocomplete="current-password" required></label>
+          <button class="btn" type="submit" id="bLogin">들어가기</button>
+          <p class="msg" id="mLogin" role="alert"></p>
+        </form>
+        <button class="link" type="button" id="toSetup">비밀번호를 잊었거나 GitHub 토큰이 만료됐어요 (다시 설정)</button>
+      </section>
+
+      <section id="vSetup" hidden>
+        <form id="fSetup">
+          <h1 id="setupTitle">관리자 비밀번호 만들기</h1>
+          <p>처음 한 번만 하면 돼요. 그다음부터는 어느 기기에서든 <b>비밀번호만</b> 넣으면 들어가요.</p>
+          <ol>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 열어 로그인</li>
+            <li>Repository access → <b>Only select repositories</b> → <b>jeju-now</b></li>
+            <li>Permissions → <b>Contents</b>를 <b>Read and write</b>로</li>
+            <li><b>Generate token</b> → 나온 토큰(github_pat_…)을 아래에 붙여 넣기</li>
+          </ol>
+          <label for="tk">GitHub 토큰<input type="password" id="tk" autocomplete="off" placeholder="github_pat_…" required></label>
+          <label for="pw1">새 관리자 비밀번호 (10자 이상)<input type="password" id="pw1" autocomplete="new-password" minlength="10" required></label>
+          <label for="pw2">비밀번호 확인<input type="password" id="pw2" autocomplete="new-password" minlength="10" required></label>
+          <p class="note">암호화된 열쇠 파일은 공개 저장소에 올라가요. 추측하기 어려운 긴 비밀번호(예: 단어 3~4개 조합)를 쓰세요. 비밀번호를 바꾸면 예전 비밀번호는 바로 쓸 수 없어요.</p>
+          <button class="btn" type="submit" id="bSetup">비밀번호 저장하고 들어가기</button>
+          <p class="msg" id="mSetup" role="alert"></p>
+        </form>
+        <button class="link" type="button" id="toLogin" hidden>비밀번호로 들어가기</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const REPO = 'righanlefe/jeju-now', BRANCH = 'main', KEY_PATH = 'public/admin/admin-key.json';
+    const CMS_SRC = 'https://unpkg.com/@sveltia/cms@0.268.0/dist/sveltia-cms.js';   // 버전 고정
+    const USER_KEY = 'sveltia-cms.user';
+    const ITER = 600000;
+    const $ = (id) => document.getElementById(id);
+    const show = (v) => ['vLoading', 'vLogin', 'vSetup'].forEach((k) => { $(k).hidden = k !== v; });
+    const b64 = (u8) => btoa(String.fromCharCode(...u8));
+    const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    let keyFile = null;
+
+    // ── 암호화 ──
+    async function deriveKey(password, salt, iter) {
+      if (!window.crypto?.subtle) throw new Error('https 주소로 접속해야 비밀번호 기능을 쓸 수 있어요.');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+    async function encrypt(token, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt, ITER);
+      const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ token }))));
+      return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: b64(salt), iv: b64(iv), data: b64(data) };
+    }
+    async function decrypt(file, password) {
+      const key = await deriveKey(password, unb64(file.salt), file.iter || ITER);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(file.iv) }, key, unb64(file.data));
+      return JSON.parse(new TextDecoder().decode(plain)).token;
+    }
+
+    // ── GitHub ──
+    const gh = (path, token, init = {}) => fetch(`https://api.github.com/repos/${REPO}${path}`, {
+      ...init, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, ...(init.headers || {}) },
+    });
+    async function checkToken(token) {
+      const r = await gh('', token).catch(() => null);
+      if (!r) throw new Error('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+      if (r.status === 401) throw new Error('토큰이 맞지 않거나 만료됐어요. 새 토큰을 만들어 주세요.');
+      if (r.status === 404) throw new Error('이 토큰으로는 jeju-now 저장소를 볼 수 없어요. 토큰을 만들 때 jeju-now를 골랐는지 확인해 주세요.');
+      const j = await r.json();
+      if (!j.permissions?.push) throw new Error('이 토큰은 읽기만 할 수 있어요. Contents를 Read and write로 바꿔 주세요.');
+    }
+    async function fetchKeyFile() {
+      for (const url of ['./admin-key.json', `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${KEY_PATH}?t=${Date.now()}`]) {
+        try { const r = await fetch(url, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch { /* 다음 주소 */ }
+      }
+      return null;
+    }
+    async function saveKeyFile(file, token) {
+      const cur = await gh(`/contents/${KEY_PATH}?ref=${BRANCH}`, token);
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      const r = await gh(`/contents/${KEY_PATH}`, token, {
+        method: 'PUT',
+        body: JSON.stringify({ message: '관리자 비밀번호 설정', branch: BRANCH, content: btoa(JSON.stringify(file, null, 2) + '\n'), ...(sha ? { sha } : {}) }),
+      });
+      if (!r.ok) throw new Error('열쇠 파일을 저장하지 못했어요. 토큰 권한(Contents: Read and write)을 확인해 주세요.');
+    }
+
+    // ── 관리자 화면 열기: 토큰을 Sveltia 로그인 정보로 저장하고 불러옴 ──
+    function openCms(token) {
+      if (token) { try { localStorage.setItem(USER_KEY, JSON.stringify({ backendName: 'github', token })); } catch { /* 저장 불가 */ } }
+      $('gate').remove();
+      const s = document.createElement('script');
+      s.type = 'module'; s.src = CMS_SRC;
+      document.head.appendChild(s);
+    }
+
+    $('fLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('bLogin'), msg = $('mLogin');
+      btn.disabled = true; btn.textContent = '확인하는 중…'; msg.textContent = '';
+      try {
+        let token;
+        try { token = await decrypt(keyFile, $('pw').value); } catch (err) { throw new Error(err.message.includes('https') ? err.message : '비밀번호가 맞지 않아요.'); }
+        await checkToken(token);
+        openCms(token);
+      } catch (err) {
+        msg.textContent = err.message;
+        if (/토큰/.test(err.message)) msg.textContent += ' 아래 "다시 설정"을 눌러 새 토큰을 연결해 주세요.';
+        btn.disabled = false; btn.textContent = '들어가기';
+      }
+    });
+
+    $('fSetup').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('bSetup'), msg = $('mSetup');
+      const token = $('tk').value.trim(), p1 = $('pw1').value, p2 = $('pw2').value;
+      msg.textContent = '';
+      if (p1.length < 10) return (msg.textContent = '비밀번호는 10자 이상으로 정해 주세요.');
+      if (p1 !== p2) return (msg.textContent = '두 비밀번호가 달라요.');
+      btn.disabled = true; btn.textContent = '저장하는 중…';
+      try {
+        await checkToken(token);
+        await saveKeyFile(await encrypt(token, p1), token);
+        openCms(token);
+      } catch (err) {
+        msg.textContent = err.message;
+        btn.disabled = false; btn.textContent = '비밀번호 저장하고 들어가기';
+      }
+    });
+
+    $('toSetup').addEventListener('click', () => { $('setupTitle').textContent = '비밀번호·토큰 다시 설정'; $('toLogin').hidden = false; show('vSetup'); $('tk').focus(); });
+    $('toLogin').addEventListener('click', () => { show('vLogin'); $('pw').focus(); });
+    // ── 시작 ──
+    (async () => {
+      // 이 기기에서 이미 들어온 적이 있으면 바로 (관리자 화면에서 '로그아웃'하면 다시 비밀번호를 물어요)
+      try {
+        const cached = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+        if (cached?.backendName === 'github' && cached.token) return openCms();
+      } catch { /* 무시 */ }
+      keyFile = await fetchKeyFile();
+      if (keyFile) { show('vLogin'); $('pw').focus(); }
+      else show('vSetup');
+    })();
+
+  })();
+  </script>
+</body>
 </html>
