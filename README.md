@@ -16,7 +16,8 @@ Astro(정적 사이트) + GitHub Pages(호스팅, GitHub Actions로 자동 배�
 src/data/report.json        ← 매주: 이번 주 리포트 (4주 지나면 자동으로 숨김)
 src/content/festivals/      ← 매월: 축제 (하나당 파일 하나)
 src/content/months/         ← 월별: 1~12월 꽃·제철 먹거리·평년 기온
-src/content/seasons/        ← 계절: 봄·여름·가을·겨울 첫 화면·추천 2박 3일·가볼 곳·먹거리·버스투어 배너
+src/content/picks/          ← 계절 추천: 가볼 곳·먹거리·추천 2박 3일 (관리자 ③)
+src/content/seasons/        ← 계절: 첫 화면 사진·카피·버스투어 배너·해당 달 (관리자 ⑤)
                                '해당 달'이 되면 자동으로 바뀜 (매일 0시 다시 빌드)
 src/data/site.json, checklist.json ← 설정: 링크·안내 문구·사진 출처, 여행 준비 체크리스트
 src/content/places/ ← 관광지·식당·카페 (장소 하나 = 파일 하나). 위치·주소·영업시간·관람료·구분·예약·실내·배·오일장·마지막 확인일

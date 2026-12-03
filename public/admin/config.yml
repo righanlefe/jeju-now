@@ -1,5 +1,5 @@
 # 지금제주 관리자 화면(/admin) 설정 — Sveltia CMS (Decap CMS와 같은 형식)
-# 메뉴는 '고치는 주기' 순서: 매주 → 매월 → 계절 → 수시(관광지) → 설정
+# 메뉴는 '고치는 주기' 순서: 매주 → 매월(축제) → 계절 추천 → 월별 → 시즌 화면 → 수시(관광지) → 설정
 # 저장하면 GitHub 저장소에 커밋되고, GitHub Actions가 2~3분 안에 새로 배포합니다.
 backend:
   name: github
@@ -80,8 +80,84 @@ collections:
       - { name: visitjeju_keyword, label: "비짓제주 검색어 (이름이 다를 때, 쉼표로 여러 개)", required: false, hint: "예: 카멜리아힐 동백축제. 비짓제주 제목에 이 말이 들어간 행사를 이 축제로 봐요." }
       - { name: visitjeju_id, label: "비짓제주 콘텐츠 ID (자동 연결이 틀릴 때만, 예: CNTS_300000000014512)", required: false, hint: "비워 두면 이름으로 찾아 올해 날짜를 매일 자동으로 채워요. 위 '올해 확정 날짜'를 직접 넣으면 그게 우선이에요." }
 
+  # ═════════ 계절 추천 (자주 고치는 것) ═════════
+  # 첫 화면의 '○○에 가면 좋은 곳'·'○○에 먹어야 할 것'·추천 2박 3일. 계절마다 파일 하나 (src/content/picks/).
+  - name: picks
+    label: "③ 계절 추천 · 가볼 곳·먹거리·추천 일정"
+    label_singular: 계절 추천
+    description: "첫 화면의 'OO에 가면 좋은 곳', 'OO에 먹어야 할 것', '추천 2박 3일'을 고쳐요. 지금 보이는 계절을 고르세요 (11~2월 = 겨울). 항목은 끌어서 순서를 바꾸고, '추가'로 늘리고, 휴지통으로 지워요. 저장하면 2~3분 뒤 사이트에 반영돼요."
+    editor: { preview: false }
+    files:
+      - name: winter
+        label: "겨울 (11~2월) · 가볼 곳·먹거리·추천 일정"
+        file: src/content/picks/winter.json
+        fields: &picks
+          - { name: season, label: 계절, widget: hidden }
+          - name: spots
+            label: "가면 좋은 곳 (첫 화면 'OO에 가면 좋은 곳')"
+            label_singular: 장소
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} — {{fields.text}}"
+            hint: "4곳 정도가 보기 좋아요. 순서대로 보여요."
+            fields:
+              - { name: name, label: "장소 이름 (예: 카멜리아힐)" }
+              - { name: text, label: "한 줄 (예: 11~1월 방어철. 항구 앞 횟집에서 대방어 한 접시.)" }
+              - { name: image, label: "사진 (정사각형이 좋아요)", widget: image }
+              - { name: image_alt, label: "사진 설명 (비우면 장소 이름)", required: false }
+          - name: foods
+            label: "먹어야 할 것 (첫 화면 'OO에 먹어야 할 것')"
+            label_singular: 음식
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.where}}"
+            hint: "4가지 정도가 보기 좋아요. 순서대로 보여요."
+            fields:
+              - { name: name, label: "음식 이름 (예: 대방어회)" }
+              - { name: where, label: "어디서 · 언제 (예: 모슬포항 · 11~2월)" }
+              - { name: text, label: "설명 (두 문장 안쪽)", widget: text }
+              - { name: image, label: 사진, widget: image }
+              - { name: image_alt, label: "사진 설명 (비우면 음식 이름)", required: false }
+          - { name: food_note, label: "먹거리 아래 안내 문구 (선택)", required: false }
+          - name: plan
+            label: "추천 일정 (첫 화면 '추천 2박 3일')"
+            widget: object
+            collapsed: false
+            hint: "제목을 비우거나 날짜를 모두 지우면 첫 화면에서 이 칸이 숨겨져요."
+            fields:
+              - { name: title, label: "제목 (예: 겨울 2박 3일, 서쪽에서 남쪽으로)", required: false }
+              - { name: lead, label: "소개 한 문장", required: false }
+              - name: days
+                label: 날짜별 일정
+                label_singular: 날짜
+                widget: list
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "제목 (예: 1일차 · 서부)" }
+                  - name: stops
+                    label: "들를 곳 (시각 순서대로)"
+                    label_singular: 일정
+                    widget: list
+                    summary: "{{fields.time}}  {{fields.place}}"
+                    fields:
+                      - { name: time, label: "시각 (예: 13:00)", pattern: ['^\d{1,2}:\d{2}$', '13:00 형식으로 적어 주세요'] }
+                      - { name: place, label: "할 일 (예: 모슬포항 방어 점심)" }
+      - name: spring
+        label: "봄 (3~5월)"
+        file: src/content/picks/spring.json
+        fields: *picks
+      - name: summer
+        label: "여름 (6~8월)"
+        file: src/content/picks/summer.json
+        fields: *picks
+      - name: autumn
+        label: "가을 (9~10월)"
+        file: src/content/picks/autumn.json
+        fields: *picks
+
   - name: months
-    label: "③ 월별 · 꽃·제철 먹거리·기온"
+    label: "④ 월별 · 꽃·제철 먹거리·기온"
     label_singular: 달
     description: "1~12월 각각 한 장. 내 여행의 '그때 제주는'과 평년 기온·옷차림에 쓰여요. 그 달이 오기 전에 한 번씩 확인하세요."
     folder: src/content/months
@@ -103,7 +179,7 @@ collections:
 
   # ═════════ 계절 ═════════
   - name: seasons
-    label: "④ 계절 · 시즌 화면 (봄·여름·가을·겨울)"
+    label: "⑤ 계절 · 시즌 첫 화면·버스 배너"
     label_singular: 계절
     description: "'지금 제주' 첫 화면은 계절마다 바뀌어요. 네 계절을 미리 만들어 두면 '해당 달'이 되는 날 자동으로 바뀌니, 시즌 전환일에 손댈 필요가 없어요. 다음 계절은 2주 전에 미리 다듬어 두세요."
     folder: src/content/seasons
@@ -128,45 +204,6 @@ collections:
           - { name: keywords, label: "키워드 3개 (예: 감귤 · 방어 · 동백)" }
           - { name: image, label: 큰 사진 (가로), widget: image }
           - { name: image_alt, label: 사진 설명 (시각장애인용) }
-      - name: spots
-        label: 이 계절에 가면 좋은 곳
-        widget: list
-        summary: "{{fields.name}}"
-        fields:
-          - { name: name, label: 장소 이름 }
-          - { name: text, label: "한 줄 (예: 11~1월 방어철. 항구 앞 횟집에서 대방어 한 접시.)" }
-          - { name: image, label: 사진 (정사각형), widget: image }
-          - { name: image_alt, label: 사진 설명 (시각장애인용) }
-      - name: foods
-        label: 이 계절에 먹어야 할 것
-        widget: list
-        summary: "{{fields.name}}"
-        fields:
-          - { name: name, label: 음식 이름 }
-          - { name: where, label: "어디서 · 언제 (예: 모슬포항 · 11~2월)" }
-          - { name: text, label: 설명, widget: text }
-          - { name: image, label: 사진, widget: image }
-          - { name: image_alt, label: 사진 설명 (시각장애인용) }
-      - { name: food_note, label: 먹거리 안내 문구, required: false }
-      - name: plan
-        label: 시즌 추천 2박 3일
-        widget: object
-        fields:
-          - { name: title, label: 제목 }
-          - { name: lead, label: 소개 문장 }
-          - name: days
-            label: 날짜별
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: "제목 (예: 1일차 · 서부)" }
-              - name: stops
-                label: 일정
-                widget: list
-                summary: "{{fields.time}} {{fields.place}}"
-                fields:
-                  - { name: time, label: "시각 (예: 13:00)" }
-                  - { name: place, label: 할 일 }
       - name: bus
         label: 부릉제주 배너
         widget: object
@@ -181,7 +218,7 @@ collections:
   # ───────── 관광지·식당·카페 (내 여행 일정 만들기) ─────────
   # 장소 하나 = 파일 하나 (src/content/places/<고유 이름>.json). 목록에서 검색·지역별 보기·새 장소 추가가 됩니다.
   - name: places
-    label: "⑤ 수시 · 관광지·식당·카페"
+    label: "⑥ 수시 · 관광지·식당·카페"
     description: "내 여행 일정 만들기에 쓰는 장소. 영업시간·관람료를 채울수록 일정이 정확해져요. 빠진 정보는 /check/ 페이지에서 볼 수 있어요."
     label_singular: 장소
     folder: src/content/places
@@ -252,7 +289,7 @@ collections:
 
   # ═════════ 설정 ═════════
   - name: settings
-    label: "⑥ 설정 · 링크·체크리스트·사진 출처"
+    label: "⑦ 설정 · 링크·체크리스트·사진 출처"
     editor: { preview: false }
     files:
       - name: checklist

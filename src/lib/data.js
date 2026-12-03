@@ -2,7 +2,8 @@
 //   매주   src/data/report.json            이번 주 리포트
 //   매월   src/content/festivals/*.json     축제 (하나당 파일 하나)
 //          src/content/months/01~12.json    월별 꽃·제철 먹거리·평년 기온
-//   계절   src/content/seasons/*.json       봄·여름·가을·겨울 첫 화면·추천 일정·가볼 곳·먹거리·버스투어
+//   계절   src/content/picks/*.json         계절별 가볼 곳·먹거리·추천 일정 (자주 고침)
+//          src/content/seasons/*.json       계절별 첫 화면 사진·카피·버스투어 배너·해당 달
 //                                           → 날짜에 맞는 계절이 자동으로 보임 (매일 0시 다시 빌드)
 //   수시   src/content/places/*.json        관광지·식당·카페 (내 여행 일정 만들기)
 //   설정   src/data/site.json, checklist.json
@@ -12,7 +13,18 @@ import checklist from '../data/checklist.json';
 import visitjeju from '../data/visitjeju.json';   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
 
 const load = (files) => Object.values(files);
-const seasonFiles = load(import.meta.glob('../content/seasons/*.json', { eager: true, import: 'default' }));
+// 계절 화면 = 시즌 설정(seasons) + 계절 추천(picks: 가볼 곳·먹거리·추천 일정). 같은 계절 이름으로 합침
+const base = (path) => path.split('/').pop().replace('.json', '');
+const pickFiles = Object.fromEntries(Object.entries(import.meta.glob('../content/picks/*.json', { eager: true, import: 'default' })).map(([k, v]) => [base(k), v]));
+const withAlt = (xs) => (xs || []).filter((x) => x && x.name).map((x) => ({ ...x, image_alt: x.image_alt || x.name }));
+const seasonFiles = Object.entries(import.meta.glob('../content/seasons/*.json', { eager: true, import: 'default' })).map(([k, s]) => {
+  const p = pickFiles[base(k)] || {};                         // 같은 파일 이름 (winter.json ↔ winter.json)
+  const plan = p.plan || { title: '', lead: '', days: [] };
+  return {
+    ...s, spots: withAlt(p.spots), foods: withAlt(p.foods), food_note: p.food_note || '',
+    plan: { ...plan, days: (plan.days || []).map((d) => ({ ...d, stops: (d.stops || []).filter((x) => x.place) })) },
+  };
+});
 const monthFiles = load(import.meta.glob('../content/months/*.json', { eager: true, import: 'default' })).sort((a, b) => a.month - b.month);
 const festivalFiles = load(import.meta.glob('../content/festivals/*.json', { eager: true, import: 'default' }))
   .filter((f) => f.active !== false)

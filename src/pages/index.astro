@@ -71,9 +71,10 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       {S.food_note && <p class="small">{S.food_note}</p>}
     </section>
 
+    {S.plan.title && S.plan.days.length > 0 && (
     <section class="sec plan wrap" aria-labelledby="h-plan">
       <div class="head"><h2 id="h-plan">{S.plan.title}</h2></div>
-      <p class="lead">{S.plan.lead}</p>
+      {S.plan.lead && <p class="lead">{S.plan.lead}</p>}
       <div class="days">
         {S.plan.days.map((d) => (
           <div class="day"><h3>{d.title}</h3><ol>
@@ -84,6 +85,7 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       <a class="btn orange" href={site.links.jejugo} target="_blank" rel="noopener">내 일정도 검수받기 ↗</a>
       <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 동선·이동 시간·휴무일을 하나씩 확인해 드려요.</p>
     </section>
+    )}
 
     <section class="sec wrap" aria-label="내 여행 페이지로">
       <a class="go-trip" href={link('/trip/')}>
