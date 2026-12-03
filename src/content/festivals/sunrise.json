@@ -1,19 +1,21 @@
 {
+  "name": "성산일출축제",
   "id": "sunrise",
   "active": true,
-  "name": "성산일출축제",
+  "confirmed_start": "2026-12-31",
+  "confirmed_end": "2027-01-01",
   "start": "12-31",
   "end": "01-01",
   "when": "12월 31일 – 1월 1일",
   "place": "성산일출봉",
   "line": "한 해 마지막 해넘이와 새해 첫 해돋이.",
-  "tag": "도 지정 유망",
+  "tag": "",
   "last": "",
-  "confirmed_start": "",
-  "confirmed_end": "",
   "url": "https://www.jeju.com/blog/spots-jeju-december-festivals-events",
   "image": "/img/fest-sun.webp",
+  "keep_image": false,
   "image_alt": "바다 위로 솟은 성산일출봉",
-  "checked": "",
-  "visitjeju_keyword": "성산일출축제"
+  "checked": "2026-12-03",
+  "visitjeju_keyword": "성산일출축제",
+  "visitjeju_id": ""
 }
