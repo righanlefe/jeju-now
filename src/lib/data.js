@@ -24,9 +24,15 @@ const placeFiles = load(import.meta.glob('../content/places/*.json', { eager: tr
 //  · 자동 추가: 대표 축제가 아닌데 관광객이 관심 가질 만한 축제 (한 번만 열리는 것으로 다룸)
 function mergeFestivals() {
   const m = visitjeju.matched || {};
-  const curated = festivalFiles.map((f) => (m[f.id] && !f.confirmed_start
-    ? { ...f, confirmed_start: m[f.id].start, confirmed_end: m[f.id].end, url: f.url || m[f.id].url, auto: true }
-    : f));
+  const L = visitjeju.last || {};
+  const md = (s) => `${Number(s.slice(5, 7))}.${Number(s.slice(8))}`;
+  const lastText = (x) => `${x.start.slice(0, 4)}년 ${md(x.start)}${x.end && x.end !== x.start ? `–${x.start.slice(5, 7) === x.end.slice(5, 7) ? Number(x.end.slice(8)) : md(x.end)}` : ''}`;
+  const curated = festivalFiles.map((f0) => {
+    const f = L[f0.id] ? { ...f0, last: lastText(L[f0.id]) } : f0;          // 작년 개최: 비짓제주 지난 회차
+    return m[f.id] && !f.confirmed_start
+      ? { ...f, confirmed_start: m[f.id].start, confirmed_end: m[f.id].end, url: f.url || m[f.id].url, auto: true }
+      : f;
+  });
   const extras = (visitjeju.extras || []).map((x) => ({
     id: `vj-${x.contentsid}`, name: x.name, start: x.start.slice(5), end: x.end.slice(5),
     when: `${Number(x.start.slice(5, 7))}월`, place: x.place, line: x.line,

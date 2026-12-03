@@ -82,7 +82,7 @@ const norm = (s) => String(s || '')
 // 축제다운 이름
 const FESTIVE = /축제|페스티벌|페스타|문화제|박람회|불꽃|축전|들불|입춘굿|해맞이|일출제|카니발/;
 // 관광객 대상이 아닌 행사
-const NOT_FOR_TOURISTS = /공모|모집|교육|강좌|강의|세미나|포럼|설명회|워크숍|회의|시상|채용|입찰|공고|교실|클래스|특강|토크|북콘서트|학술|심포지엄|간담회|발표회|오디션|경연대회|사생대회|백일장|평가|컨퍼런스|콘퍼런스|총회|협의회|기념식|개막식|폐막식|추모|위령제|봉사|후원|판매전|바자회|정기공연|연주회|독주회|리사이틀|합창|전시회|기획전|특별전|개인전|초대전|사진전/;
+const NOT_FOR_TOURISTS = /반부패|인권|청렴|캠페인|홍보주간|주간\s*페스티벌|임직원|직원|정책|선거|안전체험|취소|공모|모집|교육|강좌|강의|세미나|포럼|설명회|워크숍|회의|시상|채용|입찰|공고|교실|클래스|특강|토크|북콘서트|학술|심포지엄|간담회|발표회|오디션|경연대회|사생대회|백일장|평가|컨퍼런스|콘퍼런스|총회|협의회|기념식|개막식|폐막식|추모|위령제|봉사|후원|판매전|바자회|정기공연|연주회|독주회|리사이틀|합창|전시회|기획전|특별전|개인전|초대전|사진전/;
 
 function score(it, d) {
   const title = it.title || '';
@@ -98,13 +98,17 @@ function score(it, d) {
   return { s, why, start, end, days };
 }
 
-function matchCurated(curated, pool) {
-  // 관리자 화면 대표 축제 ↔ 비짓제주 행사: visitjeju_id가 있으면 그것, 없으면 이름으로
+function matchCurated(curated, pool, last) {
+  // 관리자 화면 대표 축제 ↔ 비짓제주 행사: visitjeju_id가 있으면 그것, 없으면 이름(+검색어)으로
   const out = {};
   for (const f of curated) {
-    const want = norm(f.name);
+    const wants = [f.name, ...(f.visitjeju_keyword ? String(f.visitjeju_keyword).split(',') : [])].map(norm).filter((w) => w.length >= 3);
     const cands = pool.filter((x) => (f.visitjeju_id ? x.it.contentsid === f.visitjeju_id
-      : want.length >= 3 && (norm(x.it.title).includes(want) || want.includes(norm(x.it.title)) && norm(x.it.title).length >= 4)));
+      : wants.some((want) => norm(x.it.title).includes(want) || (want.includes(norm(x.it.title)) && norm(x.it.title).length >= 4)))
+      && !/취소/.test(x.it.title));
+    // 지난 회차 중 가장 최근 = '작년 개최'
+    const past = cands.filter((x) => x.end < TODAY).sort((a, b) => b.start.localeCompare(a.start))[0];
+    if (past) last[f.id] = { start: past.start, end: past.end, title: past.it.title };
     // 끝나지 않은 것 중 가장 가까운 회차
     const next = cands.filter((x) => x.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start))[0];
     if (next) out[f.id] = { start: next.start, end: next.end, title: next.it.title, url: DETAIL(next.it.contentsid), contentsid: next.it.contentsid };
@@ -130,7 +134,13 @@ async function main() {
     const a = ymd(d.stday), b = ymd(d.fnsday) || a;
     return (a >= lo && a <= hi) || (b >= lo && b <= hi);
   };
-  const todo = list.map((it) => it.contentsid).filter(stale);
+  // 상세(약 800KB)는 후보만: 축제다운 이름이면서 관광객 대상이 아닌 행사가 아닌 것, 또는 대표 축제와 이름이 맞는 것
+  const curatedNorm = fs.readdirSync(FEST_DIR).filter((f) => f.endsWith('.json')).map((f) => readJSON(path.join(FEST_DIR, f), {}))
+    .flatMap((f) => [f.name, ...(f.visitjeju_keyword ? String(f.visitjeju_keyword).split(',') : [])].map((n) => ({ n: norm(n), id: f.visitjeju_id })))
+    .filter((f) => f.n.length >= 3 || f.id);
+  const candidate = (it) => (FESTIVE.test(it.title || '') && !NOT_FOR_TOURISTS.test(it.title || ''))
+    || curatedNorm.some((f) => f.id === it.contentsid || (f.n.length >= 3 && norm(it.title).includes(f.n)));
+  const todo = list.filter(candidate).map((it) => it.contentsid).filter(stale);
   console.log(`비짓제주 축제·행사 ${list.length}건, 상세 확인 ${todo.length}건`);
   for (let i = 0; i < todo.length; i += 6) {
     const batch = todo.slice(i, i + 6);
@@ -147,7 +157,8 @@ async function main() {
     .map((x) => ({ ...x, ...score(x.it, x.d) }));
 
   const curated = fs.readdirSync(FEST_DIR).filter((f) => f.endsWith('.json')).map((f) => readJSON(path.join(FEST_DIR, f), null)).filter(Boolean);
-  const matched = matchCurated(curated.filter((f) => f.active !== false), pool);
+  const last = {};
+  const matched = matchCurated(curated.filter((f) => f.active !== false), pool, last);
   const matchedIds = new Set(Object.values(matched).map((m) => m.contentsid));
   const excluded = (x) => (conf.exclude || []).some((e) => e && (x.it.contentsid === e || x.it.title.includes(e)));
 
@@ -170,7 +181,7 @@ async function main() {
       score: x.s, why: x.why,
     }));
 
-  const out = { updated: TODAY, source: '비짓제주 관광정보 OPEN API', total: list.length, matched, extras };
+  const out = { updated: TODAY, source: '비짓제주 관광정보 OPEN API', total: list.length, matched, last, extras };
   fs.writeFileSync(CACHE, JSON.stringify(cache) + '\n');
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
   console.log(`대표 축제 날짜 채움 ${Object.keys(matched).length}건, 추가 축제 ${extras.length}건`);
