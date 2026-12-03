@@ -70,7 +70,7 @@ function renderFests(rail, countEl, range) {
     const pic = f.image
       ? `<div class="f-pic"><img src="${esc(asset(f.image))}" alt="${esc(f.image_alt)}" loading="lazy" width="800" height="1000">${f.photo_credit ? `<span class="credit">${/포스터/.test(f.photo_credit) ? '' : '사진 '}${esc(f.photo_credit)}</span>` : ''}</div>`
       : `<div class="poster" aria-hidden="true"><b>${mon(o.s)}월</b><span>${esc(f.place)}</span></div>`;
-    const extra = [f.auto && o.conf ? '날짜 출처 비짓제주' : '', f.last && !o.conf ? `${f.last} 열림` : '', f.tag].filter(Boolean).map(esc).join(' · ');
+    const extra = [f.auto && o.conf ? '날짜 출처 비짓제주' : '', f.tag].filter(Boolean).map(esc).join(' · ');   // 작년 개최 날짜는 표시하지 않음
     return `<article class="f">${pic}<span class="st ${cls}">${st}</span><h3>${esc(f.name)}</h3>
       <span class="m">${when} · ${esc(f.place)}</span><p>${esc(f.line)}</p>${extra ? `<span class="last">${extra}</span>` : ''}
       <a class="go" href="${esc(f.url || VJ)}" target="_blank" rel="noopener">${f.url && !/visitjeju\.net/.test(f.url) ? '공식 정보' : '비짓제주에서 보기'}</a></article>`;
