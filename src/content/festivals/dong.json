@@ -1,7 +1,9 @@
 {
+  "name": "동백꽃 축제",
   "id": "dong",
   "active": true,
-  "name": "동백꽃 축제",
+  "confirmed_start": "",
+  "confirmed_end": "",
   "start": "12-01",
   "end": "12-31",
   "when": "12월",
@@ -9,11 +11,9 @@
   "line": "붉은 동백 아래에서 겨울 사진 한 장.",
   "tag": "",
   "last": "",
-  "confirmed_start": "",
-  "confirmed_end": "",
   "url": "https://www.jeju.com/blog/spots-jeju-december-festivals-events",
   "image": "/img/fest-dong.webp",
   "image_alt": "활짝 핀 붉은 동백꽃",
-  "checked": "",
+  "checked": "2026-12-03",
   "visitjeju_keyword": "카멜리아힐 동백축제"
 }
