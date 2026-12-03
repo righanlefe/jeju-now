@@ -27,18 +27,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci --no-audit --no-fund
       - name: 비짓제주 축제 받아 오기
         env:
           VISITJEJU_API_KEY: ${{ secrets.VISITJEJU_API_KEY }}
         run: node scripts/sync-visitjeju.mjs
       - name: 바뀐 내용 저장
         run: |
-          if git diff --quiet -- src/data/visitjeju.json src/data/visitjeju-cache.json; then
+          if [ -z "$(git status --porcelain -- src/data/visitjeju.json src/data/visitjeju-cache.json public/img/vj)" ]; then
             echo "바뀐 축제 없음"; exit 0
           fi
           git config user.name "jeju-now-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/visitjeju.json src/data/visitjeju-cache.json
+          git add -A src/data/visitjeju.json src/data/visitjeju-cache.json public/img/vj
           git commit -m "비짓제주 축제 자동 동기화 ($(TZ=Asia/Seoul date +%F))"
           git pull --rebase origin main
           git push origin HEAD:main

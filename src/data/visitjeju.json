@@ -7,87 +7,125 @@
     "bangeo": {
       "start": "2026-11-19",
       "end": "2026-11-22",
-      "title": "제26회 최남단방어축제"
+      "title": "제26회 최남단방어축제",
+      "contentsid": "CNTS_300000000015191",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202610/30/8afd8044-7658-4324-a6d6-8dd79416acd5.webp"
     },
     "barley": {
       "start": "2026-04-17",
       "end": "2026-05-17",
-      "title": "제15회 가파도 청보리 축제"
+      "title": "제15회 가파도 청보리 축제",
+      "contentsid": "CNTS_300000000014180",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202604/02/f1efbc27-61f6-4fd2-913b-d68a00523271.webp"
     },
     "chilsimni": {
       "start": "2026-10-23",
       "end": "2026-10-25",
-      "title": "제32회 서귀포칠십리축제"
+      "title": "제32회 서귀포칠십리축제",
+      "contentsid": "CNTS_300000000014855",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202609/03/b20d91e8-4fbf-4abc-a391-7a2b4a7ba98c.jpg"
     },
     "deulbul": {
       "start": "2026-03-09",
       "end": "2026-03-14",
-      "title": "2026 제주들불축제"
+      "title": "2026 제주들불축제",
+      "contentsid": "CNTS_300000000014069",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202602/09/def9e25d-8ba2-47b7-8f83-6bd623af630a.webp"
     },
     "dong": {
       "start": "2025-12-12",
       "end": "2026-01-01",
-      "title": "카멜리아힐 동백축제 2025"
+      "title": "카멜리아힐 동백축제 2025",
+      "contentsid": "CNTS_300000000014034",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202512/17/39559f0e-35f7-4783-9c02-6081b055fc92.webp"
     },
     "gosari": {
       "start": "2026-04-18",
       "end": "2026-04-19",
-      "title": "제30회 한라산 청정 고사리축제"
+      "title": "제30회 한라산 청정 고사리축제",
+      "contentsid": "CNTS_300000000014172",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202603/26/df0ca315-6976-4027-bd63-1af60a0455d2.webp"
     },
     "gulbi": {
       "start": "2026-10-02",
       "end": "2026-10-04",
-      "title": "제18회 추자도 참굴비 대축제"
+      "title": "제18회 추자도 참굴비 대축제",
+      "contentsid": "CNTS_300000000014981",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202609/27/c08e663a-5150-4b8a-b6d7-462043da0857.webp"
     },
     "gyul": {
       "start": "2026-11-19",
       "end": "2026-11-23",
-      "title": "2026 제주감귤박람회"
+      "title": "2026 제주감귤박람회",
+      "contentsid": "CNTS_300000000015251",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202611/13/cbf1d87c-dde0-4d39-b31d-79c52457c279.webp"
     },
     "ipchun": {
       "start": "2026-02-02",
       "end": "2026-02-04",
-      "title": "2026 병오년 탐라국 입춘굿 \"날 베롱 땅 움짝, 봄이 들썩\""
+      "title": "2026 병오년 탐라국 입춘굿 \"날 베롱 땅 움짝, 봄이 들썩\"",
+      "contentsid": "CNTS_300000000014060",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202601/28/e7febcae-ce6a-47a9-92b8-f2b80ea266ef.webp",
+      "image": "/img/vj/CNTS_300000000014060.webp"
     },
     "jaridom": {
       "start": "2026-05-22",
       "end": "2026-05-24",
-      "title": "제22회 보목자리돔축제"
+      "title": "제22회 보목자리돔축제",
+      "contentsid": "CNTS_300000000014277",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202605/10/2a2106d4-d716-4037-85b5-90783f04402e.webp",
+      "image": "/img/vj/CNTS_300000000014277.webp"
     },
     "muhly": {
       "start": "2025-09-19",
       "end": "2025-11-16",
-      "title": "2025년 휴애리 핑크뮬리축제"
+      "title": "2025년 휴애리 핑크뮬리축제",
+      "contentsid": "CNTS_300000000013809",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202509/30/269b6a4f-6bb6-4498-8802-bf4df45bbcd0.webp",
+      "image": "/img/vj/CNTS_300000000013809.webp"
     },
     "sora": {
       "start": "2026-04-24",
       "end": "2026-04-25",
-      "title": "제15회 우도소라축제"
+      "title": "제15회 우도소라축제",
+      "contentsid": "CNTS_000000000018491",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202604/10/121d0f4c-f4d5-40aa-aecb-df9ee53be819.webp"
     },
     "suguk": {
       "start": "2026-04-20",
       "end": "2026-07-26",
-      "title": "휴애리 수국축제"
+      "title": "휴애리 수국축제",
+      "contentsid": "CNTS_300000000014244",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202604/24/43c135f3-a386-4d91-99d7-554fe76f20d3.jpg"
     },
     "sunrise": {
       "start": "2025-12-31",
       "end": "2026-01-01",
-      "title": "제33회 성산일출축제"
+      "title": "제33회 성산일출축제",
+      "contentsid": "CNTS_300000000014036",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202512/17/e17e3046-48a1-4bf8-830c-604d50b2b802.webp"
     },
     "tewoo": {
       "start": "2026-07-31",
       "end": "2026-08-02",
-      "title": "제21회 이호테우축제"
+      "title": "제21회 이호테우축제",
+      "contentsid": "CNTS_300000000014662",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202607/24/9876ca53-392a-4ccd-a9b4-458a9cfaeeb3.PNG"
     },
     "wondam": {
       "start": "2026-07-11",
       "end": "2026-07-12",
-      "title": "제17회 금능원담축제"
+      "title": "제17회 금능원담축제",
+      "contentsid": "CNTS_300000000014588",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202607/13/2d50fdaa-7c33-45e0-9645-0c7032c2fd78.jpg",
+      "image": "/img/vj/CNTS_300000000014588.webp"
     },
     "yuchae": {
       "start": "2026-04-04",
       "end": "2026-04-05",
-      "title": "제43회 서귀포유채꽃축제"
+      "title": "제43회 서귀포유채꽃축제",
+      "contentsid": "CNTS_300000000014187",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202603/26/3fbd5ce6-4cce-42de-bacd-3e1e870661db.webp"
     }
   },
   "extras": [
@@ -99,12 +137,14 @@
       "place": "중문",
       "line": "산타왓수다, 제주북케이션위크 2026, 작심삼일 엑스포까지 서로 다른 세 가지 행사를 한자리에서 즐기는 제주",
       "url": "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000015288&menuId=DOM_000001718007000000",
+      "photo": "https://api.cdn.visitjeju.net/photomng/imgpath/202611/18/361d8678-eb66-4a4d-a5d4-fd221abe0bb5.webp",
       "score": 9,
       "why": [
         "축제 이름",
         "관광 태그",
         "2일간"
-      ]
+      ],
+      "image": "/img/vj/CNTS_300000000015288.webp"
     }
   ]
 }

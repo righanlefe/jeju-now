@@ -431,3 +431,6 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 }
 .rec-info { font-size: .75rem; color: var(--sub); line-height: 1.5; }
 .fee-total { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--tint); font-size: .9375rem; font-weight: 600; }
+
+.f-pic { position: relative; }
+.f-pic .credit { position: absolute; right: 8px; bottom: 8px; font-size: .6875rem; color: #fff; background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 4px; }

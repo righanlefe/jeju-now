@@ -65,6 +65,8 @@ npm run dev        # http://localhost:4321
      - 31일 넘게 가는 상설 행사, 작은 마을 행사는 뺌. 관광 태그·기간(2~10일)·사진으로 점수를 매겨 7점 이상, 최대 4개
      - 설정은 관리자 화면 ⑥ 설정 → 비짓제주 축제 자동 추가 (켜기, 최대 개수, 최소 점수, 기간, 빼고 싶은 축제)
   4. 결과는 `src/data/visitjeju.json`(사이트가 읽음)과 `visitjeju-cache.json`(상세 날짜 캐시)으로 저장소에 커밋됩니다.
+  5. **사진**: 비짓제주 대표 사진(대개 공식 포스터)을 받아 세로 4:5 WebP로 줄여 `public/img/vj/`에 저장하고 카드에 "사진 비짓제주"를 표시합니다.
+     순서: 이번 회차 포스터 → 관리자 사진 → 지난 회차 포스터("2026년 포스터"로 표시). 축제의 "내 사진 고정"을 켜면 늘 관리자 사진.
 - **필요한 것**: 비짓제주 오픈API 키. https://www.visitjeju.net/kr/visitjejuapi 에서 신청하면 이메일로 옵니다.
   저장소 Settings → Secrets and variables → Actions → **New repository secret** → 이름 `VISITJEJU_API_KEY`.
   키가 없거나 비짓제주가 응답하지 않는 날은 지난 결과를 그대로 씁니다.

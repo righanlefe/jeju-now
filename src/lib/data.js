@@ -28,7 +28,13 @@ function mergeFestivals() {
   const md = (s) => `${Number(s.slice(5, 7))}.${Number(s.slice(8))}`;
   const lastText = (x) => `${x.start.slice(0, 4)}년 ${md(x.start)}${x.end && x.end !== x.start ? `–${x.start.slice(5, 7) === x.end.slice(5, 7) ? Number(x.end.slice(8)) : md(x.end)}` : ''}`;
   const curated = festivalFiles.map((f0) => {
-    const f = L[f0.id] ? { ...f0, last: lastText(L[f0.id]) } : f0;          // 작년 개최: 비짓제주 지난 회차
+    let f = L[f0.id] ? { ...f0, last: lastText(L[f0.id]) } : f0;            // 작년 개최: 비짓제주 지난 회차
+    // 사진: ① 이번 회차 비짓제주 포스터(날짜가 맞음) ② 관리자 사진 ③ 지난 회차 포스터('2026년 포스터'로 표시)
+    //       '내 사진 고정'을 켜면 늘 관리자 사진
+    if (!(f.keep_image && f.image)) {
+      if (m[f.id]?.image) f = { ...f, image: m[f.id].image, image_alt: `${f.name} 포스터`, photo_credit: '비짓제주' };
+      else if (!f.image && L[f.id]?.image) f = { ...f, image: L[f.id].image, image_alt: `${f.name} 지난 회차 포스터`, photo_credit: `${L[f.id].start.slice(0, 4)}년 포스터 · 비짓제주` };
+    }
     return m[f.id] && !f.confirmed_start
       ? { ...f, confirmed_start: m[f.id].start, confirmed_end: m[f.id].end, url: f.url || m[f.id].url, auto: true }
       : f;
@@ -36,7 +42,7 @@ function mergeFestivals() {
   const extras = (visitjeju.extras || []).map((x) => ({
     id: `vj-${x.contentsid}`, name: x.name, start: x.start.slice(5), end: x.end.slice(5),
     when: `${Number(x.start.slice(5, 7))}월`, place: x.place, line: x.line,
-    confirmed_start: x.start, confirmed_end: x.end, url: x.url, image: '', tag: '비짓제주 추천', once: true, source: 'visitjeju',
+    confirmed_start: x.start, confirmed_end: x.end, url: x.url, image: x.image || '', image_alt: `${x.name} 사진`, photo_credit: x.image ? '비짓제주' : '', tag: '비짓제주 추천', once: true, source: 'visitjeju',
   }));
   return [...curated, ...extras];
 }

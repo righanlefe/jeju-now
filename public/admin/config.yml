@@ -73,7 +73,8 @@ collections:
       - { name: tag, label: "표시 (예: 도 지정 최우수)", required: false }
       - { name: last, label: "작년 개최 (예: 2026년 4.24–25)", required: false }
       - { name: url, label: 공식 페이지 주소, required: false }
-      - { name: image, label: "사진 (세로 4:5, 없으면 큰 글씨 월 카드)", widget: image, required: false }
+      - { name: image, label: "사진 (세로 4:5)", widget: image, required: false, hint: "비워 두면 비짓제주 포스터를 자동으로 써요. 올해 회차 포스터가 비짓제주에 올라오면 그게 먼저 보여요." }
+      - { name: keep_image, label: 내 사진 고정, widget: boolean, default: false, hint: "켜면 비짓제주 포스터 대신 늘 위 사진을 써요" }
       - { name: image_alt, label: 사진 설명, required: false }
       - { name: checked, label: 마지막 확인일, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
       - { name: visitjeju_keyword, label: "비짓제주 검색어 (이름이 다를 때, 쉼표로 여러 개)", required: false, hint: "예: 카멜리아힐 동백축제. 비짓제주 제목에 이 말이 들어간 행사를 이 축제로 봐요." }

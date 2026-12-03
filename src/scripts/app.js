@@ -68,7 +68,7 @@ function renderFests(rail, countEl, range) {
     const yr = new Date(o.s).getUTCFullYear();
     const when = o.conf ? (o.s === o.e ? md(o.s) : `${md(o.s)} – ${md(o.e)}`) : `${yr !== Y ? yr + '년 ' : ''}${esc(f.when)} 예정`;
     const pic = f.image
-      ? `<img src="${esc(asset(f.image))}" alt="${esc(f.image_alt)}" loading="lazy" width="800" height="1000">`
+      ? `<div class="f-pic"><img src="${esc(asset(f.image))}" alt="${esc(f.image_alt)}" loading="lazy" width="800" height="1000">${f.photo_credit ? `<span class="credit">${/포스터/.test(f.photo_credit) ? '' : '사진 '}${esc(f.photo_credit)}</span>` : ''}</div>`
       : `<div class="poster" aria-hidden="true"><b>${mon(o.s)}월</b><span>${esc(f.place)}</span></div>`;
     const extra = [f.auto && o.conf ? '날짜 출처 비짓제주' : '', f.last && !o.conf ? `${f.last} 열림` : '', f.tag].filter(Boolean).map(esc).join(' · ');
     return `<article class="f">${pic}<span class="st ${cls}">${st}</span><h3>${esc(f.name)}</h3>

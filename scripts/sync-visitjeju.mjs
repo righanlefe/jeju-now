@@ -17,6 +17,8 @@ const CACHE = path.join(ROOT, 'src/data/visitjeju-cache.json');
 const SITE = path.join(ROOT, 'src/data/site.json');
 const FEST_DIR = path.join(ROOT, 'src/content/festivals');
 const API = 'https://api.visitjeju.net/vsjApi/contents/searchList';
+const IMG_DIR = path.join(ROOT, 'public/img/vj');          // 받은 축제 사진 (세로 4:5 WebP)
+const photoUrl = (it) => it?.repPhoto?.photoid?.imgpath || it?.repPhoto?.photoid?.thumbnailpath || '';
 const DETAIL = (cid) => `https://www.visitjeju.net/kr/festival/view?contentsid=${cid}&menuId=DOM_000001718007000000`;
 const FIXTURE = process.env.VJ_FIXTURE || '';
 const KEY = (process.env.VISITJEJU_API_KEY || '').trim();
@@ -108,12 +110,36 @@ function matchCurated(curated, pool, last) {
       && !/취소/.test(x.it.title));
     // 지난 회차 중 가장 최근 = '작년 개최'
     const past = cands.filter((x) => x.end < TODAY).sort((a, b) => b.start.localeCompare(a.start))[0];
-    if (past) last[f.id] = { start: past.start, end: past.end, title: past.it.title };
+    if (past) last[f.id] = { start: past.start, end: past.end, title: past.it.title, contentsid: past.it.contentsid, photo: photoUrl(past.it) };
     // 끝나지 않은 것 중 가장 가까운 회차
     const next = cands.filter((x) => x.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start))[0];
-    if (next) out[f.id] = { start: next.start, end: next.end, title: next.it.title, url: DETAIL(next.it.contentsid), contentsid: next.it.contentsid };
+    if (next) out[f.id] = { start: next.start, end: next.end, title: next.it.title, url: DETAIL(next.it.contentsid), contentsid: next.it.contentsid, photo: photoUrl(next.it) };
   }
   return out;
+}
+
+async function savePhotos(entries) {
+  let sharp;
+  try { sharp = (await import('sharp')).default; } catch { console.log('sharp 없음 — 사진은 건너뜀'); return; }
+  fs.mkdirSync(IMG_DIR, { recursive: true });
+  const keep = new Set();
+  for (const e of entries) {
+    if (!e.photo || !e.contentsid) continue;
+    const file = path.join(IMG_DIR, `${e.contentsid}.webp`);
+    keep.add(path.basename(file));
+    if (!fs.existsSync(file)) {
+      if (FIXTURE && !process.env.VJ_LIVE_PHOTO) continue;
+      try {
+        const r = await fetch(e.photo);
+        if (!r.ok) throw new Error(r.status);
+        const buf = Buffer.from(await r.arrayBuffer());
+        await sharp(buf, { animated: false }).rotate().resize(800, 1000, { fit: 'cover', position: 'attention' }).webp({ quality: 72 }).toFile(file);
+      } catch (err) { console.log(`  사진 실패 ${e.contentsid}: ${err.message}`); continue; }
+    }
+    e.image = `/img/vj/${e.contentsid}.webp`;
+  }
+  // 더 이상 쓰지 않는 사진 지우기
+  for (const f of fs.readdirSync(IMG_DIR)) if (f.endsWith('.webp') && !keep.has(f)) fs.unlinkSync(path.join(IMG_DIR, f));
 }
 
 async function main() {
@@ -177,11 +203,15 @@ async function main() {
       start: x.start, end: x.end,
       place: [x.it.region2cd?.label, (x.it.roadaddress || x.it.address || '').replace(/^제주특별자치도\s*/, '').split(' ').slice(0, 3).join(' ')].filter(Boolean)[0] || '',
       line: (x.it.introduction || '').slice(0, 60),
-      url: DETAIL(x.it.contentsid),
+      url: DETAIL(x.it.contentsid), photo: photoUrl(x.it),
       score: x.s, why: x.why,
     }));
 
   const out = { updated: TODAY, source: '비짓제주 관광정보 OPEN API', total: list.length, matched, last, extras };
+  // ── 사진: 비짓제주 대표 사진을 받아 세로 4:5 WebP로 줄여 저장 (이미 있으면 건너뜀) ──
+  // 받는 사진: 이번 회차 포스터 전부 + 지난 회차 포스터는 관리자 사진이 없는 대표 축제만 + 자동 추가 축제
+  const noOwnImage = new Set(curated.filter((f) => !f.image).map((f) => f.id));
+  await savePhotos([...Object.values(matched), ...Object.entries(last).filter(([id]) => noOwnImage.has(id)).map(([, v]) => v), ...extras]);
   fs.writeFileSync(CACHE, JSON.stringify(cache) + '\n');
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
   console.log(`대표 축제 날짜 채움 ${Object.keys(matched).length}건, 추가 축제 ${extras.length}건`);
