@@ -188,7 +188,11 @@ async function main() {
   const matchedIds = new Set(Object.values(matched).map((m) => m.contentsid));
   const excluded = (x) => (conf.exclude || []).some((e) => e && (x.it.contentsid === e || x.it.title.includes(e)));
 
-  const until = addDays(TODAY, conf.horizon_days || 60);
+  // 다음 달 마지막 날까지는 늘 포함 (사이트가 이번 달·다음 달을 보여 줌)
+  const [ty, tm] = TODAY.split('-').map(Number);
+  const endNext = new Date(Date.UTC(ty, tm + 1, 0)).toISOString().slice(0, 10);
+  const byDays = addDays(TODAY, conf.horizon_days || 60);
+  const until = byDays > endNext ? byDays : endNext;
   const extras = !conf.enabled ? [] : pool
     .filter((x) => !matchedIds.has(x.it.contentsid) && !excluded(x))
     .filter((x) => x.end >= TODAY && x.start <= until)                       // 진행 중이거나 곧 열리는 것

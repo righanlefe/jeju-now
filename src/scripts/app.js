@@ -102,7 +102,12 @@ function sunset(t) {
 // ══════════ 1. 지금 제주 ══════════
 if (document.body.dataset.page === 'now') {
   $('when').textContent = `${NOW_M}월 ${new Date(TODAY).getUTCDate()}일 · ${NOW_S}`;
-  renderFests($('railNow'), $('festCount'), { s: TODAY, e: TODAY + 45 * DAY });
+  // 이번 달과 다음 달 (다음 달 여행을 준비하는 사람도 보게)
+  const nowDate = new Date(TODAY), Y = nowDate.getUTCFullYear(), M0 = nowDate.getUTCMonth();
+  const endNext = Date.UTC(Y, M0 + 2, 0);                   // 다음 달 마지막 날
+  const nextM = new Date(endNext).getUTCMonth() + 1;
+  $('h-fest').textContent = `${NOW_M}월·${nextM}월 축제`;
+  renderFests($('railNow'), $('festCount'), { s: TODAY, e: endNext });
   // 빌드 후 계절이 바뀌었으면 다시 그림
   if (!$('h-spots').textContent.startsWith(NOW_S)) {
     $('h-spots').textContent = `${NOW_S}에 가면 좋은 곳`;
