@@ -303,7 +303,7 @@ collections:
           - name: visitjeju
             label: 비짓제주 축제 자동 추가
             widget: object
-            hint: "매일 0시 비짓제주 축제·행사를 받아, 대표 축제 말고도 관광객이 관심 가질 만한 축제를 골라 '이번 달·다음 달 축제'에 더해요. 왜 골라졌는지는 /check/ 페이지에서 볼 수 있어요."
+            hint: "매일 0시 비짓제주 축제·행사를 받아, 대표 축제 말고도 관광객이 관심 가질 만한 축제를 골라 '다가오는 축제'(이번 달·다음 달)에 더해요. 왜 골라졌는지는 /check/ 페이지에서 볼 수 있어요."
             fields:
               - { name: enabled, label: 자동 추가 켜기, widget: boolean, default: true }
               - { name: max_extras, label: 최대 몇 개까지 더할지, widget: number, value_type: int, default: 4 }
