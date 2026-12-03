@@ -42,7 +42,7 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
     <section class="sec fest wrap" aria-labelledby="h-fest">
       <div class="head"><h2 id="h-fest">다가오는 축제</h2><span class="aside" id="festCount"></span></div>
       <div class="rail" id="railNow"></div>
-      <p class="small">{site.festival_checked.replaceAll('-', '.')} 확인 · {site.festival_note}</p>
+      <p class="small">{data.visitjeju.updated ? `비짓제주 ${Number(data.visitjeju.updated.slice(5, 7))}.${Number(data.visitjeju.updated.slice(8))} 자동 확인` : `${site.festival_checked.replaceAll('-', '.')} 확인`} · {site.festival_note}</p>
     </section>
 
     {showReport && (

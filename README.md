@@ -55,6 +55,21 @@ npm run dev        # http://localhost:4321
 2. 저장소 Settings → Pages → Custom domain에 `now.jejugo.net` 입력, Enforce HTTPS 체크
 3. Variables에 `SITE_URL` = `https://now.jejugo.net`, `BASE_PATH` = `/` 추가 후 Run workflow
 
+## 비짓제주 축제 자동 동기화 (매일 0시)
+
+- `scripts/sync-visitjeju.mjs`가 매일 00:00(KST) 빌드 전에 돕니다 (`.github/workflows/deploy.yml`의 sync 단계).
+  1. 비짓제주 오픈API로 축제·행사(c5) 전체 목록을 받고, 상세 페이지에서 시작·종료일을 읽습니다(오픈API에는 날짜가 없음).
+  2. 관리자 화면의 **대표 축제**와 이름이 같은 행사를 찾아 올해 날짜를 채웁니다. 직접 넣은 확정 날짜가 우선입니다.
+  3. 대표 축제가 아닌 것 중 **관광객이 관심 가질 만한 축제**만 골라 "비짓제주 추천"으로 더합니다.
+     - 이름에 축제·페스티벌·박람회·불꽃 등이 있고, 공모·교육·설명회·전시회·공연 같은 행사는 뺌
+     - 31일 넘게 가는 상설 행사, 작은 마을 행사는 뺌. 관광 태그·기간(2~10일)·사진으로 점수를 매겨 7점 이상, 최대 4개
+     - 설정은 관리자 화면 ⑥ 설정 → 비짓제주 축제 자동 추가 (켜기, 최대 개수, 최소 점수, 기간, 빼고 싶은 축제)
+  4. 결과는 `src/data/visitjeju.json`(사이트가 읽음)과 `visitjeju-cache.json`(상세 날짜 캐시)으로 저장소에 커밋됩니다.
+- **필요한 것**: 비짓제주 오픈API 키. https://www.visitjeju.net/kr/visitjejuapi 에서 신청하면 이메일로 옵니다.
+  저장소 Settings → Secrets and variables → Actions → **New repository secret** → 이름 `VISITJEJU_API_KEY`.
+  키가 없거나 비짓제주가 응답하지 않는 날은 지난 결과를 그대로 씁니다.
+- 결과와 "왜 골라졌는지"는 https://righanlefe.github.io/jeju-now/check/ 맨 위에서 봅니다.
+
 ## 관광지 데이터 관리
 
 - **추가·수정**: 관리자 화면 → **관광지·식당·카페**. 지역별·종류별로 묶어 보거나 이름으로 찾고, "새 장소"로 추가합니다.

@@ -2,7 +2,9 @@
 // 장소 데이터 확인 현황 (관리용, 검색엔진 제외)
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { allPlaces, link } from '../lib/data.js';
+import { allPlaces, link, data } from '../lib/data.js';
+const vj = data.visitjeju;
+const curatedNames = Object.fromEntries(data.festivals.filter((f) => !f.once).map((f) => [f.id, f.name]));
 
 const today = new Date(Date.now() + 9 * 3600e3);
 const KIND = { sight: '구경할 곳', meal: '식사 지역', cafe: '카페' };
@@ -43,13 +45,27 @@ const todo = rows.filter((r) => r.issues.length).sort((a, b) => b.issues.length 
 <body>
   <main class="wrap check">
     <div class="check-head">
-      <h1>장소 데이터 확인</h1>
+      <h1>데이터 확인</h1>
       <a class="btn orange" href={link('/admin/#/collections/places')}>관리자 화면에서 고치기 ↗</a>
     </div>
     <p class="small">빌드 시점 기준 · 비어 있는 칸은 일정 계산에서 "제한 없음"으로 다뤄요. 영업시간·관람료를 채울수록 일정이 정확해져요.</p>
     <dl class="check-stats">
       {stats.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
     </dl>
+    <h2>비짓제주 축제 자동 동기화</h2>
+    {!vj.updated ? <p class="small">아직 한 번도 받아 오지 않았어요. 저장소 Settings → Secrets에 VISITJEJU_API_KEY를 넣으면 매일 0시에 받아 와요.</p> : (
+      <div class="vj">
+        <p class="small">{vj.updated} 받음 · 비짓제주 축제·행사 {vj.total}건 중 대표 축제 날짜 {Object.keys(vj.matched || {}).length}건 채움, 추가 {vj.extras?.length || 0}건</p>
+        <div class="check-table"><table>
+          <thead><tr><th>구분</th><th>축제</th><th>날짜</th><th>왜</th></tr></thead>
+          <tbody>
+            {Object.entries(vj.matched || {}).map(([id, m]) => <tr><td>대표 축제 날짜</td><td><b>{curatedNames[id] || id}</b><br><code>{m.title}</code></td><td>{m.start} ~ {m.end}</td><td>이름이 같은 비짓제주 행사</td></tr>)}
+            {(vj.extras || []).map((x) => <tr><td>자동 추가</td><td><b>{x.name}</b><br><code>{x.contentsid}</code></td><td>{x.start} ~ {x.end}</td><td>{x.score}점 · {x.why.join(', ')}</td></tr>)}
+          </tbody>
+        </table></div>
+        <p class="small">빼고 싶은 축제는 관리자 화면 ⑥ 설정 → 비짓제주 축제 자동 추가 → "빼고 싶은 축제"에 이름 일부를 넣으세요.</p>
+      </div>
+    )}
     <h2>채워야 할 곳 <span class="small">{todo.length}곳 · 빠진 게 많은 순</span></h2>
     <div class="check-table">
       <table>

@@ -201,5 +201,12 @@
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg"
     }
-  ]
+  ],
+  "visitjeju": {
+    "enabled": true,
+    "max_extras": 4,
+    "min_score": 7,
+    "horizon_days": 60,
+    "exclude": []
+  }
 }

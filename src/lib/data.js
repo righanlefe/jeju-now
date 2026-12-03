@@ -9,6 +9,7 @@
 import site from '../data/site.json';
 import report from '../data/report.json';
 import checklist from '../data/checklist.json';
+import visitjeju from '../data/visitjeju.json';   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
 
 const load = (files) => Object.values(files);
 const seasonFiles = load(import.meta.glob('../content/seasons/*.json', { eager: true, import: 'default' }));
@@ -17,6 +18,22 @@ const festivalFiles = load(import.meta.glob('../content/festivals/*.json', { eag
   .filter((f) => f.active !== false)
   .sort((a, b) => a.start.localeCompare(b.start));
 const placeFiles = load(import.meta.glob('../content/places/*.json', { eager: true, import: 'default' }));
+
+// 축제 = 관리자 화면의 대표 축제 + 비짓제주 자동 동기화
+//  · 대표 축제: 관리자가 확정 날짜를 안 넣었으면 비짓제주에서 찾은 올해 날짜를 씀 (관리자 입력이 우선)
+//  · 자동 추가: 대표 축제가 아닌데 관광객이 관심 가질 만한 축제 (한 번만 열리는 것으로 다룸)
+function mergeFestivals() {
+  const m = visitjeju.matched || {};
+  const curated = festivalFiles.map((f) => (m[f.id] && !f.confirmed_start
+    ? { ...f, confirmed_start: m[f.id].start, confirmed_end: m[f.id].end, url: f.url || m[f.id].url, auto: true }
+    : f));
+  const extras = (visitjeju.extras || []).map((x) => ({
+    id: `vj-${x.contentsid}`, name: x.name, start: x.start.slice(5), end: x.end.slice(5),
+    when: `${Number(x.start.slice(5, 7))}월`, place: x.place, line: x.line,
+    confirmed_start: x.start, confirmed_end: x.end, url: x.url, image: '', tag: '비짓제주 추천', once: true, source: 'visitjeju',
+  }));
+  return [...curated, ...extras];
+}
 
 // 관리용 (확인 현황 페이지): 숨긴 장소까지 전부
 export function allPlaces() {
@@ -38,7 +55,8 @@ export const data = {
   site,
   report,
   seasons: seasonFiles,
-  festivals: festivalFiles,
+  festivals: mergeFestivals(),
+  visitjeju,
   months: monthFiles,
   checklist: checklist.items,
   places: placeFiles

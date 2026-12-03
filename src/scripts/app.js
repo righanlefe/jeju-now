@@ -40,6 +40,7 @@ function occ(f) {
   if (f.confirmed_start && day(f.confirmed_end || f.confirmed_start) >= TODAY) {
     return { s: day(f.confirmed_start), e: day(f.confirmed_end || f.confirmed_start), conf: true };
   }
+  if (f.once) return null;                                   // 비짓제주 자동 추가 축제는 해마다 반복하지 않음
   let y = new Date(TODAY).getUTCFullYear();
   for (let k = 0; k < 2; k++, y++) {
     const s = day(`${y}-${f.start}`); let e = day(`${y}-${f.end}`);
@@ -65,14 +66,14 @@ function renderFests(rail, countEl, range) {
     else if (range.trip) { st = '여행 중 열려요'; cls = 'live'; live++; }
     else { const n = Math.round((o.s - TODAY) / DAY); if (n <= 0) { st = '진행 중'; cls = 'live'; live++; } else st = `D-${n}`; }
     const yr = new Date(o.s).getUTCFullYear();
-    const when = o.conf ? `${md(o.s)} – ${md(o.e)}` : `${yr !== Y ? yr + '년 ' : ''}${esc(f.when)} 예정`;
+    const when = o.conf ? (o.s === o.e ? md(o.s) : `${md(o.s)} – ${md(o.e)}`) : `${yr !== Y ? yr + '년 ' : ''}${esc(f.when)} 예정`;
     const pic = f.image
       ? `<img src="${esc(asset(f.image))}" alt="${esc(f.image_alt)}" loading="lazy" width="800" height="1000">`
       : `<div class="poster" aria-hidden="true"><b>${mon(o.s)}월</b><span>${esc(f.place)}</span></div>`;
-    const extra = [f.last ? `${f.last} 열림` : '', f.tag].filter(Boolean).map(esc).join(' · ');
+    const extra = [f.auto && o.conf ? '날짜 출처 비짓제주' : '', f.last && !o.conf ? `${f.last} 열림` : '', f.tag].filter(Boolean).map(esc).join(' · ');
     return `<article class="f">${pic}<span class="st ${cls}">${st}</span><h3>${esc(f.name)}</h3>
       <span class="m">${when} · ${esc(f.place)}</span><p>${esc(f.line)}</p>${extra ? `<span class="last">${extra}</span>` : ''}
-      <a class="go" href="${esc(f.url || VJ)}" target="_blank" rel="noopener">${f.url ? '공식 정보' : '비짓제주에서 보기'}</a></article>`;
+      <a class="go" href="${esc(f.url || VJ)}" target="_blank" rel="noopener">${f.url && !/visitjeju\.net/.test(f.url) ? '공식 정보' : '비짓제주에서 보기'}</a></article>`;
   }).join('') || '<p class="empty">이 기간에 열리는 대표 축제가 없어요. 아래 계절 캘린더에서 다른 달도 확인해 보세요.</p>';
   countEl.textContent = live ? `진행 중 ${live} · 전체 ${list.length}` : `${list.length}개`;
 }
@@ -157,7 +158,7 @@ if (document.body.dataset.page === 'trip') {
   function showMonth(m) {
     mrow.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.m === m)));
     const M = MONTH[m];
-    const fests = DATA.festivals.filter((f) => monthsOf(f).includes(m)).map((f) => esc(f.name)).join(', ') || '대표 축제 없음';
+    const fests = DATA.festivals.filter((f) => !f.once && monthsOf(f).includes(m)).map((f) => esc(f.name)).join(', ') || '대표 축제 없음';
     const sun = trip && mon(trip.s) === m ? `<div><dt>해 지는 시각</dt><dd>${sunset(trip.s)}쯤 (${md(trip.s)})</dd></div>` : '';
     mpanel.innerHTML = `<dl><div><dt>꽃·풍경</dt><dd>${esc(M.view)}</dd></div><div><dt>제철 먹거리</dt><dd>${esc(M.food)}</dd></div>
       <div><dt>평년 기온</dt><dd>${Math.round(M.lo)}° / ${Math.round(M.hi)}° · ${wear(M.hi, WINDY.includes(m))}</dd></div>${sun}
