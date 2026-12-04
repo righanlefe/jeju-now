@@ -68,18 +68,15 @@ const jejugo = data.site.links.jejugo;
       <p class="plan-empty ov-empty" id="ovEmpty">위에서 조건을 고르고 <b>일정 만들기</b>를 누르면, 날짜별 지역과 동선이 여기에 나와요.</p>
       <div id="ovBody" hidden>
         <div class="ov-map" id="ovMap"></div>
-        <div class="ov-tools">
-          <button type="button" class="btn ghost" id="rerollBtn">다른 추천 보기</button>
-          <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
-        </div>
         <div class="ov-days" id="ovDays"></div>
         <p class="fee-total" id="feeTotal" hidden></p>
         <div class="sum-actions" id="summaryActions">
           <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
           <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
           <div class="sum-sub">
-            <button type="button" class="btn ghost" id="copyBtn">일정 복사</button>
-            <button type="button" class="btn ghost" id="shareBtn">공유 링크 복사</button>
+            <button type="button" class="btn ghost" id="copyBtn">일정 복사 (카톡용)</button>
+            <button type="button" class="btn ghost" id="rerollBtn">다른 추천 보기</button>
+            <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
           </div>
           <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
           <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>

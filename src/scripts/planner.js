@@ -550,13 +550,30 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     tryBreakfast();   // 점심을 먼저 정하고 (아침은 점심과 다른 동네로)
     { const o = bestOrder(i, n, day, day.ids); if (o) day.ids = o.ids; }   // 아침·점심이 실제 가게로 정해졌으니 순서를 다시 (시간이 맞는 가장 짧은 순서)
     while (day.ids.length > 1 && !feasible(timeline(i, n))) dropWorst();
-    // 마지막 날 비행기까지 2시간 넘게 남으면 공항 가는 길에 카페 (곳 수는 속도대로 두고 쉬어 가기)
-    if (b.last && !day.cafe && day.ids.length && timeline(i, n).finish < b.end - 120) {
-      const opt = slotOptions('cafe', i, ctx, day, 6, 2).find((x) => feasible(timeline(i, n, { ...day, cafe: x.p.id })));
-      if (opt) day.cafe = opt.p.id;
+    // 마지막 날: 공항에 비행기 1시간 전쯤 닿도록. 1시간 넘게 남으면 공항 가는 길 카페 → 가까운 곳을 두 곳까지 더
+    if (b.last && day.ids.length) {
+      const gap = () => b.end - timeline(i, n).finish;
+      const fits = (d) => feasible(timeline(i, n, d)) && timeline(i, n, d).finish <= b.end;
+      if (!day.cafe && gap() >= 90) {
+        const opt = slotOptions('cafe', i, ctx, day, 6, 2).find((x) => fits({ ...day, cafe: x.p.id }));
+        if (opt) day.cafe = opt.p.id;
+      }
+      for (let g = 0; g < 2 && day.ids.length < MAX_PER_DAY && gap() >= 60; g++) {
+        const pts = [...day.ids.map((id) => byId[id]), AIRPORT];
+        const near = places
+          .filter((p) => !used.has(p.id) && !day.ids.includes(p.id) && p.stay < LONG_STAY && !p.ferry && eligible(p, ctx, i, day, true))
+          .map((p) => ({ p, m: Math.min(...pts.map((q) => travelMin(q, p))) }))
+          .filter((x) => x.m <= 25)
+          .sort((a, c) => a.m - c.m || (score[c.p.id] ?? 0) - (score[a.p.id] ?? 0));
+        const hit = near.map(({ p }) => bestOrder(i, n, day, [...day.ids, p.id]))
+          .find((o) => o && !o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) && fits({ ...day, ids: o.ids }));
+        if (!hit) break;
+        day.ids = hit.ids;
+      }
     }
     if (!day.dinner && b.start <= 19 * 60 && (!b.last || b.end >= DINNER_AT + MEAL_MIN)) {
-      const opt = slotOptions('dinner', i, ctx, day, 1)[0];
+      const okD = (x) => !b.last || timeline(i, n, { ...day, dinner: x.p.id }).finish <= b.end;   // 마지막 날은 저녁 먹고도 비행기 1시간 전 공항
+      const opt = slotOptions('dinner', i, ctx, day, 3).find(okD) || slotOptions('dinner', i, ctx, day, 3, 1.6).find(okD);   // 가까운 식당가가 점심과 겹치면 조금 더 넓게
       if (opt) day.dinner = opt.p.id;
     }
   }
@@ -662,8 +679,11 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(dayList.length > 1 ? 4 : 7) * zk}"></circle>${dayList.length > 1 ? '' : `<text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + 3 * zk).toFixed(1)}" class="no" style="font-size:${8.5 * zk}px">${j + 1}</text>`}`).join('')}
         ${tl.rows.filter((r) => r.kind !== 'sight' && r.kind !== 'checkin').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}</g>`;
     }).join('');
-    const stays = [...new Set(state.stays.slice(0, Math.max(0, n - 1)).filter(Boolean))].map((k) => STAYS.find((s) => s.key === k)).filter((s) => s?.lat)
-      .map((s) => `<g class="stay-pin"><path d="M${X(s.lng).toFixed(1)} ${(Y(s.lat) - 9 * zk).toFixed(1)} l${6 * zk} ${5 * zk} v${6 * zk} h${-12 * zk} v${-6 * zk} z"></path></g>`).join('');
+    // 숙소: 처음 드는 날의 색 (하루 지도에서는 그날 나서는 숙소·드는 숙소만)
+    const nights = state.stays.slice(0, Math.max(0, n - 1)).map((key, k) => ({ k, s: STAYS.find((x) => x.key === key && x.lat) })).filter((x) => x.s && !(x.k > 0 && sameStay(x.k, x.k - 1)));
+    const onMap = dayList.length > 1 ? nights : nights.filter(({ k, s }) => dayList.some((d) => k === d || stayPt(d - 1) === s));
+    const stays = onMap
+      .map(({ k, s }) => `<g class="stay-pin d${(k % 7) + 1}"><path d="M${X(s.lng).toFixed(1)} ${(Y(s.lat) - 9 * zk).toFixed(1)} l${6 * zk} ${5 * zk} v${6 * zk} h${-12 * zk} v${-6 * zk} z"></path></g>`).join('');
     const tx = (x, y, t) => `<text x="${x}" y="${y}" class="apt-t" style="font-size:${9 * zk}px">${t}</text>`;
     return `<svg viewBox="${vb.map((v) => v.toFixed(1)).join(' ')}" role="img" aria-label="${esc(label)}">
       <path class="isl-edge" d="${coast}"></path>
@@ -815,7 +835,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     }).join('');
     const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}"><time>${hhmm(x.t)}</time><span>${esc(x.text)}</span></li>`;
     const spare = tl.b.last && tl.rows.length ? tl.b.end - tl.finish : 0;
-    const spareLi = spare >= 90 ? `<li class="pl-air note"><span>비행기까지 여유가 약 ${Math.floor(spare / 30) / 2}시간 더 있어요. 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : '';
+    const spareLi = !tl.b.last ? '' : `${spare >= 30 ? `<li class="pl-air note"><span>비행기까지 예정보다 약 ${spare >= 60 ? `${Math.floor(spare / 30) / 2}시간` : `${spare}분`} 여유가 있어요. 공항에 일찍 가서 출발장 안 JDC 면세점이나 공항 식당가를 이용해도 좋고, 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : ''}<li class="pl-air tip"><span>공항이 붐비는 주말·연휴·성수기에는 비행기 2시간 전에 도착하는 걸 추천해요.</span></li>`;
     const endLabel = `${tl.home ? `<li class="pl-move-row"><span class="pl-move">${tl.b.last ? '공항' : '숙소'}까지 차로 약 ${tl.home}분</span></li>` : ''}${air.tail.map(airLi).join('')}${spareLi}`;
     el.dayPlan.innerHTML = tl.rows.length
       ? `<ol class="plan-list">${air.head.map(airLi).join('')}${rowsHtml}${endLabel}</ol>`
@@ -915,21 +935,24 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
 
   // ── 텍스트·링크 ──
+  // 카카오톡에 붙여 넣기 좋게: 짧은 줄, 날마다 구분선, 종류별 이모지
   function asText() {
     const ctx = getContext(), n = ctx.days.length;
-    const lines = [`[지금제주] 제주 여행 일정${ctx.rangeLabel ? ` (${ctx.rangeLabel})` : ''}`];
     const who = WHO.find((w) => w.key === state.who)?.name;
-    lines.push(`비행기: 첫날 ${state.arrive} 도착 · 마지막 날 ${state.depart} 출발 · ${who} · ${state.rent ? '렌터카' : '렌터카 없이'} · ${pace().name}`);
+    const ICON = { sight: '📍', breakfast: '🍴', lunch: '🍴', dinner: '🍴', cafe: '☕', checkin: '🏠' };
+    const lines = [`🍊 제주 여행 일정${ctx.rangeLabel ? `\n${ctx.rangeLabel}` : ''}`, `✈️ 첫날 ${state.arrive} 도착 · 마지막 날 ${state.depart} 출발`, `${state.rent ? '🚗 렌터카' : '🚌 렌터카 없이'} · ${who} · ${pace().name}`];
     state.days.forEach((d, k) => {
       const tl = timeline(k, n);
       if (!tl.rows.length) return;
-      lines.push('', `${k + 1}일차 ${ctx.days[k].label}${d.region ? ' · ' + d.region : ''}${d.concepts.length ? ' · ' + d.concepts.join('·') : ''}`);
-      const air = dayEnds(tl);
-      air.head.forEach((x) => lines.push(` ${hhmm(x.t)} ${x.text}`));
-      tl.rows.forEach((r) => lines.push(` ${hhmm(r.arrive)} ${r.kind !== 'sight' ? `[${LABELS[r.kind]}] ` : ''}${r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name}${r.kind === 'sight' ? ` (${r.p.stay}분)` : ''}`));
-      air.tail.forEach((x) => lines.push(` ${hhmm(x.t)} ${x.text}`));
-      if (k < n - 1 && stayPt(k)) lines.push(` 숙소: ${stayPt(k).name}`);
+      lines.push('', '━━━━━━━━━━', `📅 ${k + 1}일차 ${ctx.days[k].label}${d.region ? ` · ${d.region}` : ''}`, '━━━━━━━━━━');
+      const ends = dayEnds(tl);
+      const endLine = (x) => `${hhmm(x.t)} ${x.cls === 'car' ? '🚗' : x.cls === 'stay' ? '🏠' : '✈️'} ${x.text}`;
+      ends.head.forEach((x) => lines.push(endLine(x)));
+      tl.rows.forEach((r) => lines.push(`${hhmm(r.arrive)} ${ICON[r.kind]} ${r.kind !== 'sight' ? `${LABELS[r.kind]} · ` : ''}${r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name}${r.kind === 'sight' ? ` (${r.p.stay}분)` : ''}`));
+      ends.tail.forEach((x) => lines.push(endLine(x)));
+      if (tl.b.last) lines.push('※ 붐비는 날(주말·연휴·성수기)은 공항에 2시간 전 도착 추천');
     });
+    lines.push('', `지금제주에서 만든 일정${tripUrl ? `\n${tripUrl}` : ''}`);
     return lines.join('\n');
   }
   function shareParam() {
@@ -1041,7 +1064,6 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     else if (t === el.reroll) { state.seed = (state.seed || 0) + 1; planAll(ctx); render(); return; }
     else if (t === el.undo) { if (undo) { state.days = undo; undo = null; } }
     else if (t === el.copyBtn) return copy(asText(), t);
-    else if (t === el.shareBtn) return copy(`${tripUrl}?p=${shareParam()}`, t);
     else if (t === el.barBtn) { scrollTo(el.ovSec); return; }
     else return;
     if (!keepUndo) undo = null;
