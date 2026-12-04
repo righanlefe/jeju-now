@@ -327,11 +327,6 @@ a.btn { text-decoration: none; }
 .review-note { font-size: .875rem; font-weight: 600; color: var(--accent-ink); }
 
 /* ── 일정 만들기 v2 ── */
-.cal-fold { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
-.cal-fold p { font-size: .9375rem; line-height: 1.5; min-width: 0; }
-.cal-fold button { flex: none; font: inherit; font-size: .875rem; font-weight: 600; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
-#calBody[hidden] { display: none; }
-#calFold:not([hidden]) + #calBody { margin-top: 18px; }
 
 .pl-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .pl-opts label { display: grid; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--sub); min-width: 0; }
@@ -499,3 +494,16 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
   .plan-list li.meal { grid-template-columns: 3.2em 1fr auto; }
   .plan-list li.meal .pl-act { grid-column: auto; }
 }
+
+/* 내 여행: 맨 위 '그달 제주' */
+.trip-top { padding-top: 32px; }
+.trip-top .trip-head { margin-bottom: 0; }
+.cal-top { padding-top: 24px; }
+.trip { padding-top: 40px; }
+/* 지도 지명 */
+.town-t { fill: var(--sub); text-anchor: middle; font-weight: 600; opacity: .85; paint-order: stroke; stroke: var(--bg); stroke-width: 2px; stroke-linejoin: round; }
+.day-map .town-t { stroke: var(--tint); }
+.area-t { fill: var(--sub); text-anchor: middle; font-size: 9px; font-weight: 700; opacity: .28; letter-spacing: .08em; }
+/* 날짜별 지역 고르기 (선택) */
+.dc-area { grid-column: 2; justify-self: start; font: inherit; font-size: .8125rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; margin-top: 6px; max-width: 100%; }
+@media (max-width: 560px) { .dc-area { grid-column: auto; margin-top: 0; } }

@@ -188,6 +188,7 @@ if (document.body.dataset.page === 'trip') {
   // 일정 만들기
   const planner = createPlanner({
     places: DATA.places,
+    hot: DATA.hot || [],
     store,
     onChange: () => renderChecks(),
     asset,
@@ -273,23 +274,10 @@ if (document.body.dataset.page === 'trip') {
   }
 
 
-  let calOpen = false;
-  function renderFold() {
-    const m = trip ? mon(trip.s) : selMonth, M = MONTH[m];
-    $('calFold').hidden = !trip;
-    $('calBody').hidden = !!trip && !calOpen;
-    $('calToggle').setAttribute('aria-expanded', String(!trip || calOpen));
-    $('calToggle').textContent = calOpen ? '접기' : '자세히';
-    const fc = $('railTrip').querySelectorAll('.f').length;
-    $('calSummary').textContent = `${M.view} · ${M.food} · 평년 ${Math.round(M.lo)}°/${Math.round(M.hi)}° · 여행 기간 축제 ${fc}개`;
-  }
-  $('calToggle').addEventListener('click', () => { calOpen = !calOpen; renderFold(); });
-
   const renderAll = () => {
     trip = readTrip();
     renderTripHead();
     showMonth(trip ? mon(trip.s) : selMonth);
-    renderFold();
     planner.render(); renderChecks();
   };
   const onDate = () => {

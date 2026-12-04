@@ -5,7 +5,7 @@
   "region": "서귀포시",
   "kind": "sight",
   "concepts": [
-    "꽃·풍경"
+    "꽃"
   ],
   "months": [],
   "stay": 70,
@@ -42,5 +42,6 @@
     "연인",
     "부모님"
   ],
-  "walk": "easy"
+  "walk": "easy",
+  "area": "동남부"
 }

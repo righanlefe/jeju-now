@@ -5,7 +5,8 @@
   "region": "동부",
   "kind": "sight",
   "concepts": [
-    "꽃·풍경"
+    "꽃",
+    "바다"
   ],
   "months": [
     6,
@@ -43,5 +44,6 @@
   "good_for": [
     "연인"
   ],
-  "walk": "easy"
+  "walk": "easy",
+  "area": "동북부"
 }

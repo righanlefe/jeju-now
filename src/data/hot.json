@@ -1,0 +1,37 @@
+{
+  "title": "요즘 핫플",
+  "items": [
+    {
+      "place": "w-arte",
+      "note": "미디어아트 전시로 늘 붐벼요"
+    },
+    {
+      "place": "e-snoopy",
+      "note": "아이·연인 모두 많이 찾아요"
+    },
+    {
+      "place": "w-camellia",
+      "note": "겨울 동백 명소"
+    },
+    {
+      "place": "s-hueree",
+      "note": "동백·수국 축제"
+    },
+    {
+      "place": "w-981",
+      "note": "카트 레이싱"
+    },
+    {
+      "place": "e-woljeong",
+      "note": "바다 앞 카페거리"
+    },
+    {
+      "place": "w-osulloc",
+      "note": "녹차밭과 티하우스"
+    },
+    {
+      "place": "e-borumwat",
+      "note": "계절 꽃밭 포토존"
+    }
+  ]
+}

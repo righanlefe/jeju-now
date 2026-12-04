@@ -6,11 +6,13 @@
 //          src/content/seasons/*.json       계절별 첫 화면 사진·카피·버스투어 배너·해당 달
 //                                           → 날짜에 맞는 계절이 자동으로 보임 (매일 0시 다시 빌드)
 //   수시   src/content/places/*.json        관광지·식당·카페 (내 여행 일정 만들기)
+//          src/data/hot.json                요즘 핫플 목록 (내 여행 '요즘 핫플' 컨셉)
 //   설정   src/data/site.json, checklist.json
 import site from '../data/site.json';
 import report from '../data/report.json';
 import checklist from '../data/checklist.json';
-import visitjeju from '../data/visitjeju.json';   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
+import visitjeju from '../data/visitjeju.json';
+import hot from '../data/hot.json';            // 요즘 핫플 (내 여행 컨셉)   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
 
 const load = (files) => Object.values(files);
 // 계절 화면 = 시즌 설정(seasons) + 계절 추천(picks: 가볼 곳·먹거리·추천 일정). 같은 계절 이름으로 합침
@@ -83,6 +85,7 @@ export const data = {
   visitjeju,
   months: monthFiles,
   checklist: checklist.items,
+  hot: (hot.items || []).filter((h) => h && h.place),
   places: placeFiles
     .filter((p) => p.active !== false)                          // '숨기기'한 장소는 빼고
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name, 'ko')),

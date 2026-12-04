@@ -1,0 +1,46 @@
+{
+  "id": "s-yacht",
+  "name": "중문 요트 투어",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "sight",
+  "concepts": [
+    "야외 액티비티",
+    "바다"
+  ],
+  "months": [],
+  "stay": 80,
+  "lat": 33.2378,
+  "lng": 126.4305,
+  "address": "",
+  "hours": {
+    "open": "10:00",
+    "close": "18:00",
+    "last_entry": "16:30",
+    "closed_days": [],
+    "note": "출항 시간이 정해져 있어요 (확인 필요)"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "업체마다 달라요"
+  },
+  "reserve": true,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "대포항에서 출발해 주상절리 앞바다를 도는 요트. 날씨가 좋으면 낚시도.",
+  "note": "바람·파도가 세면 운항 취소",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [
+    "연인",
+    "부모님"
+  ],
+  "walk": "easy",
+  "area": "남부"
+}

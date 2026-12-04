@@ -5,14 +5,27 @@ const jejugo = data.site.links.jejugo;
 ---
 <Layout title="내 여행 · 지금제주" description="여행 날짜·숙소·동행을 고르면 그때 제주에서 볼 곳·먹을 곳으로 날짜별 동선을 짜 드려요." page="trip">
   <main>
-    <div id="planner">
-    <!-- 1. 날짜·비행기·숙소 -->
-    <section class="trip wrap" aria-labelledby="h-trip">
+    <div class="wrap trip-top">
       <div class="trip-head">
         <h1 id="h-trip">내 여행</h1>
-        <p>날짜와 묵는 곳, 누구와 어떤 속도로 다닐지만 고르면 날짜별 지역과 동선을 짜 드려요. 만든 뒤에 한 곳씩 바꿀 수 있어요.</p>
+        <p>먼저 그때 제주가 어떤지 보고, 날짜와 묵는 곳, 누구와 어떤 속도로 다닐지 고르면 날짜별 지역과 동선을 짜 드려요. 만든 뒤에 한 곳씩 바꿀 수 있어요.</p>
       </div>
-      <div class="head step-head"><span class="stepno">1</span><h2>언제 가세요?</h2></div>
+    </div>
+    <!-- 그달 제주: 일정 만들기 전에 먼저 보기 -->
+    <section class="sec cal wrap cal-top" aria-labelledby="h-cal">
+        <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
+        <div id="calBody">
+          <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+          <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
+          <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
+          <div class="rail" id="railTrip"></div>
+        </div>
+      </section>
+
+    <div id="planner">
+    <!-- 1. 날짜·비행기·숙소 -->
+    <section class="trip wrap" aria-labelledby="h-when">
+      <div class="head step-head"><span class="stepno">1</span><h2 id="h-when">언제 가세요?</h2></div>
       <div class="trip-in">
         <label for="t-start">가는 날<input type="date" id="t-start"></label>
         <span aria-hidden="true">–</span>
@@ -103,21 +116,6 @@ const jejugo = data.site.links.jejugo;
       <div class="plan-bar-in"><span id="planBarText"></span><button type="button" id="planBarBtn">전체 일정</button></div>
     </div>
     </div>
-
-    <!-- 그달 제주 (날짜를 넣으면 한 줄로 접힘) -->
-        <section class="sec cal wrap" aria-labelledby="h-cal">
-        <div class="head"><h2 id="h-cal">그때 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
-        <div class="cal-fold" id="calFold" hidden>
-          <p id="calSummary"></p>
-          <button type="button" id="calToggle" aria-expanded="false" aria-controls="calBody">자세히</button>
-        </div>
-        <div id="calBody">
-          <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
-          <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
-          <div class="head sub"><h3 id="h-tfest">축제</h3><span class="aside" id="tFestCount"></span></div>
-          <div class="rail" id="railTrip"></div>
-        </div>
-      </section>
 
     <!-- 6. 준비 체크리스트 -->
     <section class="sec prep wrap" aria-labelledby="h-prep">

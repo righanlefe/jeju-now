@@ -82,6 +82,25 @@ collections:
 
   # ═════════ 계절 추천 (자주 고치는 것) ═════════
   # 첫 화면의 '○○에 가면 좋은 곳'·'○○에 먹어야 할 것'·추천 2박 3일. 계절마다 파일 하나 (src/content/picks/).
+  - name: hot
+    label: "③ 요즘 핫플 · 내 여행 추천"
+    description: "내 여행에서 '요즘 핫플'을 고른 날 먼저 추천하는 곳이에요. 장소는 '관광지·식당·카페' 메뉴에 있는 곳에서 고르고(없으면 거기서 먼저 추가), 한 줄 이유를 적으면 추천 목록에 함께 보여요. 끌어서 순서를 바꾸고, 휴지통으로 빼요."
+    editor: { preview: false }
+    files:
+      - name: hot
+        label: 요즘 핫플 목록
+        file: src/data/hot.json
+        fields:
+          - { name: title, label: 제목, widget: hidden, default: 요즘 핫플 }
+          - name: items
+            label: 요즘 핫플
+            label_singular: 핫플
+            widget: list
+            summary: "{{fields.place}} — {{fields.note}}"
+            fields:
+              - { name: place, label: 장소, widget: relation, collection: places, value_field: id, search_fields: [name, id], display_fields: [name] }
+              - { name: note, label: "왜 요즘 핫한지 한 줄 (예: 겨울 동백 명소)", required: false }
+
   - name: picks
     label: "③ 계절 추천 · 가볼 곳·먹거리·추천 일정"
     label_singular: 계절 추천
@@ -245,8 +264,9 @@ collections:
       - { name: id, label: "고유 이름 (영문 소문자·숫자·-, 한 번 정하면 바꾸지 마세요)", hint: "예: e-udo, s-cheonjiyeon. 공유 링크와 파일 이름에 쓰여요.", pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·-만 쓸 수 있어요'] }
       - { name: active, label: 보이기, widget: boolean, default: true, hint: "끄면 추천에서 빠져요 (폐업·공사 중일 때)" }
       - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
+      - { name: area, label: "세부 지역 (비우면 좌표로 자동)", widget: select, required: false, options: [제주시, 서북부, 서남부, 남부, 동남부, 동북부], hint: "내 여행에서 날짜별로 나누는 지역이에요. 성산처럼 두 지역 사이에 있는 곳만 골라 주세요" }
       - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 3~5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (식후 카페 칸), value: cafe }], default: sight }
-      - { name: concepts, label: "구분 (컨셉)", widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리], hint: "여행자가 고른 그날 컨셉과 맞는 곳을 먼저 추천해요" }
+      - { name: concepts, label: "구분 (컨셉)", widget: select, multiple: true, options: [꽃, 바다, 오름·숲, 야외 액티비티, 실내 체험, 먹거리], hint: "여행자가 고른 그날 컨셉과 맞는 곳을 먼저 추천해요. 야외 액티비티 = 승마·카트·해양 체험·유람선, 실내 체험 = 전시·박물관·실내 관광지. '요즘 핫플'은 '요즘 핫플' 메뉴에서 따로 골라요" }
       - { name: text, label: 한 줄 소개, hint: "추천 카드에 보여요. 40자 안팎" }
       - { name: image, label: 사진 (정사각형), widget: image, required: false }
       - { name: image_alt, label: 사진 설명, required: false }
