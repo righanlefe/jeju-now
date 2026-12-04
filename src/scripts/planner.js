@@ -653,6 +653,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   };
   const icon = (x, y, kind, size) => `<g class="ico" transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle>${ICONS[kind === 'cafe' ? 'cafe' : 'meal']}</g>`;
   const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>식사</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span></p>`;
+  // 하루 순서 번호: 구경할 곳 · 낮 체크인 · 하루 끝 숙소 (식사·카페는 아이콘이라 번호 없음)
+  function stopNos(tl) {
+    let no = 0;
+    const rows = tl.rows.map((r) => (r.kind === 'sight' || r.kind === 'checkin' ? ++no : 0));
+    const end = !tl.b.last && tl.b.to && tl.rows.length ? ++no : 0;
+    return { rows, end };
+  }
   // 이동 방향: 구간 가운데에 작은 화살표 (짧은 구간은 생략)
   const arrows = (pts, size) => pts.slice(1).map((q, k) => {
     const p = pts[k], x1 = X(p.lng), y1 = Y(p.lat), x2 = X(q.lng), y2 = Y(q.lat), len = Math.hypot(x2 - x1, y2 - y1);
@@ -677,16 +684,22 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       }
     }
     const coast = `M${COAST.map(([a, b]) => pt({ lat: a, lng: b })).join(' L')} Z`;
+    const stack = {};   // 한 숙소에 붙는 번호 수 (겹치지 않게)
     const routes = dayList.map((k) => {
       const tl = timeline(k, n);
       if (!tl.rows.length) return '';
       const pts = [tl.b.from, ...tl.rows.map((r) => r.p), tl.b.to].filter(Boolean);
-      const stops = tl.rows.filter((r) => r.kind === 'sight');
-      const multi = dayList.length > 1;
+      const multi = dayList.length > 1, nos = stopNos(tl);
+      const stops = tl.rows.map((r, j) => ({ r, no: nos.rows[j] })).filter((x) => x.r.kind === 'sight');
+      // 숙소 번호(낮 체크인·하루 끝): 숙소 핀 오른쪽 위에, 같은 숙소에 여러 번호가 붙으면 옆으로 나란히
+      const stayNos = [...tl.rows.map((r, j) => (r.kind === 'checkin' ? { p: r.p, no: nos.rows[j] } : null)).filter(Boolean), ...(nos.end ? [{ p: tl.b.to, no: nos.end }] : [])];
+      const rad = (multi ? 5 : 7) * zk, fs = (multi ? 6.4 : 8.5) * zk, dy = (multi ? 2.2 : 3) * zk;
+      const badge = (x, y, no) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"></circle><text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" class="no" style="font-size:${fs}px">${no}</text>`;
       return `<g class="rt d${(k % 7) + 1}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
         ${tl.rows.filter((r) => r.kind !== 'sight' && r.kind !== 'checkin').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}
         ${arrows(pts, (multi ? 3 : 4.5) * zk)}
-        ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(multi ? 5 : 7) * zk}"></circle><text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + (multi ? 2.2 : 3) * zk).toFixed(1)}" class="no" style="font-size:${(multi ? 6.4 : 8.5) * zk}px">${j + 1}</text>`).join('')}</g>`;
+        ${stops.map(({ r, no }) => badge(X(r.p.lng), Y(r.p.lat), no)).join('')}
+        ${stayNos.map(({ p, no }) => { const key = `${p.lat},${p.lng}`, c = (stack[key] = (stack[key] || 0) + 1) - 1; return badge(X(p.lng) + (8 + c * 10.5) * zk * (multi ? 0.8 : 1), Y(p.lat) - 9 * zk, no); }).join('')}</g>`;
     }).join('');
     // 숙소: 처음 드는 날의 색 (하루 지도에서는 그날 나서는 숙소·드는 숙소만)
     const nights = state.stays.slice(0, Math.max(0, n - 1)).map((key, k) => ({ k, s: STAYS.find((x) => x.key === key && x.lat) })).filter((x) => x.s && !(x.k > 0 && sameStay(x.k, x.k - 1)));
@@ -774,8 +787,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       tail.push({ t: tl.finish + (state.rent ? RENT_RETURN : 0), text: `제주공항 도착 (비행기 ${AIRPORT_BEFORE}분 전까지)` });
       tail.push({ t: toMin(state.depart), text: '비행기 출발' });
     } else if (b.to) {
-      if (b.checkin && !tl.checkedIn) tail.push({ t: Math.max(tl.finish, b.checkin.at ?? 0), text: `${b.to.name} 숙소 체크인`, cls: 'stay' });
-      else tail.push({ t: tl.finish, text: `${b.to.name} 숙소${tl.checkedIn ? '로 돌아오기' : ' 도착'}`, cls: 'stay' });
+      if (b.checkin && !tl.checkedIn) tail.push({ t: Math.max(tl.finish, b.checkin.at ?? 0), text: `${b.to.name} 숙소 체크인`, cls: 'stay', endStay: true });
+      else tail.push({ t: tl.finish, text: `${b.to.name} 숙소${tl.checkedIn ? '로 돌아오기' : ' 도착'}`, cls: 'stay', endStay: true });
     }
     return { head, tail };
   }
@@ -789,11 +802,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       totalDrive += tl.drive;
       const warn = warnings(k, n, tl, ctx);
       const ends = dayEnds(tl);
-      const endLi = (x) => `<li class="end"><time>${hhmm(x.t)}</time><span>${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
+      const nos = stopNos(tl);
+      const noTag = (no) => (no ? `<b class="ov-no">${no}</b>` : '');
+      const endLi = (x) => `<li class="end"><time>${hhmm(x.t)}</time><span>${x.cls === 'stay' && x.endStay ? noTag(nos.end) : ''}${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
       return `<article class="ov-day d${(k % 7) + 1}">
         <header><span class="dot" aria-hidden="true"></span><b>${k + 1}일차</b><span class="lbl">${esc(ctx.days[k].label)}</span>${areaSelect(k, 'data-ovarea')}</header>
         <p class="ov-ends">운전 약 ${Math.round(tl.drive / 10) * 10}분</p>
-        ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r) => `<li class="${r.kind}"><time>${hhmm(r.arrive)}</time><span>${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
+        ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r, j) => `<li class="${r.kind}"><time>${hhmm(r.arrive)}</time><span>${noTag(nos.rows[j])}${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
         ${warn.length ? `<p class="ov-warn">확인할 것 ${warn.length}개</p>` : ''}
         <button type="button" class="ov-edit" data-edit="${k}">이 날 다듬기 →</button>
       </article>`;
@@ -820,13 +835,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const air = dayEnds(tl);
     const seq = seqOf(tl);
     const startLabel = tl.b.first ? `${hhmm(tl.b.start)} 공항에서 출발` : tl.b.from?.name ? `${hhmm(tl.b.start)} ${esc(tl.b.from.name)} 숙소에서 출발` : `${hhmm(tl.b.start)} 출발`;
-    let sightNo = 0;
-    const rowsHtml = tl.rows.map((r) => {
+    const nos = stopNos(tl);
+    const rowsHtml = tl.rows.map((r, j) => {
+      const sightNo = nos.rows[j];
       const slot = r.kind !== 'sight';
       const idx = day.ids.indexOf(r.p.id);
       const tok = r.kind === 'sight' ? r.p.id : r.kind, si = seq.indexOf(tok), movable = si >= 0;
-      if (!slot) sightNo++;
-      if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
+      if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="no-tag">${sightNo}</span><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
       const tag = slot ? `<span class="meal-tag ${r.kind}">${SLOTS[r.kind]}</span>` : `<span class="no-tag">${sightNo}</span>`;
       const swaps = !slot && swapOpen === r.p.id ? swapOptions(ctx, i, idx) : null;
       return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}
@@ -842,7 +857,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         ${swaps ? `<div class="swap-list"><p class="swap-h">이 자리에 넣을 수 있는 곳</p>${swaps.length ? swaps.map((x) => `<button type="button" data-swapto="${esc(x.p.id)}" data-swapfrom="${esc(r.p.id)}"><b>${esc(x.p.name)}</b><span>${esc(AREA[x.p.id])} · ${x.p.stay}분${x.extra ? ` · 운전 ${x.extra > 0 ? '+' : ''}${x.extra}분` : ''}${x.p.months?.includes(ctx.month) ? ' · 지금이 제철' : ''}</span></button>`).join('') : '<span class="plan-empty">시간이 맞는 다른 곳이 없어요</span>'}${n > 1 ? `<select data-move="${esc(r.p.id)}" aria-label="${esc(r.p.name)} 다른 날로 옮기기"><option value="">다른 날로 옮기기</option>${moveOpts}</select>` : ''}</div>` : ''}
       </li>`;
     }).join('');
-    const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}"><time>${hhmm(x.t)}</time><span>${esc(x.text)}</span></li>`;
+    const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}${x.endStay && nos.end ? ' numbered' : ''}"><time>${hhmm(x.t)}</time><span>${x.endStay && nos.end ? `<span class="no-tag">${nos.end}</span>` : ''}${esc(x.text)}</span></li>`;
     const spare = tl.b.last && tl.rows.length ? tl.b.end - tl.finish : 0;
     const spareLi = !tl.b.last ? '' : `${spare >= 30 ? `<li class="pl-air note"><span>비행기까지 예정보다 약 ${spare >= 60 ? `${Math.floor(spare / 30) / 2}시간` : `${spare}분`} 여유가 있어요. 공항에 일찍 가서 출발장 안 JDC 면세점이나 공항 식당가를 이용해도 좋고, 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : ''}<li class="pl-air tip"><span>공항이 붐비는 주말·연휴·성수기에는 비행기 2시간 전에 도착하는 걸 추천해요.</span></li>`;
     const endLabel = `${tl.home ? `<li class="pl-move-row"><span class="pl-move">${tl.b.last ? '공항' : '숙소'}까지 차로 약 ${tl.home}분</span></li>` : ''}${air.tail.map(airLi).join('')}${spareLi}`;
