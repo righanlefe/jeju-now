@@ -265,7 +265,7 @@ collections:
       - { name: active, label: 보이기, widget: boolean, default: true, hint: "끄면 추천에서 빠져요 (폐업·공사 중일 때)" }
       - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
       - { name: area, label: "세부 지역 (비우면 좌표로 자동)", widget: select, required: false, options: [제주시, 서북부, 서남부, 남부, 동남부, 동북부], hint: "내 여행에서 날짜별로 나누는 지역이에요. 성산처럼 두 지역 사이에 있는 곳만 골라 주세요" }
-      - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 3~5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (식후 카페 칸), value: cafe }], default: sight }
+      - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 3~5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (카페 칸), value: cafe }], default: sight }
       - { name: concepts, label: "구분 (컨셉)", widget: select, multiple: true, options: [꽃, 바다, 오름·숲, 야외 액티비티, 실내 체험, 먹거리], hint: "여행자가 고른 그날 컨셉과 맞는 곳을 먼저 추천해요. 야외 액티비티 = 승마·카트·해양 체험·유람선, 실내 체험 = 전시·박물관·실내 관광지. '요즘 핫플'은 '요즘 핫플' 메뉴에서 따로 골라요" }
       - { name: text, label: 한 줄 소개, hint: "추천 카드에 보여요. 40자 안팎" }
       - name: shops
@@ -356,7 +356,7 @@ collections:
                   - { name: places, label: "이 장소가 일정에 있을 때 (장소 고유 이름, 예: s-yeongsil)", widget: list, required: false }
                   - { name: note, label: "장소 '주의' 메모에 이 말이 있을 때 (예: 예약)", required: false }
                   - { name: flag, label: "특별 조건", widget: select, required: false, options: [{ label: 배 타는 곳, value: ferry }, { label: 오일장, value: market }, { label: 예약 필요한 곳, value: reserve }, { label: 휴무일 있는 곳, value: closed }, { label: 관람료 있는 곳, value: paid }] }
-                  - { name: kinds, label: "점심·저녁을 넣었을 때", widget: select, multiple: true, required: false, options: [{ label: 점심, value: lunch }, { label: 식후 카페, value: cafe }, { label: 저녁, value: dinner }] }
+                  - { name: kinds, label: "점심·저녁을 넣었을 때", widget: select, multiple: true, required: false, options: [{ label: 점심, value: lunch }, { label: 카페, value: cafe }, { label: 저녁, value: dinner }] }
               - { name: list_names, label: "해당 장소 이름 보여 주기", widget: boolean, default: false }
 
       - name: site

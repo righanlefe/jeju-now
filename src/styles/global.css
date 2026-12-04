@@ -544,3 +544,12 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .shop-more { list-style: none; padding: 14px 0 4px; font-size: .8125rem; }
 .shop-more a { color: var(--sub); text-underline-offset: 3px; }
 .add:disabled { opacity: .4; cursor: not-allowed; }
+/* 지도 아이콘: 점심·저녁(숟가락·젓가락) · 카페(커피잔) */
+.rt .ico .bg { fill: var(--bg); stroke: var(--c); stroke-width: 2.2; vector-effect: none; }
+.rt .ico .fl { fill: var(--c); stroke: none; }
+.rt .ico .st { fill: none; stroke: var(--c); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.map-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 6px; font-size: .75rem; color: var(--sub); }
+.map-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.map-legend svg { width: 15px; height: 15px; display: inline-block; margin: 0; max-width: none; }
+.map-legend .fl { fill: var(--sub); } .map-legend .st { fill: none; stroke: var(--sub); stroke-width: 2.1; stroke-linecap: round; }
+.lg-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sub); display: inline-block; }

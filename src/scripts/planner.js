@@ -1,6 +1,6 @@
 // 내 여행 일정 만들기
 // 1) 날짜·비행기·박마다 숙소 → 2) 누구와·속도·날짜별 컨셉 → 3) 추천 일정(전체 보기) → 4) 하루씩 다듬기
-// 하루 = 구경할 곳(속도에 따라 3~5곳) + 점심 · 식후 카페 · 저녁 칸
+// 하루 = 구경할 곳(속도에 따라 3~5곳) + 점심 · 카페 · 저녁 칸
 // 장소 데이터: src/content/places/*.json — kind: sight(구경) | meal(식사 지역) | cafe(카페)
 //
 // 추천 순서
@@ -9,7 +9,7 @@
 //  ② 구경할 곳: 점수 높은 곳부터 하나씩 넣어 보며, 영업시간·입장 마감·배 시간을 지키는
 //     가장 짧은 순서(전부 따져 봄)로 정렬한다. 시간이 안 맞으면 넣지 않는다.
 //  ③ 점심: 시간표에서 점심때가 되는 자리(앞 장소와 뒤 장소 사이)에서 가장 덜 돌아가는 식당가
-//     → 식후 카페는 점심 15분 안 → 먹거리 날은 저녁(숙소 가는 길)
+//     → 카페는 점심 15분 안 → 저녁(마지막 장소 근처 또는 숙소 근처)
 
 // 여행자가 알아보기 쉽게 방향으로 나눈 6개 지역 + 두 지역을 함께 보는 묶음(서부·동부)
 export const AREAS = [
@@ -37,7 +37,7 @@ export const CONCEPTS = [
   { name: '오름·숲', desc: '오름·숲길·폭포·한라산' },
   { name: '야외 액티비티', desc: '승마·카트·해양 체험·유람선' },
   { name: '실내 체험', desc: '전시·박물관·실내 관광지' },
-  { name: '먹거리', desc: '제철 음식, 저녁까지 챙기기' },
+  { name: '먹거리', desc: '제철 음식·시장 먹거리' },
 ];
 // 예전 컨셉 이름 → 새 이름 (저장된 일정·공유 링크)
 const OLD_CONCEPTS = { '꽃·풍경': ['꽃', '바다', '오름·숲'], '액티비티': ['야외 액티비티', '실내 체험'] };
@@ -65,7 +65,7 @@ export const STAYS = [
   { key: 'gujwa', name: '구좌·세화 (동북부)', lat: 33.5250, lng: 126.8500 },
   { key: 'hamdeok', name: '함덕·조천 (동북부)', lat: 33.5400, lng: 126.6700 },
 ];
-// 카페가 모여 있는 곳 (반경 3km): 점심을 이 근처에서 먹으면 식후 카페를 붙인다
+// 카페가 모여 있는 곳 (반경 3km): 점심을 이 근처에서 먹으면 카페를 붙인다
 export const CAFE_ZONES = [
   { name: '도두·이호', lat: 33.505, lng: 126.462 },
   { name: '함덕', lat: 33.543, lng: 126.669 },
@@ -83,14 +83,14 @@ const CAFE_AT = 14 * 60 + 30;    // 점심 없이 카페만 있으면 오후에
 const DINNER_AT = 17 * 60 + 30;
 const MEAL_MIN = 60;
 const LONG_STAY = 150;           // 섬·등산처럼 반나절 (하루 한 곳만)
-const CAFE_REACH = 15;           // 식후 카페는 점심 15분 안
+const CAFE_REACH = 15;           // 카페는 점심 15분 안
 const NEAR_AREA = 30;            // 그날 지역 밖이어도 지역 중심에서 30분 안이면 후보
 const LUNCH_REACH = 30;          // 점심: 앞 장소에서 30분 안
 const LUNCH_DETOUR = 30;         //       동선에서 30분 넘게 더 돌지 않게
 const DINNER_REACH = 30;         // 저녁: 마지막 장소에서 30분 안 (관광지 근처)
 const HOME_REACH = 20;           //       또는 숙소에서 20분 안 (숙소 근처)
 const MAX_LEG = 50;              // 하루 안 구경할 곳 사이 한 번 이동 최대
-const SLOTS = { lunch: '점심', cafe: '식후 카페', dinner: '저녁' };
+const SLOTS = { lunch: '점심', cafe: '카페', dinner: '저녁' };
 // 하루 곳 수는 무게로 셈: 30분 이하 짧은 곳은 반 곳, 2시간 이상은 한 곳 반
 const loadOf = (p) => (p.stay >= 120 ? 1.5 : p.stay <= 30 ? 0.5 : 1);
 
@@ -227,7 +227,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     return { start, end, from, to, first, last };
   }
 
-  // ── 시간표: 구경할 곳 사이에 점심 → 식후 카페, 마지막에 저녁 ──
+  // ── 시간표: 구경할 곳 사이에 점심 → 카페, 마지막에 저녁 ──
   // 점심·카페가 '*'이면 자리만 잡아 둔 것 (앞 장소에서 그대로 먹는다고 보고 시간만 계산)
   function timeline(i, n, day = state.days[i]) {
     const b = bounds(i, n);
@@ -343,7 +343,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // ── 점심·카페·저녁 후보: 그 칸이 놓일 자리(앞 장소와 뒤 장소 사이)에서 가장 덜 돌아가는 순 ──
   function slotPlace(kind, i, n, day) {
     const test = { ...day, [kind]: '*' };
-    if (kind === 'cafe' && day.lunch) {           // 식후 카페: 점심 바로 뒤
+    if (kind === 'cafe' && day.lunch) {           // 카페: 점심 바로 뒤
       const tl = timeline(i, n, test);
       const k = tl.rows.findIndex((r) => r.kind === 'cafe');
       const nx = tl.rows.slice(k + 1).find((r) => r.kind === 'sight')?.p || tl.b.to;
@@ -359,7 +359,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const next = tl.rows.slice(k + 1).find((r) => !r.p.placeholder && r.kind === 'sight')?.p || tl.b.to;
     return { prev, next };
   }
-  // 실제로 들를 만한 거리만: 점심은 앞 장소에서 30분·덜 돌아가는 30분 안, 식후 카페는 15분 안,
+  // 실제로 들를 만한 거리만: 점심은 앞 장소에서 30분·덜 돌아가는 30분 안, 카페는 15분 안,
   // 저녁은 관광지 근처(마지막 장소 30분 안) 또는 숙소 근처(숙소 20분 안)
   function slotOptions(kind, i, ctx, day, limit = 4) {
     const n = ctx.days.length, { prev, next } = slotPlace(kind, i, n, day);
@@ -420,7 +420,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         if (o && (o.drive - drive <= (load(day.ids) < cap ? 45 : 30) || !day.ids.length)) { day.ids = o.ids; drive = o.drive; }
       }
     }
-    // 점심 → 식후 카페 → (먹거리 날) 저녁
+    // 점심 → 카페 → 저녁 (마지막 날은 저녁 먹고도 비행기 시간이 넉넉할 때만)
     const island = day.ids.some((id) => byId[id].stay >= LONG_STAY && byId[id].ferry);   // 섬에서는 섬 안에서 식사
     const tryMeals = () => {
       if (wantLunch && !island && !day.lunch && day.ids.length) {
@@ -442,7 +442,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     for (let k = 0; k < 2 && wantLunch && !island && !day.lunch && day.ids.length > 2; k++) { dropWorst(); tryMeals(); }
     // 그래도 시간이 넘치면 점수 낮은 곳부터 뺌
     while (day.ids.length > 1 && !feasible(timeline(i, n))) dropWorst();
-    if (!day.dinner && !b.last && day.concepts.includes('먹거리') && day.ids.length) {
+    if (!day.dinner && b.start <= 19 * 60 && (!b.last || b.end >= DINNER_AT + MEAL_MIN)) {
       const opt = slotOptions('dinner', i, ctx, day, 1)[0];
       if (opt) day.dinner = opt.p.id;
     }
@@ -511,6 +511,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   ];
   // 지역 이름 (전체 지도에만, 흐리게)
   const AREA_TAGS = [['서북부', 33.372, 126.300], ['서남부', 33.292, 126.215], ['남부', 33.300, 126.500], ['동남부', 33.395, 126.840], ['동북부', 33.478, 126.735], ['제주시', 33.448, 126.475]];
+  // 지도 아이콘: 점심·저녁 = 숟가락·젓가락, 카페 = 커피잔 (24칸 상자에 그려 크기만 바꿈)
+  const ICONS = {
+    meal: '<path class="fl" d="M8.6 3.6c1.6 0 2.6 1.6 2.6 3.5S10.2 10.4 8.6 10.4 6 9 6 7.1s1-3.5 2.6-3.5z"/><path class="st" d="M8.6 10.2V20.4M14.6 3.8l.4 16.6M17.8 3.8l-.4 16.6"/>',
+    cafe: '<path class="fl" d="M5.4 10.2h11.2v3.4a5.6 5.6 0 0 1-5.6 5.6 5.6 5.6 0 0 1-5.6-5.6z"/><path class="st" d="M16.4 11.6h1.3a2.3 2.3 0 0 1 0 4.6h-1.5M8.6 3.6c-.9 1.1.9 2.2 0 3.4M12.6 3.6c-.9 1.1.9 2.2 0 3.4"/>',
+  };
+  const icon = (x, y, kind, size) => `<g class="ico" transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle>${ICONS[kind === 'cafe' ? 'cafe' : 'meal']}</g>`;
+  const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>점심·저녁</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span></p>`;
   function mapSvg(dayList, ctx, label) {
     const n = ctx.days.length;
     let vb = [0, 0, 360, 172], zk = 1;
@@ -534,8 +541,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const pts = [tl.b.from, ...tl.rows.map((r) => r.p), tl.b.to].filter(Boolean);
       const stops = tl.rows.filter((r) => r.kind === 'sight');
       return `<g class="rt d${(k % 7) + 1}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
-        ${tl.rows.filter((r) => r.kind !== 'sight').map((r) => `<rect x="${(X(r.p.lng) - 3 * zk).toFixed(1)}" y="${(Y(r.p.lat) - 3 * zk).toFixed(1)}" width="${6 * zk}" height="${6 * zk}" class="meal"></rect>`).join('')}
-        ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(dayList.length > 1 ? 4 : 7) * zk}"></circle>${dayList.length > 1 ? '' : `<text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + 3 * zk).toFixed(1)}" class="no" style="font-size:${8.5 * zk}px">${j + 1}</text>`}`).join('')}</g>`;
+        ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(dayList.length > 1 ? 4 : 7) * zk}"></circle>${dayList.length > 1 ? '' : `<text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + 3 * zk).toFixed(1)}" class="no" style="font-size:${8.5 * zk}px">${j + 1}</text>`}`).join('')}
+        ${tl.rows.filter((r) => r.kind !== 'sight').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}</g>`;
     }).join('');
     const stays = [...new Set(state.stays.slice(0, Math.max(0, n - 1)).filter(Boolean))].map((k) => STAYS.find((s) => s.key === k)).filter((s) => s?.lat)
       .map((s) => `<g class="stay-pin"><path d="M${X(s.lng).toFixed(1)} ${(Y(s.lat) - 9 * zk).toFixed(1)} l${6 * zk} ${5 * zk} v${6 * zk} h${-12 * zk} v${-6 * zk} z"></path></g>`).join('');
@@ -547,7 +554,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       <circle cx="${X(126.533)}" cy="${Y(33.362)}" r="${2.5 * zk}" class="halla"></circle>${tx(X(126.533) + 5 * zk, Y(33.362) + 3 * zk, '한라산')}
       ${routes}${stays}
       <circle cx="${X(AIRPORT.lng)}" cy="${Y(AIRPORT.lat)}" r="${3.5 * zk}" class="apt"></circle>${tx(X(AIRPORT.lng) - 8 * zk, Y(AIRPORT.lat) - 7 * zk, '공항')}
-    </svg>`;
+    </svg>${LEGEND}`;
   }
 
   // ── 그리기 ──
@@ -667,7 +674,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.clearBtn.disabled = !day.ids.length && !day.lunch && !day.cafe && !day.dinner;
     el.fillBtn.disabled = day.ids.length >= MAX_PER_DAY && day.lunch;
 
-    // 점심 · 식후 카페 · 저녁 칸
+    // 점심 · 카페 · 저녁 칸
     el.slots.innerHTML = Object.entries(SLOTS).map(([k, label]) => {
       const cur = day[k] ? byId[day[k]] : null;
       const opts = slotOptions(k, i, ctx, day);
