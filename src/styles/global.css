@@ -600,3 +600,7 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .rt .stop.hit path { stroke: var(--fg); stroke-width: 2; }
 .ov-no.stay, .no-tag.stay { border-radius: 2px; clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%); padding-top: 4px; height: 19px; min-width: 18px; width: 18px; }
 .ov-no.stay { height: 18px; }
+/* 하루 시작·끝 지점(공항·숙소): 일정의 그 줄에 마우스를 올렸을 때만 */
+.rt .pt { opacity: 0; pointer-events: none; }
+.rt .pt.hit { opacity: 1; }
+.rt .stop.apt-pt.hit circle { fill: var(--fg); stroke: var(--c); stroke-width: 3; vector-effect: non-scaling-stroke; }
