@@ -45,5 +45,23 @@
   "checked": "",
   "order": 94,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "삼보식당",
+      "menu": "옥돔구이·갈치조림",
+      "text": "올레시장 근처 백반집. 옥돔미역국도.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "네거리식당",
+      "menu": "갈치국·옥돔구이",
+      "text": "서귀포 원도심의 생선 요리집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

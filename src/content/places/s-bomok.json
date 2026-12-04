@@ -43,5 +43,23 @@
   "checked": "",
   "order": 95,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "보목해녀의집",
+      "menu": "자리물회·자리구이",
+      "text": "된장 베이스 제주식 자리물회. 5~8월이 제철.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "어진이네횟집",
+      "menu": "자리물회·고등어구이",
+      "text": "쇠소깍에서 차로 5분.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

@@ -38,5 +38,15 @@
   "checked": "",
   "order": 25,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "비수기애호가",
+      "menu": "커피",
+      "text": "구좌 해안도로의 한적한 오션뷰 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

@@ -43,5 +43,23 @@
   "checked": "",
   "order": 46,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "카페한라산",
+      "menu": "당근주스·밀크티",
+      "text": "구좌 당근 주스로 알려진 곳. 주차는 어려워요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "그계절 그리고 티읕",
+      "menu": "당근주스",
+      "text": "당근밭 사이의 카페 겸 민박.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

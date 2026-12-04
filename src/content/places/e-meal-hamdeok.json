@@ -38,5 +38,39 @@
   "checked": "",
   "order": 26,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "함덕고등어쌈밥",
+      "menu": "고등어쌈밥",
+      "text": "바다를 보며 먹는 고등어쌈밥. 아기 의자 있음.",
+      "hours": "10:00–20:50",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "잠녀해녀촌",
+      "menu": "전복죽·성게국수",
+      "text": "해녀들이 운영하는 해산물 식당. 아침 일찍 열어요.",
+      "hours": "07:00–",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "깡촌흑돼지",
+      "menu": "흑돼지 구이",
+      "text": "함덕해수욕장 근처 흑돼지집. 해 질 녘에 가기 좋아요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "대풍미락",
+      "menu": "회",
+      "text": "곁반찬이 푸짐하게 나오는 횟집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

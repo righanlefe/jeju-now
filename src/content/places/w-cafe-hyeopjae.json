@@ -38,5 +38,23 @@
   "checked": "",
   "order": 50,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "베릴",
+      "menu": "커피",
+      "text": "협재 바다와 비양도가 보이는 카페. 노키즈존.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "명월국민학교",
+      "menu": "커피·소품",
+      "text": "1955년 개교한 학교를 고친 카페 (협재에서 차로 10분).",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

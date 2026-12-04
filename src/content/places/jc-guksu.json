@@ -38,5 +38,23 @@
   "checked": "",
   "order": 3,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "삼대국수회관",
+      "menu": "고기국수",
+      "text": "삼성혈 근처 고기국수집. 늦게까지 열어요.",
+      "hours": "08:30–01:30",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "국수마당",
+      "menu": "고기국수·몸국",
+      "text": "국수거리(삼성로)의 국수집. 몸국도 평이 좋아요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

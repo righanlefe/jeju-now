@@ -43,5 +43,31 @@
   "checked": "",
   "order": 66,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "부두식당",
+      "menu": "방어 (12~1월)·고등어회",
+      "text": "모슬포 방어 하면 먼저 꼽히는 곳. 주말엔 대기.",
+      "hours": "10:00–22:00",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "미영이네",
+      "menu": "방어·고등어회",
+      "text": "모슬포항 회 식당.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "돈지식당",
+      "menu": "방어",
+      "text": "모슬포항 방어 식당.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

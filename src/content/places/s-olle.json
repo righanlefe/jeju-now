@@ -38,5 +38,23 @@
   "checked": "",
   "order": 75,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "네거리식당",
+      "menu": "갈치국·갈치조림",
+      "text": "올레시장에서 걸어서 5분.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "삼보식당",
+      "menu": "갈치조림·옥돔구이",
+      "text": "올레시장 근처 백반집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

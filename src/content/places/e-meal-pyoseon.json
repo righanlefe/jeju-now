@@ -38,5 +38,47 @@
   "checked": "",
   "order": 27,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "한아름식당",
+      "menu": "흑돼지 생고기",
+      "text": "현지인이 많이 찾는 흑돼지 생고기집. 저녁엔 일찍 마감해요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "광어다 표선 본점",
+      "menu": "광어회·물회·튀김",
+      "text": "표선 해안도로의 광어 요리집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "미풍해장국 표선점",
+      "menu": "해장국",
+      "text": "제주식 해장국. 아침 식사로 좋아요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "유돈가",
+      "menu": "흑돼지 오겹살",
+      "text": "가시리 가는 길 흑돼지집. 매장 앞 주차.",
+      "hours": "11:00–21:00",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "나목도식당",
+      "menu": "순대국수·두루치기",
+      "text": "가시리 마을 식당. 순대국수가 대표 메뉴.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

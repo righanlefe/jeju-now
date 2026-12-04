@@ -38,5 +38,31 @@
   "checked": "",
   "order": 49,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "봄날",
+      "menu": "커피",
+      "text": "한담해안산책로 앞 바다 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "인디고인디드",
+      "menu": "커피",
+      "text": "애월 해안도로, 전 좌석 오션뷰·루프탑.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "레이지펌프",
+      "menu": "커피",
+      "text": "애월 바다를 품은 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

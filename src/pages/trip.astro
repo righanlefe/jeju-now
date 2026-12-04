@@ -96,7 +96,6 @@ const jejugo = data.site.links.jejugo;
           <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
           <div id="dayPlan"></div>
           <div class="warn" id="dayWarn" hidden></div>
-          <div class="slots" id="slots" aria-label="점심·식후 카페·저녁"></div>
           <div class="pl-tools">
             <button type="button" id="fillBtn">빈자리 자동으로 채우기</button>
             <button type="button" id="sortBtn">가장 짧은 순서로</button>
@@ -110,12 +109,16 @@ const jejugo = data.site.links.jejugo;
             <ul class="recs" id="recs"></ul>
           </div>
           <p class="scroll-hint" id="more" hidden></p>
-          <div class="meal-sec" id="mealSec" aria-labelledby="mealTitle">
-            <div class="pl-day-head"><b id="mealTitle">식당 추천</b><span id="mealCount"></span></div>
-            <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
-            <p class="meal-hint" id="mealHint"></p>
-            <div class="rec-scroll short"><ul class="recs meals" id="mealRecs"></ul></div>
-          </div>
+        </div></div>
+        <div class="pl-meals">
+          <div class="pl-day-head"><b>먹을 곳</b><span>동네를 고르면 오른쪽에 그 동네 가게가 보여요</span></div>
+          <div class="slots" id="slots" aria-label="점심·식후 카페·저녁"></div>
+        </div>
+        <div class="meal-sec" id="mealSec" aria-labelledby="mealTitle"><div class="meal-in">
+          <div class="pl-day-head"><b id="mealTitle">가게</b><span id="mealCount"></span></div>
+          <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
+          <p class="meal-hint" id="mealHint"></p>
+          <div class="rec-scroll short"><ul class="recs meals" id="mealRecs"></ul></div>
         </div></div>
       </div>
       <button type="button" class="back-ov" id="backOv">↑ 전체 일정으로</button>

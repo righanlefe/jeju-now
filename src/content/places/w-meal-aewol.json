@@ -38,5 +38,25 @@
   "checked": "",
   "order": 51,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "노포돼지 애월점",
+      "menu": "숙성 흑돼지",
+      "text": "곽지해수욕장 바로 앞. 뒤편에 넓은 주차장.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "곽지국시",
+      "menu": "고기국수·멸치국수",
+      "text": "곽지해수욕장 근처 국수집. 재료가 떨어지면 일찍 닫아요.",
+      "hours": "",
+      "closed_days": [
+        "금"
+      ],
+      "note": ""
+    }
+  ]
 }

@@ -38,5 +38,33 @@
   "checked": "",
   "order": 2,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "제주에가면",
+      "menu": "보말칼국수·보말죽",
+      "text": "탑동로의 향토 음식점 (동문시장에서 걸어서 10분).",
+      "hours": "",
+      "closed_days": [
+        "화"
+      ],
+      "note": ""
+    },
+    {
+      "name": "일통이반",
+      "menu": "성게·문어숙회·보말죽",
+      "text": "탑동의 해산물 식당.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "동문시장 야시장",
+      "menu": "먹거리 노점",
+      "text": "저녁에 열리는 시장 야시장. 흑돼지·전복 꼬치 등.",
+      "hours": "저녁 6시쯤부터",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

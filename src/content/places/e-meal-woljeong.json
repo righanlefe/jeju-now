@@ -38,5 +38,39 @@
   "checked": "",
   "order": 900,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "우리두리",
+      "menu": "우럭정식",
+      "text": "김녕의 우럭정식집. 우럭조림·갈치조림·고등어구이도.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "월정리 갈비밥",
+      "menu": "흑돼지 갈비밥",
+      "text": "흑돼지 갈비를 올린 덮밥. 매운맛도 있어요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "비지곶식당",
+      "menu": "해장국",
+      "text": "도민들이 찾는 해장국집 (구좌 일주동로).",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "동복 해녀촌",
+      "menu": "회국수",
+      "text": "동복리 해녀회가 운영하는 회국수집 (김녕 서쪽).",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

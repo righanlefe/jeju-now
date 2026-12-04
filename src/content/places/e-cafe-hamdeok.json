@@ -38,5 +38,15 @@
   "checked": "",
   "order": 24,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "델문도",
+      "menu": "커피·빵",
+      "text": "함덕해변 바로 앞 오션뷰 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

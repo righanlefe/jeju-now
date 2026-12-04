@@ -41,5 +41,31 @@
   "checked": "",
   "order": 23,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "세평국밥",
+      "menu": "소고기국밥·고사리국밥",
+      "text": "세화항 앞 국밥집. 아침·점심에 가기 좋아요.",
+      "hours": "06:00–16:00 (주문 15:00까지)",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "세화복우동",
+      "menu": "우동",
+      "text": "세화초등학교 앞 우동집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "항아리조림",
+      "menu": "갈치조림·옥돔구이",
+      "text": "세화 마을의 생선조림집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

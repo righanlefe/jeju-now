@@ -38,5 +38,23 @@
   "checked": "",
   "order": 77,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "테라로사 중문 에코라운지",
+      "menu": "커피·레몬 치즈케이크",
+      "text": "넓은 매장, 드라이브스루.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "더클리프",
+      "menu": "커피·펍",
+      "text": "중문 바다 앞 카페 겸 펍.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

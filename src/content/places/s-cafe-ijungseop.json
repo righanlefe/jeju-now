@@ -38,5 +38,15 @@
   "checked": "",
   "order": 78,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "유동커피",
+      "menu": "스페셜티 커피",
+      "text": "이중섭거리·올레시장 근처 로스터리.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

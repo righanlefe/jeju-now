@@ -38,5 +38,31 @@
   "checked": "",
   "order": 53,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "부두식당",
+      "menu": "방어·고등어회·자리물회",
+      "text": "겨울엔 방어, 봄·여름엔 자리물회. 주말엔 대기.",
+      "hours": "10:00–22:00",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "덕승식당",
+      "menu": "갈치조림·잡어매운탕",
+      "text": "그날 잡은 생선으로 끓이는 조림·매운탕.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "미영이네",
+      "menu": "고등어회·방어",
+      "text": "모슬포항의 회 식당.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }

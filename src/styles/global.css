@@ -317,14 +317,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media (min-width: 860px) {
   .pl-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-  /* 하루씩 다듬기: 오른쪽(더 담을 곳 + 식당 추천)을 왼쪽 일정 높이에 맞추고 각 목록은 안에서 스크롤 */
-  .pl-grid { align-items: stretch; }
-  .pl-day { align-self: stretch; }
-  .pl-recs { position: relative; min-height: 820px; }
-  .pl-recs-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
-  .pl-recs-in > .rec-scroll { flex: 11 1 0; min-height: 0; max-height: none; }
-  .pl-recs-in .meal-sec { flex: 9 1 0; min-height: 0; display: flex; flex-direction: column; margin-top: 24px; }
-  .pl-recs-in .meal-sec .rec-scroll { flex: 1 1 0; min-height: 0; max-height: none; }
+  /* 하루씩 다듬기: 두 줄 — (일정 | 더 담을 곳) / (먹을 곳 | 그 동네 가게). 오른쪽은 왼쪽 높이에 맞추고 목록은 안에서 스크롤 */
+  .pl-grid { align-items: stretch; grid-template-areas: "day recs" "meals shops"; row-gap: 20px; }
+  .pl-day { grid-area: day; align-self: stretch; }
+  .pl-recs { grid-area: recs; position: relative; min-height: 560px; }
+  .pl-meals { grid-area: meals; }
+  .meal-sec { grid-area: shops; position: relative; min-height: 460px; margin-top: 0; }
+  .pl-recs-in, .meal-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .pl-recs-in > .rec-scroll, .meal-in > .rec-scroll.short { flex: 1 1 0; min-height: 0; max-height: none; }
+  .pl-grid .meal-sec { margin-top: 0; }
   .summary { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .sum-actions { max-width: 520px; }
 }
@@ -529,3 +530,17 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .slot-head .near-btn { margin-left: auto; flex: none; font: inherit; font-size: .75rem; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
 .slot-head .near-btn.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 @media (max-width: 560px) { .rec-scroll { max-height: 70vh; } .rec-scroll.short { max-height: 60vh; } }
+
+/* 먹을 곳 (왼쪽) · 그 동네 가게 (오른쪽) */
+.pl-meals { background: var(--tint); border-radius: 8px; padding: 18px; }
+.pl-meals .pl-day-head span { font-size: .75rem; }
+.pl-meals .slots { margin-top: 4px; }
+.slot-opts .opt.focus:not(.on) { border-color: var(--fg); }
+.meal-in { display: flex; flex-direction: column; }
+.rec.shop { grid-template-columns: 44px 1fr auto; }
+.rec.shop .ph-txt { width: 44px; height: 44px; font-size: 1rem; }
+.rec.shop em { font-style: normal; color: var(--accent-ink); font-weight: 600; }
+.map-link { display: inline-block; margin-top: 4px; font-size: .8125rem; font-weight: 600; color: var(--fg); text-underline-offset: 3px; }
+.shop-more { list-style: none; padding: 14px 0 4px; font-size: .8125rem; }
+.shop-more a { color: var(--sub); text-underline-offset: 3px; }
+.add:disabled { opacity: .4; cursor: not-allowed; }

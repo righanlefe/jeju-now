@@ -38,5 +38,49 @@
   "checked": "",
   "order": 52,
   "good_for": [],
-  "walk": "easy"
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "한림칼국수 제주본점",
+      "menu": "보말칼국수",
+      "text": "매생이가 들어간 걸쭉한 보말칼국수.",
+      "hours": "",
+      "closed_days": [
+        "수"
+      ],
+      "note": ""
+    },
+    {
+      "name": "협재 수우동",
+      "menu": "보말칼국수·해물칼국수",
+      "text": "협재해변 옆, 비양도가 보여요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "한림웅담 협재점",
+      "menu": "보말칼국수·제육두루치기",
+      "text": "아침 식사로 많이 찾아요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "영진 보말칼국수 협재점",
+      "menu": "보말칼국수·보말죽",
+      "text": "한림읍 문화길.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "한림 바다생각",
+      "menu": "은갈치 요리",
+      "text": "한림항 근처 갈치 요리집.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
 }
