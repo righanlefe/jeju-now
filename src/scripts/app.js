@@ -195,7 +195,7 @@ if (document.body.dataset.page === 'trip') {
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
       root: $('planner'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'), arrive: $('arrive'), depart: $('depart'), stays: $('stays'),
-      who: $('who'), pace: $('pace'), dayConcepts: $('dayConcepts'), indoor: $('indoorOnly'), cafeAfter: $('cafeAfter'), planAllBtn: $('planAllBtn'),
+      who: $('who'), pace: $('pace'), dayConcepts: $('dayConcepts'), indoor: $('indoorOnly'), breakfastOn: $('breakfastOn'), rent: $('rent'), planAllBtn: $('planAllBtn'),
       ovSec: $('ovSec'), ovEmpty: $('ovEmpty'), ovBody: $('ovBody'), ovMap: $('ovMap'), ovDays: $('ovDays'), ovAside: $('ovAside'), reroll: $('rerollBtn'), undo: $('undoBtn'),
       feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
       editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),

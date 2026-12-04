@@ -495,7 +495,7 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 }
 @media (max-width: 560px) {
   /* 좁은 화면: 버튼 줄을 이름 아래로 내려 이름이 한 줄에 보이게 */
-  .plan-list li:not(.pl-start):not(.pl-end):not(.pl-move-row) { grid-template-columns: 3.2em 1fr; }
+  .plan-list li:not(.pl-start):not(.pl-end):not(.pl-move-row):not(.pl-air) { grid-template-columns: 3.2em 1fr; }
   .plan-list li .pl-act { grid-column: 2; justify-content: flex-start; }
 }
 @media (max-width: 560px) {
@@ -558,3 +558,10 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .dc-opts .dc-area { grid-column: auto; margin-top: 0; }
 .dc-note { font-size: .8125rem; color: var(--sub); }
 @media (max-width: 560px) { .dc-opts { grid-column: auto; margin-top: 0; } .dc-opts .dc-area { flex: 1 1 9em; } }
+/* 공항 도착·렌터카 받기/반납·비행기 줄 */
+.plan-list li.pl-air { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; border-bottom: 0; padding-block: 3px; font-size: .8125rem; font-weight: 600; color: var(--sub); }
+.plan-list li.pl-air time { font-variant-numeric: tabular-nums; }
+.plan-list li.pl-air.car span::before { content: "🚗 "; }
+.meal-tag.breakfast { background: var(--tint); color: var(--fg); border: 1px solid var(--rule); }
+@media (max-width: 860px) { .plan-list li.pl-air { grid-template-columns: 3.2em 1fr; } }
+.plan-list li.pl-air.note span { grid-column: 1 / -1; font-weight: 500; }
