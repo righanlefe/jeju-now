@@ -565,3 +565,11 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .meal-tag.breakfast { background: var(--tint); color: var(--fg); border: 1px solid var(--rule); }
 @media (max-width: 860px) { .plan-list li.pl-air { grid-template-columns: 3.2em 1fr; } }
 .plan-list li.pl-air.note span { grid-column: 1 / -1; font-weight: 500; }
+/* 묵는 곳: 체크인·체크아웃 */
+.stay-night { display: grid; gap: 6px; }
+.stay-times { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stays-list .stay-times select { padding: 8px; font-size: .8125rem; }
+.stay-cont { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--sub); background: var(--tint); border-radius: 8px; padding: 8px; }
+.meal-tag.checkin { background: var(--tint); color: var(--fg); border: 1px solid var(--rule); }
+.plan-list li.pl-air.stay span::before { content: "🏠 "; }
+.ov-day li.end, .ov-day li.checkin { font-size: .8125rem; }

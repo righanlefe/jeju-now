@@ -99,6 +99,10 @@ const BREAKFAST_REACH = 20;      // 아침: 숙소에서 20분 안 또는 첫 �
 const RENT_PICKUP = 60;          // 렌터카 받기 (셔틀·수속) 약 1시간
 const RENT_RETURN = 30;          // 렌터카 반납·공항 셔틀 약 30분
 const AIRPORT_BEFORE = 60;       // 비행기 1시간 전까지 공항
+const CHECKIN_MIN = 20;          // 낮에 체크인: 짐 풀고 나오기
+const CHECKIN_TIMES = Array.from({ length: 17 }, (_, k) => `${String(14 + (k >> 1)).padStart(2, '0')}:${k % 2 ? '30' : '00'}`);   // 14:00~22:00
+const CHECKOUT_TIMES = Array.from({ length: 11 }, (_, k) => `${String(7 + (k >> 1)).padStart(2, '0')}:${k % 2 ? '30' : '00'}`);   // 07:00~12:00
+const LABELS = { breakfast: '아침', lunch: '점심', cafe: '카페', dinner: '저녁', checkin: '체크인' };
 // 하루 곳 수는 무게로 셈: 30분 이하 짧은 곳은 반 곳, 2시간 이상은 한 곳 반
 const countOf = (ids, byId) => ids.reduce((t, id) => t + (byId[id]?.stay >= 150 ? 2 : 1), 0);   // 섬·한라산 같은 반나절 코스는 2곳으로
 
@@ -197,10 +201,15 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   function fixShops(d) { ['breakfast', 'lunch', 'cafe', 'dinner'].forEach((k) => { if (!shopsOf(d[k]).some((x) => x.name === d[k + 'Shop'])) d[k + 'Shop'] = ''; }); }
   const okStay = (k) => (STAYS.some((s) => s.key === k) ? k : '');
   const saved = store.get('jeju-plan') || {};
-  let state = Object.assign({ days: [], active: 0, nDays: 3, showAll: false, indoor: false, cafeAfter: true, rent: true, breakfast: true, stays: [], arrive: '09:00', depart: '19:00', who: '', pace: 'normal', seed: 0, made: false }, saved);
+  let state = Object.assign({ days: [], active: 0, nDays: 3, showAll: false, indoor: false, cafeAfter: true, rent: true, breakfast: true, stays: [], checkin: [], checkout: [], arrive: '09:00', depart: '19:00', who: '', pace: 'normal', seed: 0, made: false }, saved);
   if (!Array.isArray(state.stays)) state.stays = [];
   if (saved.stay && !state.stays.length) state.stays = Array(6).fill(okStay(saved.stay));      // 예전 저장값(숙소 하나)
   state.stays = state.stays.map(okStay);
+  // 밤마다 체크인 희망 시각('' = 일정 마치고)·체크아웃 시각
+  const okIn = (t) => (CHECKIN_TIMES.includes(t) ? t : '');
+  const okOut = (t) => (CHECKOUT_TIMES.includes(t) ? t : '11:00');
+  state.checkin = (Array.isArray(state.checkin) ? state.checkin : []).map(okIn);
+  state.checkout = (Array.isArray(state.checkout) ? state.checkout : []).map(okOut);
   if (!PACES[state.pace]) state.pace = 'normal';
   if (!WHO.some((w) => w.key === state.who)) state.who = '';
   state.days = (state.days || []).map((d) => ({
@@ -231,12 +240,18 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (state.days.length > n) state.days.length = n;
     if (state.active >= n) state.active = 0;
     while (state.stays.length < Math.max(0, n - 1)) state.stays.push(state.stays.at(-1) || '');
+    while (state.checkin.length < state.stays.length) state.checkin.push('');
+    while (state.checkout.length < state.stays.length) state.checkout.push('11:00');
   }
 
   // ── 하루의 시작·끝 ──
   // 가게를 골랐으면 '가게 (동네)'로 보여 줌 (위치·시간 계산은 동네 기준)
   const withShop = (p, shop) => (p && shop ? { ...p, name: `${shop} (${p.name})`, shop } : p);
   const pickupMin = () => (state.rent ? RENT_PICKUP : 30);
+  // 숙소를 옮기는 날: i일차 밤 숙소에 처음 드는 날이면 체크인, 전날 숙소를 떠나는 날이면 체크아웃 (연박이면 없음)
+  const sameStay = (a, b) => !!state.stays[a] && state.stays[a] === state.stays[b];
+  const checkinOf = (i, n) => (i < n - 1 && stayPt(i) && !(i > 0 && sameStay(i, i - 1)) ? { at: state.checkin[i] ? toMin(state.checkin[i]) : null, p: stayPt(i) } : null);
+  const checkoutOf = (i, n) => (i > 0 && stayPt(i - 1) && (i === n - 1 || !sameStay(i, i - 1)) ? toMin(state.checkout[i - 1] || '11:00') : null);
   function bounds(i, n) {
     const P = pace(), first = i === 0, last = i === n - 1;
     const start = first ? toMin(state.arrive) + pickupMin() : state.days[i]?.start ? toMin(state.days[i].start) : P.start;   // 첫날은 도착 후 렌터카 받기(1시간)·짐 찾기(30분), 그 뒤는 숙소 출발 시각
@@ -244,8 +259,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const from = first ? AIRPORT : stayPt(i - 1);
     const to = last ? AIRPORT : stayPt(i);
     // 그날 갈 곳 수: 9시~하루 끝 기준 곳 수를 실제로 쓸 수 있는 시간에 비례해 (보통 기준 10시 반까지는 그대로, 11시·13시 출발이면 3곳)
-    const cap = Math.max(0, Math.min(P.max, Math.floor(P.max * (end - start) / (P.end - P.start) + 0.6)));
-    return { start, end, from, to, first, last, cap };
+    const out = first ? null : checkoutOf(i, n);
+    const st = out != null ? Math.min(start, out) : start;       // 체크아웃보다 늦게 나설 수는 없음
+    const cap = Math.max(0, Math.min(P.max, Math.floor(P.max * (end - st) / (P.end - P.start) + 0.6)));
+    return { start: st, end, from, to, first, last, cap, checkin: checkinOf(i, n), checkout: out };
   }
 
   // ── 시간표: 구경할 곳 사이에 점심 → 카페, 마지막에 저녁 ──
@@ -261,17 +278,22 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const move = p.placeholder ? p.placeholder : !prev ? 0 : travelMin(prev, p);
       let arrive = t + move, wait = 0;
       if (kind === 'dinner') arrive = Math.max(arrive, DINNER_AT);
-      if (kind === 'lunch') arrive = Math.max(arrive, pinL ? 11 * 60 : LUNCH_AT);   // 점심은 11:30부터 (직접 옮겼으면 11시부터)
+      if (kind === 'lunch') arrive = Math.max(arrive, pinL ? 11 * 60 : LUNCH_AT);
+      if (kind === 'checkin') arrive = Math.max(arrive, b.checkin.at);   // 점심은 11:30부터 (직접 옮겼으면 11시부터)
       const op = openAt(p);
       if (op != null && arrive < op) { wait = op - arrive; arrive = op; }   // 문 열 때까지 기다림
       const li = lastIn(p);
       const late = li != null && arrive > li;
-      const stay = kind === 'sight' ? p.stay : kind === 'cafe' ? cafeStay(p) : kind === 'breakfast' ? BREAKFAST_MIN : MEAL_MIN;
+      const stay = kind === 'sight' ? p.stay : kind === 'checkin' ? CHECKIN_MIN : kind === 'cafe' ? cafeStay(p) : kind === 'breakfast' ? BREAKFAST_MIN : MEAL_MIN;
       rows.push({ p, kind, move, arrive, leave: arrive + stay, wait, late });
       t = rows.at(-1).leave; prev = p;
     };
     const doLunch = () => { visit(getP(day.lunch, 'lunch'), 'lunch'); lunchDone = true; if (!cafeDone && !pinC) { visit(getP(day.cafe, 'cafe'), 'cafe'); cafeDone = true; } };
     const doCafe = () => { visit(getP(day.cafe, 'cafe'), 'cafe'); cafeDone = true; };
+    // 체크인 희망 시각이 지나면 그 자리에서 숙소에 들러 짐을 풂 (점심·카페 다음)
+    let inDone = !b.checkin || b.checkin.at == null;
+    const checkin = () => { if (!inDone && lunchDone && cafeDone && t + travelMin(prev, b.checkin.p) >= b.checkin.at - 30) {   // 30분 안쪽이면 희망 시각까지 기다렸다 체크인
+       visit({ ...b.checkin.p, id: '@stay', stay: CHECKIN_MIN, hours: {} }, 'checkin'); inDone = true; } };
     // 알아서: 11:30이 지난 첫 자리에 점심 → 바로 카페
     const slots = () => {
       if (!lunchDone && !pinL && t >= LUNCH_AT) doLunch();
@@ -287,14 +309,15 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     };
     if (day.breakfast) visit(getP(day.breakfast, 'breakfast'), 'breakfast');
     const len = day.ids.length;
-    day.ids.forEach((id, k) => { pinned(k, len); slots(); visit(byId[id], 'sight'); });
+    day.ids.forEach((id, k) => { pinned(k, len); slots(); checkin(); visit(byId[id], 'sight'); });
     pinned(len, len);
     slots();
     if (!lunchDone) doLunch();
     if (!cafeDone) doCafe();
+    checkin();
     if (day.dinner) visit(withShop(byId[day.dinner], day.dinnerShop), 'dinner');
-    const home = b.to && prev ? travelMin(prev, b.to) : 0;
-    return { rows, b, finish: t + home, home, drive: rows.reduce((s, r) => s + r.move, 0) + home };
+    const home = b.to && prev ? (prev.id === '@stay' ? 0 : travelMin(prev, b.to)) : 0;
+    return { rows, b, finish: t + home, home, checkedIn: rows.some((r) => r.kind === 'checkin'), drive: rows.reduce((s, r) => s + r.move, 0) + home };
   }
   // 점심·카페·구경할 곳의 순서 (아침·저녁 빼고, 일정에 보이는 그대로)
   const seqOf = (tl) => tl.rows.filter((r) => r.kind === 'sight' || r.kind === 'lunch' || r.kind === 'cafe').map((r) => (r.kind === 'sight' ? r.p.id : r.kind));
@@ -337,7 +360,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       if (r.late) out.push(`${r.p.name} 입장 마감(${r.p.hours.last_entry || r.p.hours.close})이 지나서 도착해요. 순서를 앞으로 옮겨 보세요.`);
       if (r.wait >= 30) out.push(`${r.p.name}은(는) ${r.p.hours.open}에 문을 열어요. ${r.wait}분 기다려야 해서 순서를 바꾸면 좋아요.`);
       const morning = r === tl.rows[0] || (tl.rows[0].kind === 'breakfast' && r === tl.rows[1]);   // 숙소(아침 먹은 곳) → 첫 장소
-      if (r.move > 60) out.push(morning && tl.b.from && !tl.b.first ? `숙소${tl.rows[0].kind === 'breakfast' && r !== tl.rows[0] ? '(아침 먹은 곳)' : ''}에서 ${r.p.name}까지 차로 약 ${r.move}분이에요. 조금 일찍 출발하면 좋아요.` : `${r.p.name}까지 이동이 약 ${r.move}분이에요. 먼 곳은 다른 날로 나누면 좋아요.`);
+      if (r.kind === 'checkin' && r.move > 45) out.push(`체크인하러 숙소까지 차로 약 ${r.move}분 돌아가요. 묵는 곳의 체크인을 '일정 마치고'로 바꾸면 동선이 짧아져요.`);
+      else if (r.move > 60) out.push(morning && tl.b.from && !tl.b.first ? `숙소${tl.rows[0].kind === 'breakfast' && r !== tl.rows[0] ? '(아침 먹은 곳)' : ''}에서 ${r.p.name}까지 차로 약 ${r.move}분이에요. 조금 일찍 출발하면 좋아요.` : `${r.p.name}까지 이동이 약 ${r.move}분이에요. 먼 곳은 다른 날로 나누면 좋아요.`);
       if (r.p.ferry && r.kind === 'sight' && r.arrive > 12 * 60) out.push(`${r.p.name}은(는) 배 시간 때문에 오전에 가는 게 좋아요.`);
       if (date && r.p.market_days?.length) {
         const dd = new Date(date).getUTCDate();
@@ -455,6 +479,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const score = Object.fromEntries([...tier2, ...tier1].map((x) => [x.p.id, x.s]));
     const probe = (ids) => ({ ...day, ids, breakfast: day.breakfast || (wantBreakfast ? '*' : ''), lunch: day.lunch || (wantLunch ? '*' : ''), cafe: day.cafe || (wantLunch && cafeOn(day) ? '*' : '') });
     let drive = timeline(i, n, probe([])).drive;
+    // 낮 체크인 뒤처럼 숙소를 거쳐 가는 곳도 한 번 이동이 60분을 넘지 않게 (아침 첫 이동은 빼고)
+    const farLeg = (ids) => b.checkin?.at != null && timeline(i, n, probe(ids)).rows.some((r, k) => r.kind === 'sight' && k > 1 && r.move > 60);
     if (day.ids.length) { const o = bestOrder(i, n, probe(day.ids), day.ids); if (o) { day.ids = o.ids; drive = o.drive; } }
     // 속도별 곳 수만큼 (여유롭게 3 · 보통 4 · 알차게 5, 늦게 나서면 줄어듦). 시간이 남아도 더 넣지 않음
     const want = () => day.ids.length < MAX_PER_DAY && load(day.ids) < cap;
@@ -470,7 +496,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
         // 한 곳 때문에 30분 넘게 더 돌지 않게 (곳 수가 모자라면 45분까지)
         // 구경할 곳 사이 한 번 이동이 50분을 넘지 않게 (서부·동부 전체처럼 넓은 지역에서 섬을 가로지르지 않게)
-        if (o && o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG)) continue;
+        if (o && (o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || farLeg(o.ids))) continue;
         if (o && (o.drive - drive <= 45 || !day.ids.length)) { day.ids = o.ids; drive = o.drive; }
       }
     }
@@ -485,7 +511,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       let added = false;
       for (const { p } of near) {
         const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
-        if (!o || o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || o.drive - drive > 60) continue;
+        if (!o || o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || farLeg(o.ids) || o.drive - drive > 60) continue;
         day.ids = o.ids; drive = o.drive; added = true; break;
       }
       if (!added) break;
@@ -566,7 +592,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         // 숙소에서 늦게 나서는 날은 먼 지역을 더 피함 (반나절에 오가는 시간만 길어짐)
         const late = 1 + Math.max(0, b.start - P.start) / 120;
         const inMove = (b.from ? w(travelMin(b.from, c)) : prev >= 0 ? w(travelMin(REGION_BY[names[prev]], c)) * 0.5 : 0) * late;
-        const outMove = b.to ? w(travelMin(c, b.to)) : 0;
+        // 낮에 체크인하는 날은 숙소를 한 번 더 오가므로 숙소 가까운 지역을 더 좋게
+        const outMove = b.to ? w(travelMin(c, b.to)) * (b.checkin?.at != null && b.checkin.at < b.end - 120 ? 2.5 : 1) : 0;
         const times = +cnt[ai];
         const here = inMove + outMove - value(i, a, times);
         const rest = go(i + 1, ai, cnt.slice(0, ai) + Math.min(9, times + 1) + cnt.slice(ai + 1));
@@ -633,7 +660,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const stops = tl.rows.filter((r) => r.kind === 'sight');
       return `<g class="rt d${(k % 7) + 1}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
         ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(dayList.length > 1 ? 4 : 7) * zk}"></circle>${dayList.length > 1 ? '' : `<text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + 3 * zk).toFixed(1)}" class="no" style="font-size:${8.5 * zk}px">${j + 1}</text>`}`).join('')}
-        ${tl.rows.filter((r) => r.kind !== 'sight').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}</g>`;
+        ${tl.rows.filter((r) => r.kind !== 'sight' && r.kind !== 'checkin').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}</g>`;
     }).join('');
     const stays = [...new Set(state.stays.slice(0, Math.max(0, n - 1)).filter(Boolean))].map((k) => STAYS.find((s) => s.key === k)).filter((s) => s?.lat)
       .map((s) => `<g class="stay-pin"><path d="M${X(s.lng).toFixed(1)} ${(Y(s.lat) - 9 * zk).toFixed(1)} l${6 * zk} ${5 * zk} v${6 * zk} h${-12 * zk} v${-6 * zk} z"></path></g>`).join('');
@@ -666,9 +693,16 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.nDays.value = String(state.nDays);
     el.arrive.value = state.arrive; el.depart.value = state.depart;
     el.stays.hidden = n < 2;
-    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워져요.</span></p>
-      <div class="stays-list">${Array.from({ length: n - 1 }, (_, k) => `<label for="night-${k}"><span>${k + 1}박 · ${esc(ctx.days[k].label)} 밤</span>
-        <select id="night-${k}" data-night="${k}">${STAYS.map((s) => opt(s.key, s.name, state.stays[k] === s.key)).join('')}</select></label>`).join('')}</div>`;
+    // 연박이면 첫 밤에만 체크인, 마지막 밤에만 체크아웃
+    const inOpts = (k) => opt('', '체크인: 일정 마치고', !state.checkin[k]) + CHECKIN_TIMES.map((t) => opt(t, `체크인 ${t}`, state.checkin[k] === t)).join('');
+    const outOpts = (k) => CHECKOUT_TIMES.map((t) => opt(t, `체크아웃 ${t}`, (state.checkout[k] || '11:00') === t)).join('');
+    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워져요. 체크인 시각을 고르면 그 시각에 숙소에 들러 짐을 푸는 동선으로 짜요.</span></p>
+      <div class="stays-list">${Array.from({ length: n - 1 }, (_, k) => {
+        const contIn = k > 0 && sameStay(k, k - 1), contOut = k < n - 2 && sameStay(k, k + 1), set = !!state.stays[k];
+        return `<div class="stay-night"><label for="night-${k}"><span>${k + 1}박 · ${esc(ctx.days[k].label)} 밤</span>
+        <select id="night-${k}" data-night="${k}">${STAYS.map((s) => opt(s.key, s.name, state.stays[k] === s.key)).join('')}</select></label>
+        ${set ? `<div class="stay-times">${contIn ? '<span class="stay-cont">연박</span>' : `<select data-checkin="${k}" aria-label="${k + 1}박 체크인 희망 시각">${inOpts(k)}</select>`}${contOut ? '<span class="stay-cont">다음 밤도 여기</span>' : `<select data-checkout="${k}" aria-label="${k + 1}박 체크아웃 시각">${outOpts(k)}</select>`}</div>` : ''}</div>`;
+      }).join('')}</div>`;
 
     // 2. 누구와·속도·컨셉
     el.who.innerHTML = WHO.map((w) => `<button type="button" class="chip sm${state.who === w.key ? ' on' : ''}" data-who="${esc(w.key)}" aria-pressed="${state.who === w.key}"><b>${esc(w.name)}</b></button>`).join('');
@@ -697,18 +731,22 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     onChange();
   }
 
-  // 공항 쪽 줄: 첫날 도착·렌터카 받기, 마지막 날 렌터카 반납·공항 도착·비행기
-  function airportRows(tl) {
-    const head = [], tail = [];
-    if (tl.b.first) {
+  // 하루 처음과 끝 줄: 첫날 공항 도착·렌터카 받기 / 체크아웃·숙소 출발 … 숙소 도착·체크인 / 렌터카 반납·공항 도착·비행기
+  function dayEnds(tl) {
+    const head = [], tail = [], b = tl.b;
+    if (b.first) {
       head.push({ t: toMin(state.arrive), text: '제주공항 도착' });
       head.push(state.rent ? { t: toMin(state.arrive), text: `렌터카 받기 (셔틀·수속 약 ${RENT_PICKUP}분)`, cls: 'car' } : { t: toMin(state.arrive), text: '짐 찾고 출발 준비 (약 30분)' });
-    }
-    if (tl.b.last) {
-      const at = tl.finish;   // 마지막 장소에서 공항 쪽으로 도착
-      if (state.rent) tail.push({ t: at, text: `렌터카 반납 (반납·공항 셔틀 약 ${RENT_RETURN}분)`, cls: 'car' });
-      tail.push({ t: at + (state.rent ? RENT_RETURN : 0), text: `제주공항 도착 (비행기 ${AIRPORT_BEFORE}분 전까지)` });
+    } else if (b.from) {
+      head.push({ t: b.start, text: `${b.checkout != null ? '체크아웃 · ' : ''}${b.from.name} 숙소 출발`, cls: 'stay' });
+    } else head.push({ t: b.start, text: '출발' });
+    if (b.last) {
+      if (state.rent) tail.push({ t: tl.finish, text: `렌터카 반납 (반납·공항 셔틀 약 ${RENT_RETURN}분)`, cls: 'car' });
+      tail.push({ t: tl.finish + (state.rent ? RENT_RETURN : 0), text: `제주공항 도착 (비행기 ${AIRPORT_BEFORE}분 전까지)` });
       tail.push({ t: toMin(state.depart), text: '비행기 출발' });
+    } else if (b.to) {
+      if (b.checkin && !tl.checkedIn) tail.push({ t: Math.max(tl.finish, b.checkin.at ?? 0), text: `${b.to.name} 숙소 체크인`, cls: 'stay' });
+      else tail.push({ t: tl.finish, text: `${b.to.name} 숙소${tl.checkedIn ? '로 돌아오기' : ' 도착'}`, cls: 'stay' });
     }
     return { head, tail };
   }
@@ -721,12 +759,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const tl = timeline(k, n);
       totalDrive += tl.drive;
       const warn = warnings(k, n, tl, ctx);
-      const from = tl.b.first ? `${state.arrive} 공항 도착${state.rent ? ' · 렌터카 받기' : ''}` : tl.b.from ? `${hhmm(tl.b.start)} ${esc(tl.b.from.name)} 출발` : `${hhmm(tl.b.start)} 출발`;
-      const to = tl.b.last ? `${state.rent ? '렌터카 반납 · ' : ''}${state.depart} 비행기` : tl.b.to ? `${esc(tl.b.to.name)} 숙소` : '';
+      const ends = dayEnds(tl);
+      const endLi = (x) => `<li class="end"><time>${hhmm(x.t)}</time><span>${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
       return `<article class="ov-day d${(k % 7) + 1}">
         <header><span class="dot" aria-hidden="true"></span><b>${k + 1}일차</b><span class="lbl">${esc(ctx.days[k].label)}</span>${areaSelect(k, 'data-ovarea')}</header>
-        <p class="ov-ends">${from}${to ? ` → ${to}` : ''} · 운전 약 ${Math.round(tl.drive / 10) * 10}분</p>
-        ${tl.rows.length ? `<ol>${tl.rows.map((r) => `<li class="${r.kind}"><time>${hhmm(r.arrive)}</time><span>${r.kind !== 'sight' ? `<i>${SLOTS[r.kind]}</i>` : ''}${esc(r.p.name)}</span></li>`).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
+        <p class="ov-ends">운전 약 ${Math.round(tl.drive / 10) * 10}분</p>
+        ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r) => `<li class="${r.kind}"><time>${hhmm(r.arrive)}</time><span>${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
         ${warn.length ? `<p class="ov-warn">확인할 것 ${warn.length}개</p>` : ''}
         <button type="button" class="ov-edit" data-edit="${k}">이 날 다듬기 →</button>
       </article>`;
@@ -750,7 +788,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
 
     const tl = timeline(i, n);
     const moveOpts = ctx.days.map((d, k) => (k === i ? '' : `<option value="${k}">${k + 1}일차로</option>`)).join('');
-    const air = airportRows(tl);
+    const air = dayEnds(tl);
     const seq = seqOf(tl);
     const startLabel = tl.b.first ? `${hhmm(tl.b.start)} 공항에서 출발` : tl.b.from?.name ? `${hhmm(tl.b.start)} ${esc(tl.b.from.name)} 숙소에서 출발` : `${hhmm(tl.b.start)} 출발`;
     let sightNo = 0;
@@ -759,6 +797,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const idx = day.ids.indexOf(r.p.id);
       const tok = r.kind === 'sight' ? r.p.id : r.kind, si = seq.indexOf(tok), movable = si >= 0;
       if (!slot) sightNo++;
+      if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
       const tag = slot ? `<span class="meal-tag ${r.kind}">${SLOTS[r.kind]}</span>` : `<span class="no-tag">${sightNo}</span>`;
       const swaps = !slot && swapOpen === r.p.id ? swapOptions(ctx, i, idx) : null;
       return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}
@@ -776,10 +815,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     }).join('');
     const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}"><time>${hhmm(x.t)}</time><span>${esc(x.text)}</span></li>`;
     const spare = tl.b.last && tl.rows.length ? tl.b.end - tl.finish : 0;
-    const endLabel = tl.b.last ? `${tl.home ? `<li class="pl-move-row"><span class="pl-move">공항까지 차로 약 ${tl.home}분</span></li>` : ''}${air.tail.map(airLi).join('')}${spare >= 90 ? `<li class="pl-air note"><span>비행기까지 여유가 약 ${Math.floor(spare / 30) / 2}시간 더 있어요. 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : ''}`
-      : tl.b.to && tl.home ? `<li class="pl-end"><span>${esc(tl.b.to.name)} 숙소까지 차로 약 ${tl.home}분</span></li>` : '';
+    const spareLi = spare >= 90 ? `<li class="pl-air note"><span>비행기까지 여유가 약 ${Math.floor(spare / 30) / 2}시간 더 있어요. 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : '';
+    const endLabel = `${tl.home ? `<li class="pl-move-row"><span class="pl-move">${tl.b.last ? '공항' : '숙소'}까지 차로 약 ${tl.home}분</span></li>` : ''}${air.tail.map(airLi).join('')}${spareLi}`;
     el.dayPlan.innerHTML = tl.rows.length
-      ? `<ol class="plan-list">${air.head.map(airLi).join('')}<li class="pl-start"><span>${startLabel}</span></li>${rowsHtml}${endLabel}</ol>`
+      ? `<ol class="plan-list">${air.head.map(airLi).join('')}${rowsHtml}${endLabel}</ol>`
       : `<p class="plan-empty">${startLabel}. 아래에서 <b>담기</b>를 누르거나 <b>자동으로 채우기</b>를 눌러 보세요.</p>`;
     const warn = warnings(i, n, tl, ctx);
     el.dayWarn.innerHTML = warn.map((w) => `<p>${esc(w)}</p>`).join('');
@@ -885,9 +924,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const tl = timeline(k, n);
       if (!tl.rows.length) return;
       lines.push('', `${k + 1}일차 ${ctx.days[k].label}${d.region ? ' · ' + d.region : ''}${d.concepts.length ? ' · ' + d.concepts.join('·') : ''}`);
-      const air = airportRows(tl);
+      const air = dayEnds(tl);
       air.head.forEach((x) => lines.push(` ${hhmm(x.t)} ${x.text}`));
-      tl.rows.forEach((r) => lines.push(` ${hhmm(r.arrive)} ${r.kind !== 'sight' ? `[${SLOTS[r.kind]}] ` : ''}${r.p.name}${r.kind === 'sight' ? ` (${r.p.stay}분)` : ''}`));
+      tl.rows.forEach((r) => lines.push(` ${hhmm(r.arrive)} ${r.kind !== 'sight' ? `[${LABELS[r.kind]}] ` : ''}${r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name}${r.kind === 'sight' ? ` (${r.p.stay}분)` : ''}`));
       air.tail.forEach((x) => lines.push(` ${hhmm(x.t)} ${x.text}`));
       if (k < n - 1 && stayPt(k)) lines.push(` 숙소: ${stayPt(k).name}`);
     });
@@ -895,7 +934,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
   function shareParam() {
     const ctx = getContext();
-    const o = { d: state.days.map((d) => [d.region, d.ids, d.lunch, d.dinner, d.cafe, d.concepts, d.lockRegion ? 1 : 0, [d.lunchShop, d.cafeShop, d.dinnerShop], d.start || '', [d.breakfast, d.breakfastShop, d.lunchAt, d.cafeAt, d.cafeFirst ? 1 : 0]]), n: state.nDays, s: ctx.start || '', e: ctx.end || '', a: state.arrive, b: state.depart, st: state.stays.slice(0, Math.max(0, ctx.days.length - 1)), w: state.who, p: state.pace, r: state.rent ? 1 : 0, bf: state.breakfast ? 1 : 0 };
+    const o = { d: state.days.map((d) => [d.region, d.ids, d.lunch, d.dinner, d.cafe, d.concepts, d.lockRegion ? 1 : 0, [d.lunchShop, d.cafeShop, d.dinnerShop], d.start || '', [d.breakfast, d.breakfastShop, d.lunchAt, d.cafeAt, d.cafeFirst ? 1 : 0]]), n: state.nDays, s: ctx.start || '', e: ctx.end || '', a: state.arrive, b: state.depart, st: state.stays.slice(0, Math.max(0, ctx.days.length - 1)), ci: state.checkin.slice(0, Math.max(0, ctx.days.length - 1)), co: state.checkout.slice(0, Math.max(0, ctx.days.length - 1)), w: state.who, p: state.pace, r: state.rent ? 1 : 0, bf: state.breakfast ? 1 : 0 };
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function loadParam(param) {
@@ -919,6 +958,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       if (WHO.some((w) => w.key === o.w)) state.who = o.w;
       if (PACES[o.p]) state.pace = o.p;
       if (o.r != null) state.rent = !!o.r;
+      state.checkin = Array.isArray(o.ci) ? o.ci.map(okIn) : [];
+      state.checkout = Array.isArray(o.co) ? o.co.map(okOut) : [];
       if (o.bf != null) state.breakfast = !!o.bf;
       state.active = 0; state.made = true;
       save();
@@ -1028,7 +1069,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     } else if (s.dataset.prestart !== undefined) {
       state.days[+s.dataset.prestart].start = okStart(s.value);
       dirty = true;
-    } else if (s.dataset.night !== undefined) {
+    } else if (s.dataset.checkin !== undefined) { state.checkin[+s.dataset.checkin] = okIn(s.value); dirty = true; }
+    else if (s.dataset.checkout !== undefined) { state.checkout[+s.dataset.checkout] = okOut(s.value); dirty = true; }
+    else if (s.dataset.night !== undefined) {
       const k = +s.dataset.night, old = state.stays[k];
       // 첫 밤을 바꾸면 같은 곳이던(또는 비어 있던) 뒤 밤도 함께
       for (let j = k + 1; j < state.stays.length && (state.stays[j] === old || !state.stays[j]); j++) state.stays[j] = s.value;
