@@ -507,3 +507,18 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 /* 날짜별 지역 고르기 (선택) */
 .dc-area { grid-column: 2; justify-self: start; font: inherit; font-size: .8125rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; margin-top: 6px; max-width: 100%; }
 @media (max-width: 560px) { .dc-area { grid-column: auto; margin-top: 0; } }
+/* 하루씩 다듬기: 더 담을 곳은 목록 안에서 스크롤 */
+.rec-scroll { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--rule); scroll-snap-type: y proximity; }
+.rec-scroll.short { max-height: 440px; }
+.rec-scroll .rec { scroll-snap-align: start; padding-right: 4px; }
+.rec-scroll .rec:last-child { border-bottom: 0; }
+.scroll-hint { margin-top: 8px; font-size: .8125rem; color: var(--sub); text-align: center; }
+/* 식당 추천 */
+.meal-sec { margin-top: 32px; scroll-margin-top: 80px; }
+.meal-tabs { display: flex; gap: 6px; margin: 4px 0 8px; }
+.meal-tabs button { font: inherit; font-size: .875rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+.meal-tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.meal-hint { font-size: .8125rem; color: var(--sub); margin-bottom: 8px; line-height: 1.5; }
+.slot-head .near-btn { margin-left: auto; flex: none; font: inherit; font-size: .75rem; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+.slot-head .near-btn.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+@media (max-width: 560px) { .rec-scroll { max-height: 70vh; } .rec-scroll.short { max-height: 60vh; } }

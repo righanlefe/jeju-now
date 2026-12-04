@@ -106,8 +106,16 @@ const jejugo = data.site.links.jejugo;
         </div>
         <div class="pl-recs">
           <div class="pl-day-head"><b id="recTitle">더 담을 곳</b><span id="recCount"></span></div>
-          <ul class="recs" id="recs"></ul>
-          <button type="button" class="more" id="more" hidden></button>
+          <div class="rec-scroll" id="recScroll">
+            <ul class="recs" id="recs"></ul>
+          </div>
+          <p class="scroll-hint" id="more" hidden></p>
+          <div class="meal-sec" id="mealSec" aria-labelledby="mealTitle">
+            <div class="pl-day-head"><b id="mealTitle">식당 추천</b><span id="mealCount"></span></div>
+            <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
+            <p class="meal-hint" id="mealHint"></p>
+            <div class="rec-scroll short"><ul class="recs meals" id="mealRecs"></ul></div>
+          </div>
         </div>
       </div>
       <button type="button" class="back-ov" id="backOv">↑ 전체 일정으로</button>

@@ -200,7 +200,8 @@ if (document.body.dataset.page === 'trip') {
       feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
       editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       slots: $('slots'), fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
-      recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'),
+      recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'), recScroll: $('recScroll'),
+      mealSec: $('mealSec'), mealTitle: $('mealTitle'), mealCount: $('mealCount'), mealTabs: $('mealTabs'), mealHint: $('mealHint'), mealRecs: $('mealRecs'),
       bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'),
     },
     getContext() {
