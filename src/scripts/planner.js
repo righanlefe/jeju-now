@@ -83,9 +83,12 @@ const CAFE_AT = 14 * 60 + 30;    // 점심 없이 카페만 있으면 오후에
 const DINNER_AT = 17 * 60 + 30;
 const MEAL_MIN = 60;
 const LONG_STAY = 150;           // 섬·등산처럼 반나절 (하루 한 곳만)
-const MEAL_DETOUR = 35;          // 점심 때문에 더 도는 시간
 const CAFE_REACH = 15;           // 식후 카페는 점심 15분 안
 const NEAR_AREA = 30;            // 그날 지역 밖이어도 지역 중심에서 30분 안이면 후보
+const LUNCH_REACH = 30;          // 점심: 앞 장소에서 30분 안
+const LUNCH_DETOUR = 30;         //       동선에서 30분 넘게 더 돌지 않게
+const DINNER_REACH = 30;         // 저녁: 마지막 장소에서 30분 안 (관광지 근처)
+const HOME_REACH = 20;           //       또는 숙소에서 20분 안 (숙소 근처)
 const MAX_LEG = 50;              // 하루 안 구경할 곳 사이 한 번 이동 최대
 const SLOTS = { lunch: '점심', cafe: '식후 카페', dinner: '저녁' };
 // 하루 곳 수는 무게로 셈: 30분 이하 짧은 곳은 반 곳, 2시간 이상은 한 곳 반
@@ -347,20 +350,28 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const next = tl.rows.slice(k + 1).find((r) => !r.p.placeholder && r.kind === 'sight')?.p || tl.b.to;
     return { prev, next };
   }
+  // 실제로 들를 만한 거리만: 점심은 앞 장소에서 30분·덜 돌아가는 30분 안, 식후 카페는 15분 안,
+  // 저녁은 관광지 근처(마지막 장소 30분 안) 또는 숙소 근처(숙소 20분 안)
   function slotOptions(kind, i, ctx, day, limit = 4) {
     const n = ctx.days.length, { prev, next } = slotPlace(kind, i, n, day);
+    const b = bounds(i, n), home = kind === 'dinner' && !b.last ? b.to : null;
     const date = ctx.days[i]?.date;
     const open = (p) => !p.market_days?.length || !date || p.market_days.includes(new Date(date).getUTCDate() % 10);
     const used = new Set(['lunch', 'cafe', 'dinner'].filter((k) => k !== kind).map((k) => day[k]).filter(Boolean));   // 식당가·카페 거리는 다른 날 또 가도 됨
     const want = kind === 'cafe' ? 'cafe' : 'meal';
     const detour = (p) => (prev ? travelMin(prev, p) : 0) + (next ? travelMin(p, next) : 0) - (prev && next ? travelMin(prev, next) : 0);
+    const reach = (x) => (kind === 'cafe' ? x.m <= CAFE_REACH && x.d <= CAFE_REACH
+      : kind === 'lunch' ? x.m <= LUNCH_REACH && x.d <= LUNCH_DETOUR
+      : (x.m <= DINNER_REACH && x.d <= LUNCH_DETOUR) || (x.h != null && x.h <= HOME_REACH));
     return places
       .filter((p) => kindOf(p) === want && fit(p, ctx.month) && open(p) && !closedOn(p, date) && (!used.has(p.id) || day[kind] === p.id))
       .filter((p) => !(kind === 'dinner' && p.market_days?.length))
-      .map((p) => ({ p, m: prev ? travelMin(prev, p) : 0, d: detour(p) }))
+      .map((p) => { const h = home ? travelMin(p, home) : null; return { p, m: prev ? travelMin(prev, p) : 0, d: detour(p), h, nearHome: h != null && h <= HOME_REACH && !(prev && travelMin(prev, p) <= h) }; })
+      .filter((x) => reach(x) || day[kind] === x.p.id)
       .sort((a, b) => a.d - b.d || a.m - b.m)
       .slice(0, limit);
   }
+
 
   // ── 하루 자동으로 채우기 ──
   // keep: 이미 담은 곳은 두고 빈자리만 채움 ('자동으로 채우기' 버튼)
@@ -404,7 +415,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const island = day.ids.some((id) => byId[id].stay >= LONG_STAY && byId[id].ferry);   // 섬에서는 섬 안에서 식사
     const tryMeals = () => {
       if (wantLunch && !island && !day.lunch && day.ids.length) {
-        const opt = slotOptions('lunch', i, ctx, day, 6).find((x) => x.d <= MEAL_DETOUR && x.m <= 40 && feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (state.cafeAfter ? '*' : '') })));
+        const opt = slotOptions('lunch', i, ctx, day, 6).find((x) => feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (state.cafeAfter ? '*' : '') })));
         if (opt) day.lunch = opt.p.id;
       }
       if (state.cafeAfter && day.lunch && !day.cafe) {
@@ -424,7 +435,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     while (day.ids.length > 1 && !feasible(timeline(i, n))) dropWorst();
     if (!day.dinner && !b.last && day.concepts.includes('먹거리') && day.ids.length) {
       const opt = slotOptions('dinner', i, ctx, day, 1)[0];
-      if (opt && opt.m <= 40) day.dinner = opt.p.id;
+      if (opt) day.dinner = opt.p.id;
     }
   }
 
@@ -651,10 +662,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.slots.innerHTML = Object.entries(SLOTS).map(([k, label]) => {
       const cur = day[k] ? byId[day[k]] : null;
       const opts = slotOptions(k, i, ctx, day);
-      const hint = k === 'cafe' ? '점심 먹은 곳 근처' : k === 'lunch' ? '오전 장소와 오후 장소 사이' : tl.b.to ? '숙소 가는 길' : '마지막 장소 근처';
+      const hint = k === 'cafe' ? '점심 먹은 곳 근처' : k === 'lunch' ? '오전 장소와 오후 장소 사이' : tl.b.to && !tl.b.last ? '관광지 근처 또는 숙소 근처' : '마지막 장소 근처';
       return `<div class="slot">
         <div class="slot-head"><b>${label}</b><span>${cur ? esc(cur.name) : hint}</span><button type="button" class="near-btn${mealFocus() === k ? ' on' : ''}" data-mealfocus="${k}" aria-pressed="${mealFocus() === k}">근처 ${k === 'cafe' ? '카페' : '식당'} 보기 →</button></div>
-        <div class="slot-opts">${opts.map(({ p, m, d }) => `<button type="button" class="opt${day[k] === p.id ? ' on' : ''}" data-slot="${k}" data-id="${esc(p.id)}" aria-pressed="${day[k] === p.id}">${esc(p.name)}<i>${d > 5 ? `${d}분 더 돌아감` : '가는 길'}${cafeZone(p) && k !== 'cafe' ? ' · 카페 많은 곳' : ''}</i></button>`).join('') || '<span class="plan-empty">가까운 곳이 없어요</span>'}
+        <div class="slot-opts">${opts.map(({ p, m, d, h, nearHome }) => `<button type="button" class="opt${day[k] === p.id ? ' on' : ''}" data-slot="${k}" data-id="${esc(p.id)}" aria-pressed="${day[k] === p.id}">${esc(p.name)}<i>${nearHome ? `숙소 근처 · 숙소에서 ${h}분` : d > 5 ? `${d}분 더 돌아감` : '가는 길'}${cafeZone(p) && k !== 'cafe' ? ' · 카페 많은 곳' : ''}</i></button>`).join('') || `<span class="plan-empty">${k === 'lunch' ? '앞뒤 장소에서 30분 안에 식당가가 없어요' : k === 'cafe' ? '점심 먹은 곳 15분 안에 카페가 없어요' : '가까운 곳이 없어요'}</span>`}
         ${cur ? `<button type="button" class="opt none" data-slot="${k}" data-id="">빼기</button>` : ''}</div>
       </div>`;
     }).join('');
@@ -689,21 +700,22 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const k = mealFocus(), label = SLOTS[k];
     const { prev, next } = slotPlace(k, i, n, day);
     const where = k === 'cafe' ? (day.lunch ? `${byId[day.lunch].name} 근처` : '점심 먹은 곳 근처')
-      : k === 'dinner' ? (next?.name ? `${next.name} 숙소 가는 길` : prev?.name ? `${prev.name} 근처` : '마지막 장소 근처')
+      : k === 'dinner' ? (next?.name && !tl.b.last ? `${prev?.name ? `${prev.name} 근처 또는 ` : ''}${next.name} 숙소 근처` : prev?.name ? `${prev.name} 근처` : '마지막 장소 근처')
       : prev?.name && next?.name ? `${prev.name} → ${next.name} 사이` : prev?.name ? `${prev.name} 근처` : '오전 장소 근처';
     const meals = slotOptions(k, i, ctx, day, 12);
     el.mealTitle.textContent = `${label} 추천`;
     el.mealCount.textContent = `${meals.length}곳`;
     el.mealTabs.innerHTML = Object.entries(SLOTS).map(([x, l]) => `<button type="button" role="tab" data-mealfocus="${x}" aria-selected="${x === k}">${l}${day[x] ? ' ✓' : ''}</button>`).join('');
-    el.mealHint.textContent = `${where} · 덜 돌아가는 순${k === 'cafe' ? '' : ' (지금은 식당이 모인 동네 단위로 추천해요)'}`;
-    el.mealRecs.innerHTML = meals.map(({ p, m, d }) => {
+    const range = k === 'lunch' ? '앞 장소에서 30분 안' : k === 'cafe' ? '점심 먹은 곳 15분 안' : tl.b.to && !tl.b.last ? '마지막 장소 30분 안 + 숙소 20분 안' : '마지막 장소 30분 안';
+    el.mealHint.textContent = `${where} · ${range}, 덜 돌아가는 순${k === 'cafe' ? '' : ' (지금은 식당이 모인 동네 단위로 추천해요)'}`;
+    el.mealRecs.innerHTML = meals.map(({ p, m, d, h, nearHome }) => {
       const on = day[k] === p.id;
       const info = [hoursText(p), p.market_days?.length ? `장날 끝자리 ${p.market_days.join('·')}일` : ''].filter(Boolean).join(' · ');
       return `<li class="rec${on ? ' here' : ''}">
         ${p.image ? `<img src="${esc(asset(p.image))}" alt="${esc(p.image_alt || p.name)}" loading="lazy" width="160" height="160">` : `<div class="ph-txt" aria-hidden="true">${esc(p.name.slice(0, 1))}</div>`}
         <div class="rec-body">
           <b>${esc(p.name)}</b>
-          <span class="rec-meta">${esc(AREA[p.id])} · ${d > 5 ? `${d}분 더 돌아감` : '가는 길'}${prev?.name && m ? ` · ${esc(prev.name)}에서 차로 ${m}분` : ''}${cafeZone(p) && k !== 'cafe' ? ' · <strong>카페 많은 곳</strong>' : ''}${p.months?.length && p.months.includes(ctx.month) ? ' · <strong>지금이 제철</strong>' : ''}</span>
+          <span class="rec-meta">${k === 'dinner' && h != null ? `<strong>${nearHome ? '숙소 근처' : '관광지 근처'}</strong> · ` : ''}${esc(AREA[p.id])} · ${d > 5 ? `${d}분 더 돌아감` : '가는 길'}${prev?.name && m ? ` · ${esc(prev.name)}에서 차로 ${m}분` : ''}${h != null ? ` · 숙소에서 ${h}분` : ''}${cafeZone(p) && k !== 'cafe' ? ' · <strong>카페 많은 곳</strong>' : ''}${p.months?.length && p.months.includes(ctx.month) ? ' · <strong>지금이 제철</strong>' : ''}</span>
           ${p.text ? `<p>${esc(p.text)}</p>` : ''}
           ${info ? `<span class="rec-info">${esc(info)}</span>` : ''}${p.note ? `<span class="rec-note">${esc(p.note)}</span>` : ''}
         </div>
