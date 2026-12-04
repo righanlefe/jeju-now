@@ -1,0 +1,53 @@
+{
+  "id": "s-cafe-namwon",
+  "name": "위미·남원 해안 카페",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.27,
+  "lng": 126.66,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "위미·남원 바닷가 마을 카페들. 쇠소깍·큰엉 가는 길.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 54,
+  "good_for": [],
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "서연의집",
+      "menu": "커피",
+      "text": "영화 〈건축학개론〉 촬영지를 고친 바다 앞 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ],
+  "area": "남부"
+}

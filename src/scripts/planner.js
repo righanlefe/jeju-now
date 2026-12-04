@@ -48,9 +48,10 @@ export const WHO = [
   { key: '부모님', name: '부모님과' },
 ];
 export const PACES = {
-  relaxed: { name: '여유롭게', desc: '하루 3곳 안팎 · 10시 출발', max: 3, start: 600, end: 1080, slack: 90 },
-  normal: { name: '보통', desc: '하루 4곳 안팎 · 9시 반 출발', max: 4, start: 570, end: 1140, slack: 45 },
-  full: { name: '알차게', desc: '하루 5곳 안팎 · 9시 출발', max: 5, start: 540, end: 1170, slack: 15 },
+  // 9시 출발 기준 곳 수. 늦게 나서면 남은 시간만큼 줄어듦 (capOf)
+  relaxed: { name: '여유롭게', desc: '하루 3곳 · 중간에 카페에서 쉬기', max: 3, start: 540, end: 1080, rest: true },
+  normal: { name: '보통', desc: '하루 4곳', max: 4, start: 540, end: 1140 },
+  full: { name: '알차게', desc: '하루 5곳', max: 5, start: 540, end: 1170 },
 };
 export const STAYS = [
   { key: '', name: '아직 안 정했어요' },
@@ -92,7 +93,7 @@ const HOME_REACH = 20;           //       또는 숙소에서 20분 안 (숙소 
 const MAX_LEG = 50;              // 하루 안 구경할 곳 사이 한 번 이동 최대
 const SLOTS = { lunch: '점심', cafe: '카페', dinner: '저녁' };
 // 하루 곳 수는 무게로 셈: 30분 이하 짧은 곳은 반 곳, 2시간 이상은 한 곳 반
-const loadOf = (p) => (p.stay >= 120 ? 1.5 : p.stay <= 30 ? 0.5 : 1);
+const countOf = (ids, byId) => ids.reduce((t, id) => t + (byId[id]?.stay >= 150 ? 2 : 1), 0);   // 섬·한라산 같은 반나절 코스는 2곳으로
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
@@ -175,8 +176,11 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const inRegion = (id, r) => membersOf(r).includes(AREA[id]);
   // 지역(묶음이면 가장 가까운 쪽) 중심에서 걸리는 시간
   const awayFrom = (r, p) => Math.min(...membersOf(r).map((a) => travelMin(AREA_BY[a] || REGION_BY[r], p)));
-  const fresh = () => ({ concepts: [], region: '', lockRegion: false, ids: [], lunch: '', cafe: '', dinner: '', lunchShop: '', cafeShop: '', dinnerShop: '' });
+  const fresh = () => ({ concepts: [], region: '', lockRegion: false, ids: [], lunch: '', cafe: '', dinner: '', lunchShop: '', cafeShop: '', dinnerShop: '', start: '' });
   const okConcepts = (c) => (Array.isArray(c) ? [...new Set(c.flatMap((x) => OLD_CONCEPTS[x] || [x]))].filter((x) => CONCEPTS.some((y) => y.name === x)) : []);
+  // 숙소 출발 시각: 30분 단위 7:00~14:00, '' = 9시
+  const START_TIMES = Array.from({ length: 15 }, (_, k) => `${String(7 + (k >> 1)).padStart(2, '0')}:${k % 2 ? '30' : '00'}`);
+  const okStart = (t) => (START_TIMES.includes(t) && t !== '09:00' ? t : '');
   const okSlot = (id, kind) => (byId[id] && kindOf(byId[id]) === kind ? id : '');
   // 식당가(점심·저녁)·카페 거리 안에서 고른 실제 가게: 그 동네에 있는 가게 이름만
   const shopsOf = (id) => (byId[id]?.shops || []).filter((x) => x && x.name);
@@ -194,7 +198,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     region: REGION_BY[d.region] ? d.region : '', lockRegion: !!d.lockRegion && !!REGION_BY[d.region],
     ids: (d.ids || []).filter((id) => byId[id] && kindOf(byId[id]) === 'sight'),
     lunch: okSlot(d.lunch, 'meal'), cafe: okSlot(d.cafe, 'cafe'), dinner: okSlot(d.dinner, 'meal'),
-    lunchShop: d.lunchShop || '', cafeShop: d.cafeShop || '', dinnerShop: d.dinnerShop || '',
+    lunchShop: d.lunchShop || '', cafeShop: d.cafeShop || '', dinnerShop: d.dinnerShop || '', start: okStart(d.start),
   }));
   state.days.forEach((d) => { if (!d.region && d.ids.length) d.region = AREA[d.ids[0]]; });   // 예전 4개 지역 이름 → 새 지역
   state.days.forEach((d) => fixShops(d));
@@ -204,6 +208,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const shownDistrict = (k, i, ctx, day) => day[k] || slotOptions(k, i, ctx, day, 1)[0]?.p.id || '';
   const save = () => store.set('jeju-plan', state);
   const pace = () => PACES[state.pace] || PACES.normal;
+  // 카페: 여유롭게는 늘 넣고 1시간 쉬어 감
+  const cafeOn = () => state.cafeAfter || !!pace().rest;
+  const cafeStay = (p) => Math.max(p?.stay || 40, pace().rest ? 60 : 0);
   const stayPt = (k) => STAYS.find((s) => s.key === state.stays[k] && s.lat) || null;
   const fit = (p, m) => !p.months?.length || p.months.includes(m);
   const anyPlan = () => state.days.some((d) => d.ids.length || d.lunch || d.cafe || d.dinner);
@@ -220,11 +227,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const withShop = (p, shop) => (p && shop ? { ...p, name: `${shop} (${p.name})`, shop } : p);
   function bounds(i, n) {
     const P = pace(), first = i === 0, last = i === n - 1;
-    const start = first ? toMin(state.arrive) + 60 : P.start;           // 도착 후 짐·렌터카 1시간
+    const start = first ? toMin(state.arrive) + 60 : state.days[i]?.start ? toMin(state.days[i].start) : P.start;   // 첫날은 도착 후 짐·렌터카 1시간, 그 뒤는 숙소 출발 시각
     const end = last ? toMin(state.depart) - 90 : P.end;               // 출발 1시간 반 전 공항
     const from = first ? AIRPORT : stayPt(i - 1);
     const to = last ? AIRPORT : stayPt(i);
-    return { start, end, from, to, first, last };
+    // 그날 갈 곳 수: 9시~하루 끝 기준 곳 수를 실제로 쓸 수 있는 시간에 비례해 (보통 기준 10시 반까지는 그대로, 11시·13시 출발이면 3곳)
+    const cap = Math.max(0, Math.min(P.max, Math.floor(P.max * (end - start) / (P.end - P.start) + 0.6)));
+    return { start, end, from, to, first, last, cap };
   }
 
   // ── 시간표: 구경할 곳 사이에 점심 → 카페, 마지막에 저녁 ──
@@ -234,7 +243,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const rows = [];
     let t = b.start, prev = b.from;
     let lunchDone = !day.lunch, cafeDone = !day.cafe;
-    const getP = (id, kind) => (id === '*' ? { ...(prev || REGION_BY[day.region] || AIRPORT), id: '*', name: '', stay: kind === 'cafe' ? 40 : MEAL_MIN, hours: {}, placeholder: kind === 'cafe' ? 5 : 15 } : withShop(byId[id], day[kind + 'Shop']));
+    const getP = (id, kind) => (id === '*' ? { ...(prev || REGION_BY[day.region] || AIRPORT), id: '*', name: '', stay: kind === 'cafe' ? cafeStay() : MEAL_MIN, hours: {}, placeholder: kind === 'cafe' ? 5 : 15 } : withShop(byId[id], day[kind + 'Shop']));
     const visit = (p, kind) => {
       const move = p.placeholder ? p.placeholder : !prev ? 0 : travelMin(prev, p);
       let arrive = t + move, wait = 0;
@@ -244,7 +253,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       if (op != null && arrive < op) { wait = op - arrive; arrive = op; }   // 문 열 때까지 기다림
       const li = lastIn(p);
       const late = li != null && arrive > li;
-      const stay = kind === 'sight' ? p.stay : kind === 'cafe' ? (p.stay || 40) : MEAL_MIN;
+      const stay = kind === 'sight' ? p.stay : kind === 'cafe' ? cafeStay(p) : MEAL_MIN;
       rows.push({ p, kind, move, arrive, leave: arrive + stay, wait, late });
       t = rows.at(-1).leave; prev = p;
     };
@@ -390,52 +399,48 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   function fillDay(i, ctx, keep = true) {
     const n = ctx.days.length, day = state.days[i], b = bounds(i, n), P = pace();
     if (!keep) Object.assign(day, { ids: [], lunch: '', cafe: '', dinner: '' });
-    const wantLunch = b.start < 13 * 60 && b.end > 12 * 60 + 30;          // 점심때가 일정 안에 있을 때만
-    const room = b.end - b.start - (wantLunch ? MEAL_MIN + (state.cafeAfter ? 40 : 0) : 0);
-    const cap = Math.min(P.max, Math.floor(room / 70));
-    const load = (ids) => ids.reduce((t, id) => t + loadOf(byId[id]), 0);
+    const wantLunch = b.start <= 13 * 60 + 30 && b.end > 12 * 60 + 30;    // 점심때가 일정 안에 있을 때만 (1시 반 출발까지는 나가서 점심)
+    const cap = b.cap;
+    const load = (ids) => countOf(ids, byId);
     const used = usedIds(i);
     // 1차: 그날 지역(+30분 안) · 컨셉에 맞는 곳 → 2차: 지역 중심 45분 안, 컨셉 상관없이 (갈 곳이 모자랄 때)
     const c = REGION_BY[day.region];
     const tier1 = candidates(ctx, i, day);
     const tier2 = candidates(ctx, i, day, true, true).filter((x) => !c || awayFrom(day.region, x.p) <= 40).map((x) => ({ ...x, s: x.s - 3, loose: true }));
     const score = Object.fromEntries([...tier2, ...tier1].map((x) => [x.p.id, x.s]));
-    const probe = (ids) => ({ ...day, ids, lunch: day.lunch || (wantLunch ? '*' : ''), cafe: day.cafe || (wantLunch && state.cafeAfter ? '*' : '') });
+    const probe = (ids) => ({ ...day, ids, lunch: day.lunch || (wantLunch ? '*' : ''), cafe: day.cafe || (wantLunch && cafeOn() ? '*' : '') });
     let drive = timeline(i, n, probe([])).drive;
     if (day.ids.length) { const o = bestOrder(i, n, probe(day.ids), day.ids); if (o) { day.ids = o.ids; drive = o.drive; } }
-    // 속도별 곳 수를 채우되, 그래도 일찍 끝나면 (하루 끝 - 여유) 시각까지 더 담음
-    const target = b.end - P.slack;
-    const lastLeave = () => timeline(i, n, probe(day.ids)).rows.filter((r) => r.kind === 'sight').at(-1)?.leave ?? b.start;
-    const want = () => day.ids.length < MAX_PER_DAY && (load(day.ids) < cap || lastLeave() < target - 30);
+    // 속도별 곳 수만큼 (여유롭게 3 · 보통 4 · 알차게 5, 늦게 나서면 줄어듦). 시간이 남아도 더 넣지 않음
+    const want = () => day.ids.length < MAX_PER_DAY && load(day.ids) < cap;
     for (const tier of [tier1, tier2]) {
       for (const { p, loose } of tier) {
         if (!want()) break;
         if (used.has(p.id) || day.ids.includes(p.id)) continue;
         // 2차 후보는 곳 수가 모자랄 때만, 이미 담은 곳에서 20분 안인 곳만 (멀리 끌려가지 않게)
-        if (loose && (load(day.ids) >= cap || (day.ids.length && !day.ids.some((id) => travelMin(byId[id], p) <= 25)))) continue;
-        if (load(day.ids) >= cap && p.stay < 40) continue;     // 시간을 채울 때는 잠깐 들르는 곳 말고
-        if (load(day.ids) < cap && load(day.ids) + loadOf(p) > cap + 0.01 && lastLeave() >= target - 30) continue;
+        if (loose && day.ids.length && !day.ids.some((id) => travelMin(byId[id], p) <= 25)) continue;
+        if (load([...day.ids, p.id]) > cap) continue;
         if (p.stay >= LONG_STAY && day.ids.some((id) => byId[id].stay >= LONG_STAY)) continue;
         if (p.stay >= LONG_STAY && b.last) continue;            // 비행기 타는 날은 섬·등산 같은 반나절 코스 빼기 (점심·다른 곳이 밀려남)
         const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
         // 한 곳 때문에 30분 넘게 더 돌지 않게 (곳 수가 모자라면 45분까지)
         // 구경할 곳 사이 한 번 이동이 50분을 넘지 않게 (서부·동부 전체처럼 넓은 지역에서 섬을 가로지르지 않게)
         if (o && o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG)) continue;
-        if (o && (o.drive - drive <= (load(day.ids) < cap ? 45 : 30) || !day.ids.length)) { day.ids = o.ids; drive = o.drive; }
+        if (o && (o.drive - drive <= 45 || !day.ids.length)) { day.ids = o.ids; drive = o.drive; }
       }
     }
-    // 3차: 그래도 1시간 넘게 일찍 끝나면 (가까운 곳을 다른 날에 다 쓴 경우) 지금 동선에서 35분 안의 곳을 가까운 순으로
-    for (let g = 0; g < 4 && want() && lastLeave() < target - 60; g++) {
+    // 3차: 그래도 곳 수가 모자라면 (가까운 곳을 다른 날에 다 쓴 경우) 지금 동선에서 35분 안의 곳을 가까운 순으로
+    for (let g = 0; g < 4 && want(); g++) {
       const pts = day.ids.length ? day.ids.map((id) => byId[id]) : [b.from || REGION_BY[day.region]].filter(Boolean);
       const near = places
-        .filter((p) => !used.has(p.id) && !day.ids.includes(p.id) && p.stay < LONG_STAY && eligible(p, ctx, i, day, true))
+        .filter((p) => !used.has(p.id) && !day.ids.includes(p.id) && p.stay < LONG_STAY && load([...day.ids, p.id]) <= cap && eligible(p, ctx, i, day, true))
         .map((p) => ({ p, m: Math.min(...pts.map((q) => travelMin(q, p))) }))
         .filter((x) => x.m <= 35)
         .sort((a, c) => a.m - c.m || (score[c.p.id] ?? 0) - (score[a.p.id] ?? 0));
       let added = false;
       for (const { p } of near) {
         const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
-        if (!o || o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || o.drive - drive > (lastLeave() < target - 120 ? 70 : 45)) continue;   // 반나절 넘게 비면 조금 더 멀리
+        if (!o || o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || o.drive - drive > 60) continue;
         day.ids = o.ids; drive = o.drive; added = true; break;
       }
       if (!added) break;
@@ -444,13 +449,16 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const island = false;   // 섬에 가는 날도 점심을 넣음 (섬 안 식당 칸: 우도·비양도·가파도·마라도)
     const tryMeals = () => {
       if (wantLunch && !island && !day.lunch && day.ids.length) {
-        const ok = (x) => feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (state.cafeAfter ? '*' : '') }));
+        const ok = (x) => feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (cafeOn() ? '*' : '') }));
         // 30분 안에 없으면 (한라산·외곽 오름 뒤 등) 45분 안에서라도 — 점심을 거르지 않게
         const opt = slotOptions('lunch', i, ctx, day, 6).find(ok) || slotOptions('lunch', i, ctx, day, 6, 1.5).find(ok);
         if (opt) day.lunch = opt.p.id;
       }
-      if (state.cafeAfter && day.lunch && !day.cafe) {
-        const opt = slotOptions('cafe', i, ctx, day, 4).find((x) => x.m <= CAFE_REACH && x.d <= CAFE_REACH && feasible(timeline(i, n, { ...day, cafe: x.p.id })));
+      if (cafeOn() && day.lunch && !day.cafe) {
+        const ok = (x) => feasible(timeline(i, n, { ...day, cafe: x.p.id }));
+        let opt = slotOptions('cafe', i, ctx, day, 4).find((x) => x.m <= CAFE_REACH && x.d <= CAFE_REACH && ok(x));
+        // 여유롭게는 쉬는 카페를 꼭 넣음: 가까운 곳이 없으면 조금 더 넓게
+        if (!opt && P.rest) opt = slotOptions('cafe', i, ctx, day, 6, 1.6).find((x) => x.m + x.d <= 45 && ok(x));
         if (opt) day.cafe = opt.p.id;
       }
     };
@@ -477,10 +485,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const info = ctx.days.map((_, i) => {
       const day = state.days[i] || fresh(), b = bounds(i, n);
       const room = b.end - b.start - (b.start < 13 * 60 && b.end > 12 * 60 + 30 ? MEAL_MIN : 0);
-      const cap = Math.max(0, Math.min(P.max, Math.floor(room / 70)));
+      const cap = b.cap;
       const scores = Object.fromEntries(names.map((a) => [a, places.filter((p) => inRegion(p.id, a) && eligible(p, ctx, i, day)).map((p) => baseScore(p, ctx, i, day)).sort((x, y) => y - x)]));
       // 그 지역까지 오가는 시간을 빼고 남는 시간으로 곳 수를 셈 (비행기 타는 날 먼 지역은 갈 곳이 줄어듦)
-      const capOf = Object.fromEntries(names.map((a) => { const c = REGION_BY[a]; const go = (b.from ? travelMin(b.from, c) : 15) + (b.to ? travelMin(c, b.to) : 15); return [a, Math.max(1, Math.min(P.max, Math.floor((room - go + 30) / 70)))]; }));
+      const capOf = Object.fromEntries(names.map((a) => { const c = REGION_BY[a]; const go = (b.from ? travelMin(b.from, c) : 15) + (b.to ? travelMin(c, b.to) : 15); return [a, Math.max(1, Math.min(cap, Math.floor((room - go + 30) / 70)))]; }));
       return { b, cap, capOf, scores, lock: day.lockRegion ? day.region : '' };
     });
     // 그 지역에서 하루를 보내는 값: 상위 (하루 곳 수)개 점수 합. 이미 간 지역이면 그다음 곳들로
@@ -498,7 +506,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         const c = REGION_BY[a], { b } = info[i];
         // 숙소↔지역 이동: 40분 넘는 부분만 무겁게 (40분 안팎은 제주에서 흔한 거리)
         const w = (m) => Math.min(m, 40) * 0.5 + Math.max(0, m - 40) * 1.2;
-        const inMove = b.from ? w(travelMin(b.from, c)) : prev >= 0 ? w(travelMin(REGION_BY[names[prev]], c)) * 0.5 : 0;
+        // 숙소에서 늦게 나서는 날은 먼 지역을 더 피함 (반나절에 오가는 시간만 길어짐)
+        const late = 1 + Math.max(0, b.start - P.start) / 120;
+        const inMove = (b.from ? w(travelMin(b.from, c)) : prev >= 0 ? w(travelMin(REGION_BY[names[prev]], c)) * 0.5 : 0) * late;
         const outMove = b.to ? w(travelMin(c, b.to)) : 0;
         const times = +cnt[ai];
         const here = inMove + outMove - value(i, a, times);
@@ -518,7 +528,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     ensureDays(n);
     if (anyPlan()) undo = JSON.parse(JSON.stringify(state.days));
     const areas = planAreas(ctx);
-    state.days = state.days.map((d, i) => ({ ...fresh(), concepts: d.concepts, lockRegion: d.lockRegion, region: d.lockRegion ? d.region : areas[i] }));
+    state.days = state.days.map((d, i) => ({ ...fresh(), concepts: d.concepts, lockRegion: d.lockRegion, start: d.start, region: d.lockRegion ? d.region : areas[i] }));
     for (let i = 0; i < n; i++) fillDay(i, ctx, false);
     state.active = 0; state.made = true; dirty = false; swapOpen = '';
   }
@@ -585,6 +595,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`;
   const regionOpts = (cur) => REGION_OPTIONS.map((r) => opt(r, REGION_BY[r].members ? `${r} 전체 (${REGION_BY[r].short})` : regionLabel(r), cur === r)).join('');
   const areaSelect = (k, attr) => `<select ${attr}="${k}" aria-label="${k + 1}일차 지역">${regionOpts(state.days[k]?.region)}</select>`;
+  const startSelect = (k) => `<select class="dc-area dc-start" data-prestart="${k}" aria-label="${k + 1}일차 숙소 출발 시각">${START_TIMES.map((t) => opt(t === '09:00' ? '' : t, `숙소 출발 ${t}`, (state.days[k]?.start || '09:00') === t)).join('')}</select>`;
   const preSelect = (k) => `<select class="dc-area" data-prearea="${k}" aria-label="${k + 1}일차 지역"><option value="">지역은 알아서</option>${regionOpts(state.days[k]?.lockRegion ? state.days[k].region : '')}</select>`;
   function render() {
     const ctx = getContext();
@@ -608,10 +619,11 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const chip = (k, c, on) => `<button type="button" class="chip cc${on ? ' on' : ''}" data-concept="${esc(c.name)}" data-cday="${k}" aria-pressed="${on}"><b>${esc(c.name)}</b></button>`;
     const allSame = (c) => state.days.every((d) => d.concepts.includes(c.name));
     el.dayConcepts.innerHTML = (n > 1 ? `<div class="dc-row all"><span class="dc-day"><b>모든 날</b><i>한 번에 고르기</i></span><div class="dc-chips">${CONCEPTS.map((c) => chip('all', c, allSame(c))).join('')}</div></div>` : '')
-      + ctx.days.map((d, k) => `<div class="dc-row"><span class="dc-day"><b>${k + 1}일차</b><i>${esc(d.label)}${k === 0 && n > 1 ? ` · ${state.arrive} 도착` : ''}${k === n - 1 && n > 1 ? ` · ${state.depart} 출발` : ''}</i></span><div class="dc-chips">${CONCEPTS.map((c) => chip(k, c, state.days[k].concepts.includes(c.name))).join('')}</div>${preSelect(k)}</div>`).join('')
-      + `<p class="dc-help">고르지 않아도 돼요. 지역을 고르면 그날은 그 지역으로 짜요 (동북부와 동남부를 함께 보려면 '동부 전체'). ${CONCEPTS.map((c) => `<b>${esc(c.name)}</b> ${esc(c.desc)}`).join(' · ')}</p>`;
+      + ctx.days.map((d, k) => `<div class="dc-row"><span class="dc-day"><b>${k + 1}일차</b><i>${esc(d.label)}${k === 0 && n > 1 ? ` · ${state.arrive} 도착` : ''}${k === n - 1 && n > 1 ? ` · ${state.depart} 출발` : ''}</i></span><div class="dc-chips">${CONCEPTS.map((c) => chip(k, c, state.days[k].concepts.includes(c.name))).join('')}</div><div class="dc-opts">${preSelect(k)}${k === 0 && n > 1 ? `<span class="dc-note">${hhmm(toMin(state.arrive) + 60)}부터 (도착 후 1시간)</span>` : startSelect(k)}</div></div>`).join('')
+      + `<p class="dc-help">고르지 않아도 돼요. 숙소에서 늦게 나서는 날은 그만큼 갈 곳을 줄여요. 지역을 고르면 그날은 그 지역으로 짜요 (동북부와 동남부를 함께 보려면 '동부 전체'). ${CONCEPTS.map((c) => `<b>${esc(c.name)}</b> ${esc(c.desc)}`).join(' · ')}</p>`;
     el.indoor.checked = state.indoor;
-    el.cafeAfter.checked = state.cafeAfter;
+    el.cafeAfter.checked = cafeOn(); el.cafeAfter.disabled = !!pace().rest;
+    el.cafeAfter.title = pace().rest ? '여유롭게는 중간에 카페에서 쉬어 가요' : '';
     el.planAllBtn.textContent = made ? (dirty ? '바뀐 조건으로 다시 만들기' : '일정 다시 만들기') : '이 조건으로 일정 만들기';
     el.planAllBtn.classList.toggle('pulse', made && dirty);
 
@@ -800,19 +812,19 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
   function shareParam() {
     const ctx = getContext();
-    const o = { d: state.days.map((d) => [d.region, d.ids, d.lunch, d.dinner, d.cafe, d.concepts, d.lockRegion ? 1 : 0, [d.lunchShop, d.cafeShop, d.dinnerShop]]), n: state.nDays, s: ctx.start || '', e: ctx.end || '', a: state.arrive, b: state.depart, st: state.stays.slice(0, Math.max(0, ctx.days.length - 1)), w: state.who, p: state.pace };
+    const o = { d: state.days.map((d) => [d.region, d.ids, d.lunch, d.dinner, d.cafe, d.concepts, d.lockRegion ? 1 : 0, [d.lunchShop, d.cafeShop, d.dinnerShop], d.start || '']), n: state.nDays, s: ctx.start || '', e: ctx.end || '', a: state.arrive, b: state.depart, st: state.stays.slice(0, Math.max(0, ctx.days.length - 1)), w: state.who, p: state.pace };
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function loadParam(param) {
     try {
       const o = JSON.parse(decodeURIComponent(escape(atob(param.replace(/-/g, '+').replace(/_/g, '/')))));
       const old = okConcepts(o.c);
-      state.days = (o.d || []).map(([r, ids, l, dn, c, cs, lk, sh]) => ({
+      state.days = (o.d || []).map(([r, ids, l, dn, c, cs, lk, sh, st]) => ({
         concepts: okConcepts(cs).length ? okConcepts(cs) : old, lockRegion: !!lk && !!REGION_BY[r],
         region: REGION_BY[r] ? r : '',
         ids: (ids || []).filter((id) => byId[id] && kindOf(byId[id]) === 'sight').slice(0, MAX_PER_DAY),
         lunch: okSlot(l, 'meal'), dinner: okSlot(dn, 'meal'), cafe: okSlot(c, 'cafe'),
-        lunchShop: sh?.[0] || '', cafeShop: sh?.[1] || '', dinnerShop: sh?.[2] || '',
+        lunchShop: sh?.[0] || '', cafeShop: sh?.[1] || '', dinnerShop: sh?.[2] || '', start: okStart(st),
       }));
       state.days.forEach((d) => fixShops(d));
       state.days.forEach((d) => { if (!d.region && d.ids.length) d.region = AREA[d.ids[0]]; });
@@ -918,6 +930,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     } else if (s.dataset.prearea !== undefined) {
       const d = state.days[+s.dataset.prearea];
       d.lockRegion = !!s.value; if (s.value) d.region = s.value;
+      dirty = true;
+    } else if (s.dataset.prestart !== undefined) {
+      state.days[+s.dataset.prestart].start = okStart(s.value);
       dirty = true;
     } else if (s.dataset.night !== undefined) {
       const k = +s.dataset.night, old = state.stays[k];

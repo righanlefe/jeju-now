@@ -1,0 +1,60 @@
+{
+  "id": "w-cafe-sagye",
+  "name": "사계·산방산 카페",
+  "active": true,
+  "region": "서부",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.2335,
+  "lng": 126.3065,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "산방산과 형제섬이 보이는 사계 해안 카페들.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 51,
+  "good_for": [],
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "원앤온리",
+      "menu": "커피·브런치",
+      "text": "산방산 아래 바다 앞 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "사계생활",
+      "menu": "커피",
+      "text": "옛 은행 건물을 고친 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ]
+}

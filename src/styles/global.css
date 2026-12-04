@@ -553,3 +553,8 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .map-legend svg { width: 15px; height: 15px; display: inline-block; margin: 0; max-width: none; }
 .map-legend .fl { fill: var(--sub); } .map-legend .st { fill: none; stroke: var(--sub); stroke-width: 2.1; stroke-linecap: round; }
 .lg-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sub); display: inline-block; }
+/* 날마다 지역 · 숙소 출발 시각 (나란히) */
+.dc-opts { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; }
+.dc-opts .dc-area { grid-column: auto; margin-top: 0; }
+.dc-note { font-size: .8125rem; color: var(--sub); }
+@media (max-width: 560px) { .dc-opts { grid-column: auto; margin-top: 0; } .dc-opts .dc-area { flex: 1 1 9em; } }

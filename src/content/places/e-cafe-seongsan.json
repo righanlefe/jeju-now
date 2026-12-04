@@ -1,0 +1,53 @@
+{
+  "id": "e-cafe-seongsan",
+  "name": "성산·오조 카페",
+  "active": true,
+  "region": "동부",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.46,
+  "lng": 126.918,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "성산일출봉이 보이는 성산·오조 바닷가 카페들.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 53,
+  "good_for": [],
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "도렐 성산",
+      "menu": "커피",
+      "text": "플레이스 캠프 안 커피집. 넛츠 커피가 유명.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ],
+  "area": "동남부"
+}

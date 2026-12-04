@@ -1,0 +1,61 @@
+{
+  "id": "e-cafe-songdang",
+  "name": "송당 카페",
+  "active": true,
+  "region": "동부",
+  "kind": "cafe",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.4693,
+  "lng": 126.779,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "오름 사이 송당 마을 카페들. 비자림·다랑쉬오름 가는 길.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 52,
+  "good_for": [],
+  "walk": "easy",
+  "shops": [
+    {
+      "name": "풍림다방",
+      "menu": "커피",
+      "text": "송당 마을 작은 카페. 줄이 길 때가 많아요.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    },
+    {
+      "name": "송당나무",
+      "menu": "커피·빵",
+      "text": "정원이 넓은 마을 카페.",
+      "hours": "",
+      "closed_days": [],
+      "note": ""
+    }
+  ],
+  "area": "동북부"
+}
