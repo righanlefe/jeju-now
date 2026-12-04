@@ -691,21 +691,24 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const pts = [tl.b.from, ...tl.rows.map((r) => r.p), tl.b.to].filter(Boolean);
       const multi = dayList.length > 1, nos = stopNos(tl);
       const stops = tl.rows.map((r, j) => ({ r, j, no: nos.rows[j] })).filter((x) => x.r.kind === 'sight');
-      // 숙소 번호(낮 체크인·하루 끝): 숙소 핀 오른쪽 위에, 같은 숙소에 여러 번호가 붙으면 옆으로 나란히
+      // 숙소 번호(낮 체크인·하루 끝): 숙소 자리에 집 모양 안에 번호. 같은 숙소에 번호가 여럿이면 옆으로 나란히
       const stayNos = [...tl.rows.map((r, j) => (r.kind === 'checkin' ? { p: r.p, no: nos.rows[j], j } : null)).filter(Boolean), ...(nos.end ? [{ p: tl.b.to, no: nos.end, j: 'end' }] : [])];
       const rad = (multi ? 5 : 7) * zk, fs = (multi ? 6.4 : 8.5) * zk, dy = (multi ? 2.2 : 3) * zk;
       // 일정 줄에 마우스를 올리면 지도에서 찾을 수 있게 data-row="날-줄"
       const badge = (x, y, no, j) => `<g class="stop" data-row="${k}-${j}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"></circle><text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" class="no" style="font-size:${fs}px">${no}</text></g>`;
+      const hr = rad * 1.25;   // 집: 지붕 꼭짓점 ~ 바닥, 숫자는 몸통 가운데
+      const house = (x, y, no, j) => `<g class="stop stay-no" data-row="${k}-${j}"><path d="M${x.toFixed(1)} ${(y - hr * 1.05).toFixed(1)} L${(x + hr).toFixed(1)} ${(y - hr * 0.15).toFixed(1)} V${(y + hr * 0.9).toFixed(1)} H${(x - hr).toFixed(1)} V${(y - hr * 0.15).toFixed(1)} Z"></path><text x="${x.toFixed(1)}" y="${(y + hr * 0.18 + dy).toFixed(1)}" class="no" style="font-size:${fs}px">${no}</text></g>`;
       return `<g class="rt d${(k % 7) + 1}" data-day="${k}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
         ${tl.rows.map((r, j) => (r.kind !== 'sight' && r.kind !== 'checkin' ? icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk, `${k}-${j}`) : '')).join('')}
         ${arrows(pts, (multi ? 3 : 4.5) * zk)}
         ${stops.map(({ r, no, j }) => badge(X(r.p.lng), Y(r.p.lat), no, j)).join('')}
-        ${stayNos.map(({ p, no, j }) => { const key = `${p.lat},${p.lng}`, c = (stack[key] = (stack[key] || 0) + 1) - 1; return badge(X(p.lng) + (8 + c * 10.5) * zk * (multi ? 0.8 : 1), Y(p.lat) - 9 * zk, no, j); }).join('')}</g>`;
+        ${stayNos.map(({ p, no, j }) => { const key = `${p.lat},${p.lng}`, c = (stack[key] = (stack[key] || 0) + 1) - 1; return house(X(p.lng) + c * hr * 2.3, Y(p.lat), no, j); }).join('')}</g>`;
     }).join('');
     // 숙소: 처음 드는 날의 색 (하루 지도에서는 그날 나서는 숙소·드는 숙소만)
     const nights = state.stays.slice(0, Math.max(0, n - 1)).map((key, k) => ({ k, s: STAYS.find((x) => x.key === key && x.lat) })).filter((x) => x.s && !(x.k > 0 && sameStay(x.k, x.k - 1)));
     const onMap = dayList.length > 1 ? nights : nights.filter(({ k, s }) => dayList.some((d) => k === d || stayPt(d - 1) === s));
-    const stays = onMap
+    // 번호가 붙은 숙소는 번호 집이 곧 숙소 표시 → 번호 없는 숙소(그날 나서기만 하는 곳 등)만 빈 집으로
+    const stays = onMap.filter(({ s }) => !stack[`${s.lat},${s.lng}`])
       .map(({ k, s }) => `<g class="stay-pin d${(k % 7) + 1}"><path d="M${X(s.lng).toFixed(1)} ${(Y(s.lat) - 9 * zk).toFixed(1)} l${6 * zk} ${5 * zk} v${6 * zk} h${-12 * zk} v${-6 * zk} z"></path></g>`).join('');
     const tx = (x, y, t) => `<text x="${x}" y="${y}" class="apt-t" style="font-size:${9 * zk}px">${t}</text>`;
     return `<svg viewBox="${vb.map((v) => v.toFixed(1)).join(' ')}" role="img" aria-label="${esc(label)}">
@@ -804,12 +807,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const warn = warnings(k, n, tl, ctx);
       const ends = dayEnds(tl);
       const nos = stopNos(tl);
-      const noTag = (no) => (no ? `<b class="ov-no">${no}</b>` : '');
-      const endLi = (x) => `<li class="end"${x.endStay ? ` data-row="${k}-end"` : ''}><time>${hhmm(x.t)}</time><span>${x.cls === 'stay' && x.endStay ? noTag(nos.end) : ''}${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
+      const noTag = (no, stay) => (no ? `<b class="ov-no${stay ? ' stay' : ''}">${no}</b>` : '');
+      const endLi = (x) => `<li class="end"${x.endStay ? ` data-row="${k}-end"` : ''}><time>${hhmm(x.t)}</time><span>${x.cls === 'stay' && x.endStay ? noTag(nos.end, true) : ''}${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
       return `<article class="ov-day d${(k % 7) + 1}" data-day="${k}">
         <header><span class="dot" aria-hidden="true"></span><b>${k + 1}일차</b><span class="lbl">${esc(ctx.days[k].label)}</span>${areaSelect(k, 'data-ovarea')}</header>
         <p class="ov-ends">운전 약 ${Math.round(tl.drive / 10) * 10}분</p>
-        ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r, j) => `<li class="${r.kind}" data-row="${k}-${j}"><time>${hhmm(r.arrive)}</time><span>${noTag(nos.rows[j])}${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
+        ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r, j) => `<li class="${r.kind}" data-row="${k}-${j}"><time>${hhmm(r.arrive)}</time><span>${noTag(nos.rows[j], r.kind === 'checkin')}${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
         ${warn.length ? `<p class="ov-warn">확인할 것 ${warn.length}개</p>` : ''}
         <button type="button" class="ov-edit" data-edit="${k}">이 날 다듬기 →</button>
       </article>`;
@@ -842,7 +845,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const slot = r.kind !== 'sight';
       const idx = day.ids.indexOf(r.p.id);
       const tok = r.kind === 'sight' ? r.p.id : r.kind, si = seq.indexOf(tok), movable = si >= 0;
-      if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal" data-row="${i}-${j}"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="no-tag">${sightNo}</span><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
+      if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal" data-row="${i}-${j}"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="no-tag stay">${sightNo}</span><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
       const tag = slot ? `<span class="meal-tag ${r.kind}">${SLOTS[r.kind]}</span>` : `<span class="no-tag">${sightNo}</span>`;
       const swaps = !slot && swapOpen === r.p.id ? swapOptions(ctx, i, idx) : null;
       return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}
@@ -858,7 +861,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         ${swaps ? `<div class="swap-list"><p class="swap-h">이 자리에 넣을 수 있는 곳</p>${swaps.length ? swaps.map((x) => `<button type="button" data-swapto="${esc(x.p.id)}" data-swapfrom="${esc(r.p.id)}"><b>${esc(x.p.name)}</b><span>${esc(AREA[x.p.id])} · ${x.p.stay}분${x.extra ? ` · 운전 ${x.extra > 0 ? '+' : ''}${x.extra}분` : ''}${x.p.months?.includes(ctx.month) ? ' · 지금이 제철' : ''}</span></button>`).join('') : '<span class="plan-empty">시간이 맞는 다른 곳이 없어요</span>'}${n > 1 ? `<select data-move="${esc(r.p.id)}" aria-label="${esc(r.p.name)} 다른 날로 옮기기"><option value="">다른 날로 옮기기</option>${moveOpts}</select>` : ''}</div>` : ''}
       </li>`;
     }).join('');
-    const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}${x.endStay && nos.end ? ' numbered' : ''}"${x.endStay ? ` data-row="${i}-end"` : ''}><time>${hhmm(x.t)}</time><span>${x.endStay && nos.end ? `<span class="no-tag">${nos.end}</span>` : ''}${esc(x.text)}</span></li>`;
+    const airLi = (x) => `<li class="pl-air${x.cls ? ' ' + x.cls : ''}${x.endStay && nos.end ? ' numbered' : ''}"${x.endStay ? ` data-row="${i}-end"` : ''}><time>${hhmm(x.t)}</time><span>${x.endStay && nos.end ? `<span class="no-tag stay">${nos.end}</span>` : ''}${esc(x.text)}</span></li>`;
     const spare = tl.b.last && tl.rows.length ? tl.b.end - tl.finish : 0;
     const spareLi = !tl.b.last ? '' : `${spare >= 30 ? `<li class="pl-air note"><span>비행기까지 예정보다 약 ${spare >= 60 ? `${Math.floor(spare / 30) / 2}시간` : `${spare}분`} 여유가 있어요. 공항에 일찍 가서 출발장 안 JDC 면세점이나 공항 식당가를 이용해도 좋고, 오른쪽에서 공항 가까운 곳을 더 담아도 돼요.</span></li>` : ''}<li class="pl-air tip"><span>공항이 붐비는 주말·연휴·성수기에는 비행기 2시간 전에 도착하는 걸 추천해요.</span></li>`;
     const endLabel = `${tl.home ? `<li class="pl-move-row"><span class="pl-move">${tl.b.last ? '공항' : '숙소'}까지 차로 약 ${tl.home}분</span></li>` : ''}${air.tail.map(airLi).join('')}${spareLi}`;

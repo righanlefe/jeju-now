@@ -595,3 +595,8 @@ svg.focusing .rt:not(.on), svg.focusing .stay-pin { opacity: .22; }
   .day-map { position: sticky; top: calc(var(--nav-h, 56px) + 8px); z-index: 4; box-shadow: 0 0 0 8px var(--tint); }
   .ov-map { position: sticky; top: calc(var(--nav-h, 56px) + 8px); z-index: 4; box-shadow: 0 6px 12px -10px rgba(0,0,0,.35); }
 }
+/* 숙소 번호 = 집 모양 (지도·일정 목록 같은 모양) */
+.rt .stay-no path { fill: var(--c); stroke: var(--bg); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.rt .stop.hit path { stroke: var(--fg); stroke-width: 2; }
+.ov-no.stay, .no-tag.stay { border-radius: 2px; clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%); padding-top: 4px; height: 19px; min-width: 18px; width: 18px; }
+.ov-no.stay { height: 18px; }
