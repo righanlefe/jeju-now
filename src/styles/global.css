@@ -584,11 +584,11 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .plan-list li.pl-air.numbered { color: var(--fg); }
 /* 일정 줄 ↔ 지도: 올린 날은 맨 위·진하게, 다른 날은 흐리게, 그 줄의 번호는 크게 */
 svg.focusing .rt { transition: opacity .15s; }
-svg.focusing .rt:not(.on), svg.focusing .stay-pin { opacity: .22; }
+svg.focusing .rt:not(.on) { opacity: .22; }
 .rt .stop, .rt .ico { transition: transform .15s; }
-.rt .stop.hit { transform-box: fill-box; transform-origin: center; transform: scale(1.7); }
+.rt .stop.hit, .rt .ico.hit { transform-box: fill-box; transform-origin: center; transform: scale(1.7); }
 .rt .stop.hit circle { stroke: var(--fg); stroke-width: 2; }
-.rt .ico.hit .bg { stroke-width: 3.4; }
+.rt .ico.hit .bg { stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .ov-day li[data-row]:hover, .plan-list li[data-row]:hover { background: color-mix(in srgb, var(--c, var(--fg)) 8%, transparent); }
 /* PC: 일정 줄에 마우스를 올리는 동안 지도가 화면에 남도록 위에 고정 */
 @media (min-width: 860px) and (min-height: 700px) {
