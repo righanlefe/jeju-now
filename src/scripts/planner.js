@@ -647,13 +647,16 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // 지역 이름 (전체 지도에만, 흐리게)
   const AREA_TAGS = [['서북부', 33.372, 126.300], ['서남부', 33.292, 126.215], ['남부', 33.300, 126.500], ['동남부', 33.395, 126.840], ['동북부', 33.478, 126.735], ['제주시', 33.448, 126.475]];
   // 지도 아이콘: 점심·저녁 = 숟가락·젓가락, 카페 = 커피잔 (24칸 상자에 그려 크기만 바꿈)
+  // 비행기 (24×24, 위쪽이 기수)
+  const PLANE = '<path class="pl" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>';
+  const plane = (x, y, size, cls) => `<g class="${cls}"><g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle><g transform="translate(12 12) rotate(45) translate(-12 -12) translate(2.6 2.6) scale(0.78)">${PLANE}</g></g></g>`;
   const ICONS = {
     meal: '<path class="fl" d="M8.6 3.6c1.6 0 2.6 1.6 2.6 3.5S10.2 10.4 8.6 10.4 6 9 6 7.1s1-3.5 2.6-3.5z"/><path class="st" d="M8.6 10.2V20.4M14.6 3.8l.4 16.6M17.8 3.8l-.4 16.6"/>',
     cafe: '<path class="fl" d="M5.4 10.2h11.2v3.4a5.6 5.6 0 0 1-5.6 5.6 5.6 5.6 0 0 1-5.6-5.6z"/><path class="st" d="M16.4 11.6h1.3a2.3 2.3 0 0 1 0 4.6h-1.5M8.6 3.6c-.9 1.1.9 2.2 0 3.4M12.6 3.6c-.9 1.1.9 2.2 0 3.4"/>',
   };
   // 바깥 g는 강조(확대)용, 안쪽 g가 자리·크기 — CSS transform이 위치 transform을 덮지 않게 나눔
   const icon = (x, y, kind, size, key = '') => `<g class="ico"${key ? ` data-row="${key}"` : ''}><g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle>${ICONS[kind === 'cafe' ? 'cafe' : 'meal']}</g></g>`;
-  const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>식사</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span></p>`;
+  const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>식사</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) rotate(45) translate(-12 -12)">${PLANE.replace('class="pl"', 'class="fl"')}</g></svg>공항</span></p>`;
   // 하루 순서 번호: 구경할 곳 · 낮 체크인 (식사·카페는 아이콘, 하루 끝 숙소로 돌아오기는 일정에만)
   function stopNos(tl) {
     let no = 0;
@@ -701,7 +704,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const endPt = (p, at) => {
         if (!p) return '';
         const x = X(p.lng), y = Y(p.lat);
-        if (p === AIRPORT) return `<g class="stop pt apt-pt" data-row="${k}-${at}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad * 0.75).toFixed(2)}"></circle></g>`;
+        if (p === AIRPORT) return plane(x, y, rad * 2.2, 'stop pt apt-pt').replace('<g class="stop pt apt-pt">', `<g class="stop pt apt-pt" data-row="${k}-${at}">`);
         return `<g class="stop pt stay-no" data-row="${k}-${at}"><path d="M${x.toFixed(1)} ${(y - hr * 1.05).toFixed(1)} L${(x + hr).toFixed(1)} ${(y - hr * 0.15).toFixed(1)} V${(y + hr * 0.9).toFixed(1)} H${(x - hr).toFixed(1)} V${(y - hr * 0.15).toFixed(1)} Z"></path></g>`;
       };
       return `<g class="rt d${(k % 7) + 1}" data-day="${k}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
@@ -717,7 +720,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       ${TOWNS.map(([t, la, ln]) => `<text x="${X(ln).toFixed(1)}" y="${Y(la).toFixed(1)}" class="town-t" style="font-size:${6.5 * zk}px">${t}</text>`).join('')}
       <circle cx="${X(126.533)}" cy="${Y(33.362)}" r="${2.5 * zk}" class="halla"></circle>${tx(X(126.533) + 5 * zk, Y(33.362) + 3 * zk, '한라산')}
       ${routes}
-      <circle cx="${X(AIRPORT.lng)}" cy="${Y(AIRPORT.lat)}" r="${3.5 * zk}" class="apt"></circle>${tx(X(AIRPORT.lng) - 8 * zk, Y(AIRPORT.lat) - 7 * zk, '공항')}
+      ${plane(X(AIRPORT.lng), Y(AIRPORT.lat), 10 * zk, 'apt')}${tx(X(AIRPORT.lng) - 8 * zk, Y(AIRPORT.lat) - 7.5 * zk, '공항')}
     </svg>${LEGEND}`;
   }
 

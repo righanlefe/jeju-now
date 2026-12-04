@@ -438,7 +438,6 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .day-map { background: var(--bg); margin-bottom: 14px; }
 .isl-edge { fill: var(--bg); stroke: var(--sub); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .day-map .isl-edge { fill: var(--tint); }
-.apt { fill: var(--fg); }
 .halla { fill: var(--sub); }
 .apt-t { font-size: 9px; fill: var(--sub); }
 .rt polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
@@ -603,4 +602,9 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 /* 하루 시작·끝 지점(공항·숙소): 일정의 그 줄에 마우스를 올렸을 때만 */
 .rt .pt { opacity: 0; pointer-events: none; }
 .rt .pt.hit { opacity: 1; }
-.rt .stop.apt-pt.hit circle { fill: var(--fg); stroke: var(--c); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.apt .bg { fill: var(--bg); stroke: var(--fg); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.apt .pl { fill: var(--fg); }
+.rt .stop.apt-pt .bg { fill: var(--bg); stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.rt .stop.apt-pt .pl { fill: var(--c); }
+/* 숙소 집은 원래 크고 각져서 덜 키움 */
+.rt .stop.stay-no.hit { transform: scale(1.3); }
