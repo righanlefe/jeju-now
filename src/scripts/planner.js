@@ -653,6 +653,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   };
   const icon = (x, y, kind, size) => `<g class="ico" transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle>${ICONS[kind === 'cafe' ? 'cafe' : 'meal']}</g>`;
   const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>식사</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span></p>`;
+  // 이동 방향: 구간 가운데에 작은 화살표 (짧은 구간은 생략)
+  const arrows = (pts, size) => pts.slice(1).map((q, k) => {
+    const p = pts[k], x1 = X(p.lng), y1 = Y(p.lat), x2 = X(q.lng), y2 = Y(q.lat), len = Math.hypot(x2 - x1, y2 - y1);
+    if (len < size * 5) return '';
+    const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    return `<path class="arw" d="M${size} 0 L${-size} ${size * 0.8} L${-size * 0.4} 0 L${-size} ${-size * 0.8} Z" transform="translate(${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)}) rotate(${a.toFixed(0)})"></path>`;
+  }).join('');
   function mapSvg(dayList, ctx, label) {
     const n = ctx.days.length;
     let vb = [0, 0, 360, 172], zk = 1;
@@ -675,9 +682,11 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       if (!tl.rows.length) return '';
       const pts = [tl.b.from, ...tl.rows.map((r) => r.p), tl.b.to].filter(Boolean);
       const stops = tl.rows.filter((r) => r.kind === 'sight');
+      const multi = dayList.length > 1;
       return `<g class="rt d${(k % 7) + 1}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
-        ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(dayList.length > 1 ? 4 : 7) * zk}"></circle>${dayList.length > 1 ? '' : `<text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + 3 * zk).toFixed(1)}" class="no" style="font-size:${8.5 * zk}px">${j + 1}</text>`}`).join('')}
-        ${tl.rows.filter((r) => r.kind !== 'sight' && r.kind !== 'checkin').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}</g>`;
+        ${tl.rows.filter((r) => r.kind !== 'sight' && r.kind !== 'checkin').map((r) => icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk)).join('')}
+        ${arrows(pts, (multi ? 3 : 4.5) * zk)}
+        ${stops.map((r, j) => `<circle cx="${X(r.p.lng).toFixed(1)}" cy="${Y(r.p.lat).toFixed(1)}" r="${(multi ? 5 : 7) * zk}"></circle><text x="${X(r.p.lng).toFixed(1)}" y="${(Y(r.p.lat) + (multi ? 2.2 : 3) * zk).toFixed(1)}" class="no" style="font-size:${(multi ? 6.4 : 8.5) * zk}px">${j + 1}</text>`).join('')}</g>`;
     }).join('');
     // 숙소: 처음 드는 날의 색 (하루 지도에서는 그날 나서는 숙소·드는 숙소만)
     const nights = state.stays.slice(0, Math.max(0, n - 1)).map((key, k) => ({ k, s: STAYS.find((x) => x.key === key && x.lat) })).filter((x) => x.s && !(x.k > 0 && sameStay(x.k, x.k - 1)));

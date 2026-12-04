@@ -577,3 +577,4 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 /* 마지막 날 공항 안내 */
 .plan-list li.pl-air.note span { line-height: 1.55; }
 .plan-list li.pl-air.tip span { grid-column: 1 / -1; font-weight: 500; font-size: .75rem; }
+.rt .arw { fill: var(--c); stroke: none; }
