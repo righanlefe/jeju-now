@@ -1,0 +1,42 @@
+{
+  "id": "e-meal-woljeong",
+  "name": "월정·김녕 식당가",
+  "active": true,
+  "region": "동부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.556,
+  "lng": 126.78,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "해변 앞 해산물·고기국수 집이 모여 있어요.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 900,
+  "good_for": [],
+  "walk": "easy"
+}

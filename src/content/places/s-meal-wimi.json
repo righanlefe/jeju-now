@@ -1,0 +1,42 @@
+{
+  "id": "s-meal-wimi",
+  "name": "위미·남원 식당가",
+  "active": true,
+  "region": "서귀포시",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.275,
+  "lng": 126.665,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "남원 바닷가 쪽 보말·갈치·고기국수 집.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 901,
+  "good_for": [],
+  "walk": "easy"
+}

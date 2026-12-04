@@ -3,14 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import { data } from '../lib/data.js';
 const jejugo = data.site.links.jejugo;
 ---
-<Layout title="내 여행 · 지금제주" description="여행 날짜와 컨셉을 고르면 그때 제주에서 볼 곳·먹을 곳을 골라 하루 5곳 일정을 만들어 드려요." page="trip">
+<Layout title="내 여행 · 지금제주" description="여행 날짜·숙소·동행을 고르면 그때 제주에서 볼 곳·먹을 곳으로 날짜별 동선을 짜 드려요." page="trip">
   <main>
     <div id="planner">
     <!-- 1. 날짜·비행기·숙소 -->
     <section class="trip wrap" aria-labelledby="h-trip">
       <div class="trip-head">
         <h1 id="h-trip">내 여행</h1>
-        <p>날짜 → 날짜별 컨셉 → 일정 만들기 순서로, 하루 5곳 일정을 만들어 드려요.</p>
+        <p>날짜와 묵는 곳, 누구와 어떤 속도로 다닐지만 고르면 날짜별 지역과 동선을 짜 드려요. 만든 뒤에 한 곳씩 바꿀 수 있어요.</p>
       </div>
       <div class="head step-head"><span class="stepno">1</span><h2>언제 가세요?</h2></div>
       <div class="trip-in">
@@ -23,12 +23,86 @@ const jejugo = data.site.links.jejugo;
         <div class="ts-top"><b id="tsRange"></b><span id="tsD"></span><button type="button" id="tripClear">날짜 지우기</button></div>
       </div>
       <div class="pl-opts">
-        <label for="nDays" id="nDaysWrap">여행 기간<select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option></select></label>
+        <label for="nDays" id="nDaysWrap">여행 기간<select id="nDays"><option value="1">당일</option><option value="2">1박 2일</option><option value="3">2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option><option value="6">5박 6일</option><option value="7">6박 7일</option></select></label>
         <label for="arrive">첫날 제주 도착<select id="arrive"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
         <label for="depart">마지막 날 제주 출발<select id="depart"><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00" selected>19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option></select></label>
-        <label for="stay">숙소 근처<select id="stay"></select></label>
+      </div>
+      <div class="stays" id="stays"></div>
+    </section>
+
+
+    <!-- 2. 누구와·속도·컨셉 → 만들기 -->
+    <section class="sec wrap" aria-labelledby="h-concept">
+      <div class="head step-head"><span class="stepno">2</span><h2 id="h-concept">누구와, 어떻게 다닐까요?</h2></div>
+      <p class="step">누구와 가세요?</p>
+      <div class="chips who" id="who"></div>
+      <p class="step">하루 속도</p>
+      <div class="chips pace" id="pace"></div>
+      <p class="step">날마다 원하는 것 <span class="opt-l">(선택)</span></p>
+      <div class="day-concepts" id="dayConcepts"></div>
+      <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 소식이 있어요 · 실내 위주로</label>
+      <label class="indoor" for="cafeAfter"><input type="checkbox" id="cafeAfter" checked> 점심 뒤 근처 카페 넣기</label>
+      <div class="plan-all">
+        <button type="button" class="btn orange" id="planAllBtn">이 조건으로 일정 만들기</button>
       </div>
     </section>
+
+    <!-- 3. 전체 일정 -->
+    <section class="sec wrap" aria-labelledby="h-ov" id="ovSec">
+      <div class="head step-head"><span class="stepno">3</span><h2 id="h-ov">추천 일정</h2><span class="aside" id="ovAside"></span></div>
+      <p class="plan-empty ov-empty" id="ovEmpty">위에서 조건을 고르고 <b>일정 만들기</b>를 누르면, 날짜별 지역과 동선이 여기에 나와요.</p>
+      <div id="ovBody" hidden>
+        <div class="ov-map" id="ovMap"></div>
+        <div class="ov-tools">
+          <button type="button" class="btn ghost" id="rerollBtn">다른 추천 보기</button>
+          <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
+        </div>
+        <div class="ov-days" id="ovDays"></div>
+        <p class="fee-total" id="feeTotal" hidden></p>
+        <div class="sum-actions" id="summaryActions">
+          <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
+          <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
+          <div class="sum-sub">
+            <button type="button" class="btn ghost" id="copyBtn">일정 복사</button>
+            <button type="button" class="btn ghost" id="shareBtn">공유 링크 복사</button>
+          </div>
+          <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
+          <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 하루씩 다듬기 -->
+    <section class="sec wrap pl" aria-labelledby="h-plan" id="editSec" hidden>
+      <div class="head step-head"><span class="stepno">4</span><h2 id="h-plan">하루씩 다듬기</h2></div>
+      <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
+      <div class="day-area" id="dayArea"></div>
+      <div class="pl-grid">
+        <div class="pl-day">
+          <div class="day-map" id="dayMap"></div>
+          <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
+          <div id="dayPlan"></div>
+          <div class="warn" id="dayWarn" hidden></div>
+          <div class="slots" id="slots" aria-label="점심·식후 카페·저녁"></div>
+          <div class="pl-tools">
+            <button type="button" id="fillBtn">빈자리 자동으로 채우기</button>
+            <button type="button" id="sortBtn">가장 짧은 순서로</button>
+            <button type="button" id="clearBtn">비우기</button>
+          </div>
+          <p class="small">이동 시간은 거리로 어림한 값이에요. 영업시간은 확인 중인 정보라 가기 전에 한 번 더 확인하세요.</p>
+        </div>
+        <div class="pl-recs">
+          <div class="pl-day-head"><b id="recTitle">더 담을 곳</b><span id="recCount"></span></div>
+          <ul class="recs" id="recs"></ul>
+          <button type="button" class="more" id="more" hidden></button>
+        </div>
+      </div>
+      <button type="button" class="back-ov" id="backOv">↑ 전체 일정으로</button>
+    </section>
+    <div class="plan-bar" id="planBar" hidden>
+      <div class="plan-bar-in"><span id="planBarText"></span><button type="button" id="planBarBtn">전체 일정</button></div>
+    </div>
+    </div>
 
     <!-- 그달 제주 (날짜를 넣으면 한 줄로 접힘) -->
         <section class="sec cal wrap" aria-labelledby="h-cal">
@@ -44,76 +118,6 @@ const jejugo = data.site.links.jejugo;
           <div class="rail" id="railTrip"></div>
         </div>
       </section>
-
-    <!-- 2. 날짜별 컨셉 → 만들기 -->
-    <section class="sec wrap" aria-labelledby="h-concept">
-      <div class="head step-head"><span class="stepno">2</span><h2 id="h-concept">어떤 여행을 원하세요?</h2><span class="aside">날마다 다르게 골라도 돼요</span></div>
-      <div class="day-concepts" id="dayConcepts"></div>
-      <div class="plan-all">
-        <button type="button" class="btn orange" id="planAllBtn">이 컨셉으로 일정 만들기</button>
-        <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
-        <label class="indoor" for="cafeAfter"><input type="checkbox" id="cafeAfter" checked> 점심 먹은 곳 근처에 카페가 많으면 식후 카페 넣기</label>
-        <p class="small">날마다 컨셉에 맞는 지역을 골라 하루 5곳과 점심(카페가 모인 곳이면 식후 카페까지)을 채워요. 먹거리를 고른 날은 저녁도 넣어요.</p>
-      </div>
-    </section>
-
-    <!-- 3. 만든 일정의 지역 (지도) -->
-    <section class="sec wrap" aria-labelledby="h-region" id="regionSec">
-      <div class="head step-head"><span class="stepno">3</span><h2 id="h-region">날짜별 지역</h2><span class="aside" id="regionAside"></span></div>
-      <p class="lead-s" id="regionLead">제주는 동서로 차로 1시간 반이 넘어서, 하루에 한 지역씩 돌게 짜요. 지역을 바꾸면 그날 일정을 다시 채워요.</p>
-      <div class="region-step">
-        <div class="region-map" id="regionMap"></div>
-        <ul class="region-legend" id="regionLegend"></ul>
-      </div>
-      <div class="region-rows" id="regionRows"></div>
-    </section>
-
-    <section class="sec wrap pl" aria-labelledby="h-plan">
-        <div class="head step-head"><span class="stepno">4</span><h2 id="h-plan">하루씩 다듬기</h2></div>
-        <div class="day-tabs" role="tablist" aria-label="날짜" id="dayTabs"></div>
-        <p class="step">이 날 지역 (바꾸면 추천 목록이 바뀌어요)</p>
-        <div class="chips sm" id="regions"></div>
-        <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 오는 날 · 실내 장소만 보기</label>
-        <div class="pl-grid">
-          <div class="pl-day">
-            <div class="pl-day-head"><b>이 날 일정</b><span id="dayCount"></span></div>
-            <div id="dayPlan"></div>
-            <div class="warn" id="dayWarn" hidden></div>
-            <div class="slots" id="slots" aria-label="점심·식후 카페·저녁"></div>
-            <div class="pl-tools">
-              <button type="button" id="fillBtn">자동으로 채우기</button>
-              <button type="button" id="sortBtn">동선대로 정렬</button>
-              <button type="button" id="clearBtn">비우기</button>
-            </div>
-            <p class="small">첫날은 도착 1시간 뒤, 다른 날은 09:30 출발. 이동 시간은 거리로 어림한 값이에요.</p>
-          </div>
-          <div class="pl-recs">
-            <div class="pl-day-head"><b id="recTitle">구경할 곳</b><span id="recCount"></span></div>
-            <ul class="recs" id="recs"></ul>
-            <button type="button" class="more" id="more" hidden></button>
-          </div>
-        </div>
-      </section>
-
-    <section class="sec wrap" aria-labelledby="h-sum">
-        <div class="head step-head"><span class="stepno">5</span><h2 id="h-sum">완성된 일정</h2></div>
-        <div class="summary" id="summary"></div>
-        <p class="fee-total" id="feeTotal" hidden></p>
-        <div class="sum-actions" id="summaryActions" hidden>
-          <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
-          <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
-          <div class="sum-sub">
-            <button type="button" class="btn ghost" id="copyBtn">일정 복사</button>
-            <button type="button" class="btn ghost" id="shareBtn">공유 링크 복사</button>
-          </div>
-          <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
-          <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
-        </div>
-      </section>
-      <div class="plan-bar" id="planBar" hidden>
-        <div class="plan-bar-in"><span id="planBarText"></span><button type="button" id="planBarBtn">일정 보기</button></div>
-      </div>
-    </div>
 
     <!-- 6. 준비 체크리스트 -->
     <section class="sec prep wrap" aria-labelledby="h-prep">

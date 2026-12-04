@@ -39,5 +39,10 @@
   "image": "/img/fest-yuchae.webp",
   "image_alt": "노란 유채꽃 들판",
   "checked": "",
-  "order": 42
+  "order": 42,
+  "good_for": [
+    "연인",
+    "부모님"
+  ],
+  "walk": "easy"
 }

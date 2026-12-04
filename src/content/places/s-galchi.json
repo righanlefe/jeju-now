@@ -41,5 +41,7 @@
   "image": "/img/food-galchi.webp",
   "image_alt": "갈치조림",
   "checked": "",
-  "order": 96
+  "order": 96,
+  "good_for": [],
+  "walk": "easy"
 }

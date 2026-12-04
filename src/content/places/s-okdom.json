@@ -43,5 +43,7 @@
   "image": "/img/food-okdom.webp",
   "image_alt": "노릇하게 구운 옥돔",
   "checked": "",
-  "order": 94
+  "order": 94,
+  "good_for": [],
+  "walk": "easy"
 }

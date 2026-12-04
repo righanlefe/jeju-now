@@ -39,5 +39,9 @@
   "image": "/img/fest-suguk.webp",
   "image_alt": "푸른 수국",
   "checked": "",
-  "order": 39
+  "order": 39,
+  "good_for": [
+    "연인"
+  ],
+  "walk": "easy"
 }

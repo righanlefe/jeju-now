@@ -13,10 +13,12 @@
   "lng": 126.5212,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
-    "closed_days": [],
+    "open": "10:00",
+    "close": "19:00",
+    "last_entry": "18:30",
+    "closed_days": [
+      "월"
+    ],
     "note": "휴관일 확인 필요"
   },
   "fee": {
@@ -36,5 +38,9 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 17
+  "order": 17,
+  "good_for": [
+    "연인"
+  ],
+  "walk": "easy"
 }

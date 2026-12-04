@@ -41,5 +41,7 @@
   "image": "/img/food-jari.webp",
   "image_alt": "자리물회",
   "checked": "",
-  "order": 95
+  "order": 95,
+  "good_for": [],
+  "walk": "easy"
 }

@@ -41,5 +41,7 @@
   "image": "/img/spot-port.webp",
   "image_alt": "모슬포항의 어선들",
   "checked": "",
-  "order": 66
+  "order": 66,
+  "good_for": [],
+  "walk": "easy"
 }

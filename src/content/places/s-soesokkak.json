@@ -18,7 +18,7 @@
     "close": "",
     "last_entry": "",
     "closed_days": [],
-    "note": ""
+    "note": "카약·뗏목은 09:00~17:30"
   },
   "fee": {
     "free": false,
@@ -37,5 +37,10 @@
   "image": "/img/spot-sso.webp",
   "image_alt": "쇠소깍의 푸른 물",
   "checked": "",
-  "order": 80
+  "order": 80,
+  "good_for": [
+    "아이",
+    "연인"
+  ],
+  "walk": "easy"
 }

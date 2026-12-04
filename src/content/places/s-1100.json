@@ -36,5 +36,10 @@
   "image": "/img/spot-1100.webp",
   "image_alt": "서리 내린 1100고지 습지",
   "checked": "",
-  "order": 93
+  "order": 93,
+  "good_for": [
+    "부모님",
+    "아이"
+  ],
+  "walk": "easy"
 }

@@ -13,8 +13,8 @@
   "lng": 126.857,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
+    "open": "08:00",
+    "close": "15:00",
     "last_entry": "",
     "closed_days": [],
     "note": ""
@@ -39,5 +39,7 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 23
+  "order": 23,
+  "good_for": [],
+  "walk": "easy"
 }

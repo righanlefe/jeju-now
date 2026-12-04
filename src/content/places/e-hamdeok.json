@@ -37,5 +37,11 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 18
+  "order": 18,
+  "good_for": [
+    "아이",
+    "연인",
+    "부모님"
+  ],
+  "walk": "easy"
 }

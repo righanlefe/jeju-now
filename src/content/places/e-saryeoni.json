@@ -24,7 +24,7 @@
     "close": "",
     "last_entry": "",
     "closed_days": [],
-    "note": ""
+    "note": "해 지기 전에 나오세요"
   },
   "fee": {
     "free": true,
@@ -43,5 +43,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 33
+  "order": 33,
+  "good_for": [
+    "부모님",
+    "연인"
+  ],
+  "walk": "normal"
 }

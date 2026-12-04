@@ -43,5 +43,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 86
+  "order": 86,
+  "good_for": [
+    "아이",
+    "연인"
+  ],
+  "walk": "normal"
 }

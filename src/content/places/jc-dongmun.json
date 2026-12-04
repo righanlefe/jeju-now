@@ -13,11 +13,11 @@
   "lng": 126.5268,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
+    "open": "08:00",
+    "close": "21:00",
     "last_entry": "",
     "closed_days": [],
-    "note": ""
+    "note": "야시장 18:00~24:00"
   },
   "fee": {
     "free": false,
@@ -36,5 +36,7 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 2
+  "order": 2,
+  "good_for": [],
+  "walk": "easy"
 }

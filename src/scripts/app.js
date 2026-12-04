@@ -1,6 +1,6 @@
 // 날짜에 따라 바뀌는 부분(축제 D-day, 계절, 내 여행)은 방문자 브라우저에서 계산한다.
 // 콘텐츠는 src/data/*.json → Layout이 #site-data 로 넣어 준다.
-import { createPlanner, STAYS } from './planner.js';
+import { createPlanner } from './planner.js';
 
 const DATA = JSON.parse(document.getElementById('site-data').textContent);
 const BASE = document.body.dataset.base || '';
@@ -186,7 +186,6 @@ if (document.body.dataset.page === 'trip') {
   }
 
   // 일정 만들기
-  $('stay').innerHTML = STAYS.map((x) => `<option value="${x.key}">${esc(x.name)}</option>`).join('');
   const planner = createPlanner({
     places: DATA.places,
     store,
@@ -194,15 +193,14 @@ if (document.body.dataset.page === 'trip') {
     asset,
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
-      root: $('planner'), dayConcepts: $('dayConcepts'), regionAside: $('regionAside'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'),
-      arrive: $('arrive'), depart: $('depart'), stay: $('stay'), indoor: $('indoorOnly'), cafeAfter: $('cafeAfter'),
-      regionMap: $('regionMap'), regionLegend: $('regionLegend'), regionRows: $('regionRows'), slots: $('slots'), planAllBtn: $('planAllBtn'), undo: $('undoBtn'),
-      bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'), summaryTitle: $('h-sum'),
-      dayTabs: $('dayTabs'), regions: $('regions'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
-      fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
+      root: $('planner'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'), arrive: $('arrive'), depart: $('depart'), stays: $('stays'),
+      who: $('who'), pace: $('pace'), dayConcepts: $('dayConcepts'), indoor: $('indoorOnly'), cafeAfter: $('cafeAfter'), planAllBtn: $('planAllBtn'),
+      ovSec: $('ovSec'), ovEmpty: $('ovEmpty'), ovBody: $('ovBody'), ovMap: $('ovMap'), ovDays: $('ovDays'), ovAside: $('ovAside'), reroll: $('rerollBtn'), undo: $('undoBtn'),
+      feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
+      editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
+      slots: $('slots'), fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'),
-      summary: $('summary'), feeTotal: $('feeTotal'), summaryActions: $('summaryActions'),
-      copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
+      bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'),
     },
     getContext() {
       if (trip) {
@@ -218,6 +216,9 @@ if (document.body.dataset.page === 'trip') {
     if (r?.start && day(r.end || r.start) >= TODAY) { tS.value = r.start; tE.value = r.end || ''; store.set('jeju-trip', { s: r.start, e: r.end }); }
     history.replaceState(null, '', location.pathname);
   }
+
+  $('backOv').addEventListener('click', () => $('ovSec').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  if (new URLSearchParams(location.search).has('debug')) window.__planner = planner;
 
   // 준비 체크리스트
   const checked = new Set(store.get('jeju-checks') || []);

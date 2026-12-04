@@ -41,5 +41,9 @@
   "image": "/img/spot-oreum.webp",
   "image_alt": "억새가 덮인 새별오름",
   "checked": "",
-  "order": 58
+  "order": 58,
+  "good_for": [
+    "연인"
+  ],
+  "walk": "hard"
 }

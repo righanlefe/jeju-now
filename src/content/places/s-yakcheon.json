@@ -36,5 +36,9 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 89
+  "order": 89,
+  "good_for": [
+    "부모님"
+  ],
+  "walk": "easy"
 }

@@ -13,11 +13,11 @@
   "lng": 126.669,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "08:30",
+    "close": "17:30",
+    "last_entry": "16:00",
     "closed_days": [],
-    "note": ""
+    "note": "마지막 기차 시각은 계절마다 달라요"
   },
   "fee": {
     "free": false,
@@ -36,5 +36,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 34
+  "order": 34,
+  "good_for": [
+    "아이",
+    "부모님"
+  ],
+  "walk": "easy"
 }

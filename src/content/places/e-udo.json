@@ -14,11 +14,11 @@
   "lng": 126.954,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "08:00",
+    "close": "17:30",
+    "last_entry": "13:00",
     "closed_days": [],
-    "note": ""
+    "note": "마지막 배 시각은 계절마다 달라요"
   },
   "fee": {
     "free": false,
@@ -37,5 +37,10 @@
   "image": "/img/fest-sora.webp",
   "image_alt": "푸른 바다에 둘러싸인 우도",
   "checked": "",
-  "order": 38
+  "order": 38,
+  "good_for": [
+    "연인",
+    "아이"
+  ],
+  "walk": "normal"
 }

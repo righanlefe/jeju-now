@@ -14,11 +14,11 @@
   "lng": 126.495,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "06:00",
+    "close": "17:00",
+    "last_entry": "12:00",
     "closed_days": [],
-    "note": ""
+    "note": "입산 통제 시각이 계절마다 달라요 (겨울 12시쯤)"
   },
   "fee": {
     "free": false,
@@ -37,5 +37,7 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 92
+  "order": 92,
+  "good_for": [],
+  "walk": "hard"
 }

@@ -245,7 +245,7 @@ collections:
       - { name: id, label: "고유 이름 (영문 소문자·숫자·-, 한 번 정하면 바꾸지 마세요)", hint: "예: e-udo, s-cheonjiyeon. 공유 링크와 파일 이름에 쓰여요.", pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·-만 쓸 수 있어요'] }
       - { name: active, label: 보이기, widget: boolean, default: true, hint: "끄면 추천에서 빠져요 (폐업·공사 중일 때)" }
       - { name: region, label: 지역, widget: select, options: [제주시내, 동부, 서부, 서귀포시] }
-      - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (식후 카페 칸), value: cafe }], default: sight }
+      - { name: kind, label: 종류, widget: select, options: [{ label: 구경할 곳 (하루 3~5곳 안에 들어감), value: sight }, { label: 식사 지역 (점심·저녁 칸), value: meal }, { label: 카페 (식후 카페 칸), value: cafe }], default: sight }
       - { name: concepts, label: "구분 (컨셉)", widget: select, multiple: true, options: [꽃·풍경, 액티비티, 먹거리], hint: "여행자가 고른 그날 컨셉과 맞는 곳을 먼저 추천해요" }
       - { name: text, label: 한 줄 소개, hint: "추천 카드에 보여요. 40자 안팎" }
       - { name: image, label: 사진 (정사각형), widget: image, required: false }
@@ -278,6 +278,8 @@ collections:
       - { name: months, label: 좋은 달 (비우면 일 년 내내), widget: select, multiple: true, required: false, options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], hint: "고르면 그 달 여행에만 추천하고 '지금이 제철'로 표시해요" }
       - { name: reserve, label: 예약 필요, widget: boolean, default: false, hint: "켜면 준비 체크리스트에 '체험·입장 예약'이 생겨요" }
       - { name: indoor, label: "실내 (비 오는 날 추천)", widget: boolean, default: false }
+      - { name: good_for, label: "특히 잘 맞는 동행", widget: select, multiple: true, required: false, options: [아이, 부모님, 연인], hint: "여행자가 고른 '누구와'에 맞으면 먼저 추천해요 (친구·혼자는 따로 없음)" }
+      - { name: walk, label: 걷기 강도, widget: select, default: easy, options: [{ label: "쉬움 (평지·짧은 산책)", value: easy }, { label: "보통 (언덕·계단 조금)", value: normal }, { label: "힘듦 (오름·등산)", value: hard }], hint: "아이·부모님과 가는 일정에서는 '힘듦'을 빼요" }
       - { name: ferry, label: "배를 타는 곳 (오전 권장, 배 시간 확인)", widget: boolean, default: false }
       - { name: market_days, label: "오일장 끝자리 날짜 (예: 2, 7)", widget: select, multiple: true, required: false, options: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
       - { name: note, label: "주의 (예: 물때·파도로 자주 통제)", required: false }

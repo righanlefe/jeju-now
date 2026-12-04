@@ -41,5 +41,9 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 54
+  "order": 54,
+  "good_for": [
+    "아이"
+  ],
+  "walk": "easy"
 }

@@ -36,5 +36,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 45
+  "order": 45,
+  "good_for": [
+    "아이",
+    "부모님"
+  ],
+  "walk": "easy"
 }

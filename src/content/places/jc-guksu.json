@@ -36,5 +36,7 @@
   "image": "/img/food-guksu.webp",
   "image_alt": "수육을 얹은 고기국수",
   "checked": "",
-  "order": 3
+  "order": 3,
+  "good_for": [],
+  "walk": "easy"
 }

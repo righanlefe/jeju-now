@@ -1,0 +1,42 @@
+{
+  "id": "w-meal-sagye",
+  "name": "사계·산방산 식당가",
+  "active": true,
+  "region": "서부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.232,
+  "lng": 126.315,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "산방산 아래 흑돼지·해물라면·보말 집.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "order": 902,
+  "good_for": [],
+  "walk": "easy"
+}

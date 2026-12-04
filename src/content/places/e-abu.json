@@ -40,5 +40,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 31
+  "order": 31,
+  "good_for": [
+    "연인",
+    "부모님"
+  ],
+  "walk": "normal"
 }

@@ -16,11 +16,11 @@
   "lng": 126.273,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "09:00",
+    "close": "17:00",
+    "last_entry": "13:00",
     "closed_days": [],
-    "note": ""
+    "note": "운진항 배 시각 확인"
   },
   "fee": {
     "free": false,
@@ -39,5 +39,10 @@
   "image": "/img/fest-barley.webp",
   "image_alt": "초록 청보리밭",
   "checked": "",
-  "order": 67
+  "order": 67,
+  "good_for": [
+    "연인",
+    "부모님"
+  ],
+  "walk": "easy"
 }

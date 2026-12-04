@@ -13,11 +13,11 @@
   "lng": 126.314,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "09:00",
+    "close": "18:00",
+    "last_entry": "16:30",
     "closed_days": [],
-    "note": ""
+    "note": "용머리해안 입장 기준"
   },
   "fee": {
     "free": false,
@@ -36,5 +36,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 64
+  "order": 64,
+  "good_for": [
+    "부모님",
+    "연인"
+  ],
+  "walk": "normal"
 }

@@ -36,5 +36,9 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 22
+  "order": 22,
+  "good_for": [
+    "연인"
+  ],
+  "walk": "easy"
 }

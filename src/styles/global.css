@@ -17,6 +17,7 @@
 :root[data-theme="dark"] { --bg: #111214; --fg: #f2f2f3; --sub: #9a9ca3; --rule: #26282c; --tint: #1b1c1f; --accent-ink: #ff9a4d; color-scheme: dark; }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
 img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--tint); }
 a { color: inherit; text-decoration: none; }
@@ -368,28 +369,6 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .pl-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .pl-opts label#nDaysWrap[hidden] { display: none; }
 .lead-s { color: var(--sub); font-size: .9375rem; margin: -6px 0 16px; }
-.region-step { display: grid; gap: 16px; align-items: center; }
-.region-map svg { width: 100%; height: auto; display: block; }
-.region-map .zone rect { fill: var(--tint); stroke: var(--bg); stroke-width: 3; }
-.region-map .zone.on rect { fill: var(--accent); fill-opacity: .28; }
-.region-map .zn { font-size: 13px; font-weight: 700; fill: var(--fg); text-anchor: middle; }
-.region-map .zd { font-size: 11px; font-weight: 600; fill: var(--accent-ink); text-anchor: middle; }
-.region-map .zone:not(.on) .zd { fill: var(--sub); }
-.region-map .isl-edge { fill: none; stroke: var(--sub); stroke-width: 1; }
-.region-map .apt { fill: var(--fg); }
-.region-map .halla { fill: var(--sub); }
-.region-map .apt-t { font-size: 10px; fill: var(--sub); }
-.region-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.region-legend li { display: grid; gap: 1px; padding-left: 10px; border-left: 2px solid var(--rule); }
-.region-legend b { font-size: .9375rem; }
-.region-legend span { font-size: .8125rem; color: var(--sub); }
-.region-legend .cafe-line { color: var(--accent-ink); font-weight: 600; }
-.region-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 18px; }
-.rr { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; font-size: .875rem; color: var(--sub); }
-.rr b { color: var(--fg); }
-.rr select { font: inherit; font-size: .9375rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 0; border-radius: 6px; padding: 9px; }
-.plan-all .indoor { grid-column: 1 / -1; margin-top: 4px; font-weight: 500; font-size: .875rem; }
-
 .slots { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .slot-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
 .slot-head b { font-size: .875rem; }
@@ -405,7 +384,6 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .rec-meta u { text-decoration: none; color: var(--accent-ink); font-weight: 600; }
 
 @media (min-width: 860px) {
-  .region-step { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
 }
 
 /* ── 단계 표시 · 날짜별 컨셉 ── */
@@ -434,3 +412,90 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 
 .f-pic { position: relative; }
 .f-pic .credit { position: absolute; right: 8px; bottom: 8px; font-size: .6875rem; color: #fff; background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 4px; }
+
+/* ── 내 여행 v2: 박마다 숙소 · 누구와 · 속도 · 전체 일정 · 바꾸기 ── */
+:root { --d1: #ff7a1a; --d2: #2f6fde; --d3: #1f9d6a; --d4: #8a4fd8; --d5: #d9434f; --d6: #1593a8; --d7: #a26b2a; }
+.stays { margin-top: 18px; display: grid; gap: 10px; }
+.stays-h { font-size: .8125rem; font-weight: 600; color: var(--sub); display: grid; gap: 2px; }
+.stays-h span { font-weight: 400; }
+.stays-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.stays-list label { display: grid; gap: 6px; font-size: .8125rem; color: var(--sub); font-weight: 600; }
+.stays-list select, .day-area select, .ov-day select { font: inherit; font-size: .9375rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 1px solid transparent; border-radius: 8px; padding: 10px; width: 100%; min-width: 0; }
+.chips.who { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chips.pace { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chips.who .chip { text-align: center; }
+.opt-l { font-weight: 400; }
+#h-concept ~ .indoor { margin-top: 14px; }
+.plan-all { grid-template-columns: 1fr; }
+.btn.pulse { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+.ov-empty { padding: 18px; border-radius: 8px; background: var(--tint); }
+.ov-map svg, .day-map svg { width: 100%; height: auto; display: block; }
+.ov-map, .day-map { border-radius: 8px; background: var(--tint); padding: 6px; }
+.day-map { background: var(--bg); margin-bottom: 14px; }
+.isl-edge { fill: var(--bg); stroke: var(--sub); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.day-map .isl-edge { fill: var(--tint); }
+.apt { fill: var(--fg); }
+.halla { fill: var(--sub); }
+.apt-t { font-size: 9px; fill: var(--sub); }
+.rt polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.rt circle { stroke: var(--bg); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.rt .meal { fill: var(--bg); stroke-width: 1.4; }
+.rt .no { font-size: 8px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.stay-pin path { fill: var(--fg); }
+.d1 { --c: var(--d1); } .d2 { --c: var(--d2); } .d3 { --c: var(--d3); } .d4 { --c: var(--d4); } .d5 { --c: var(--d5); } .d6 { --c: var(--d6); } .d7 { --c: var(--d7); }
+.rt polyline { stroke: var(--c); } .rt circle { fill: var(--c); } .rt .meal { stroke: var(--c); }
+.ov-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 18px; }
+.ov-tools:has(#undoBtn[hidden]) { grid-template-columns: 1fr; }
+.ov-days { display: grid; gap: 14px; }
+.ov-day { border: 1px solid var(--rule); border-top: 3px solid var(--c); border-radius: 8px; padding: 14px; display: grid; gap: 8px; }
+.ov-day header { display: grid; grid-template-columns: auto auto 1fr minmax(0, 9.5em); gap: 8px; align-items: center; }
+.ov-day header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.ov-day header b { font-size: 1.0625rem; }
+.ov-day header .lbl { font-size: .875rem; color: var(--sub); }
+.ov-day select { padding: 7px 8px; font-size: .875rem; }
+.ov-ends { font-size: .8125rem; color: var(--sub); }
+.ov-day ol { list-style: none; margin: 0; padding: 0; }
+.ov-day li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; padding-block: 6px; border-bottom: 1px solid var(--rule); font-size: .9375rem; }
+.ov-day li:last-child { border-bottom: 0; }
+.ov-day li time { color: var(--sub); font-variant-numeric: tabular-nums; }
+.ov-day li i { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--accent-ink); margin-right: 6px; }
+.ov-day li:not(.sight) { color: var(--sub); }
+.ov-warn { font-size: .8125rem; font-weight: 600; color: var(--accent-ink); }
+.ov-edit { justify-self: start; font: inherit; font-size: .9375rem; font-weight: 700; padding: 8px 0; border: 0; background: none; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.day-area { display: grid; gap: 6px; margin: 16px 0 0; max-width: 420px; }
+.day-area label { font-size: .875rem; font-weight: 600; color: var(--sub); display: grid; gap: 1px; }
+.day-area label span { font-weight: 400; font-size: .8125rem; }
+.no-tag { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: .6875rem; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+.pl-act .swap-btn { width: auto; padding: 0 8px; font-size: .8125rem; font-weight: 700; }
+.pl-act .swap-btn[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
+.swap-h { font-size: .75rem; font-weight: 600; color: var(--sub); }
+.swap-list select { font: inherit; font-size: .875rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 0; border-radius: 6px; padding: 9px; }
+.swap-list { grid-column: 1 / -1; display: grid; gap: 6px; padding: 8px; border-radius: 8px; background: var(--bg); }
+.swap-list button { display: grid; gap: 1px; text-align: left; font: inherit; font-size: .9375rem; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+.swap-list button span { font-size: .75rem; color: var(--sub); }
+.back-ov { margin-top: 24px; font: inherit; font-weight: 600; color: var(--sub); background: none; border: 0; padding: 8px 0; cursor: pointer; }
+@media (min-width: 860px) {
+  .ov-days { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}
+@media (max-width: 560px) {
+  .chips.who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips.pace { grid-template-columns: 1fr; }
+  .chips.pace .chip { grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+  .ov-day header { grid-template-columns: auto auto 1fr; }
+  .ov-day header select { grid-column: 1 / -1; }
+}
+.ov-day { align-content: start; }
+.ov-map svg { max-width: 640px; margin: 0 auto; }
+.day-map svg { max-width: 520px; margin: 0 auto; }
+@media (min-width: 860px) {
+  .ov-tools { max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  /* 좁은 화면: 버튼 줄을 이름 아래로 내려 이름이 한 줄에 보이게 */
+  .plan-list li:not(.pl-start):not(.pl-end):not(.pl-move-row) { grid-template-columns: 3.2em 1fr; }
+  .plan-list li .pl-act { grid-column: 2; justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .plan-list li.meal { grid-template-columns: 3.2em 1fr auto; }
+  .plan-list li.meal .pl-act { grid-column: auto; }
+}

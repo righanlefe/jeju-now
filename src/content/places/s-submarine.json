@@ -13,9 +13,9 @@
   "lng": 126.5605,
   "address": "",
   "hours": {
-    "open": "",
-    "close": "",
-    "last_entry": "",
+    "open": "08:30",
+    "close": "18:00",
+    "last_entry": "16:30",
     "closed_days": [],
     "note": ""
   },
@@ -36,5 +36,10 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 91
+  "order": 91,
+  "good_for": [
+    "아이",
+    "부모님"
+  ],
+  "walk": "easy"
 }

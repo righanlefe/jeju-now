@@ -36,5 +36,7 @@
   "image": "",
   "image_alt": "",
   "checked": "",
-  "order": 49
+  "order": 49,
+  "good_for": [],
+  "walk": "easy"
 }
