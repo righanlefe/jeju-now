@@ -1,0 +1,43 @@
+{
+  "id": "w-meal-gapado",
+  "name": "가파도 섬 안 식당",
+  "active": true,
+  "region": "서부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.173,
+  "lng": 126.273,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "가파도 선착장 근처 식당들. 해물 짜장·보말칼국수.",
+  "note": "섬 안 식당. 배 시간에 맞춰 드세요.",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [],
+  "walk": "easy",
+  "shops": [],
+  "area": "서남부"
+}

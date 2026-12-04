@@ -1,0 +1,43 @@
+{
+  "id": "w-meal-biyangdo",
+  "name": "비양도 섬 안 식당",
+  "active": true,
+  "region": "서부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.4085,
+  "lng": 126.2275,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "비양도 안의 작은 식당들. 보말죽·회국수.",
+  "note": "섬 안 식당. 배 시간에 맞춰 드세요.",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [],
+  "walk": "easy",
+  "shops": [],
+  "area": "서북부"
+}

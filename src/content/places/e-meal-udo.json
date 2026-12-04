@@ -1,0 +1,43 @@
+{
+  "id": "e-meal-udo",
+  "name": "우도 섬 안 식당",
+  "active": true,
+  "region": "동부",
+  "kind": "meal",
+  "concepts": [
+    "먹거리"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.5,
+  "lng": 126.954,
+  "address": "",
+  "hours": {
+    "open": "",
+    "close": "",
+    "last_entry": "",
+    "closed_days": [],
+    "note": ""
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": ""
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": true,
+  "market_days": [],
+  "phone": "",
+  "website": "",
+  "text": "우도 안의 식당들. 땅콩 아이스크림·해물짬뽕이 유명해요.",
+  "note": "섬 안 식당. 배 시간에 맞춰 드세요.",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [],
+  "walk": "easy",
+  "shops": [],
+  "area": "동북부"
+}

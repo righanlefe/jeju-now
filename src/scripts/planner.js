@@ -313,7 +313,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (state.who && (p.good_for || []).includes(state.who)) s += 2;
     if (state.who === '연인' && cafeZone(p)) s += 0.5;
     if (state.indoor && p.indoor) s += 2;
-    s += Math.min(p.stay || 30, 90) / 90;                                 // 잠깐 들르는 곳보다 머물 만한 곳을 조금 위로
+    // 잠깐 들르는 곳보다 머물 만한 곳을 조금 위로. 단 '알차게'는 여러 곳을 보도록 오래 머무는 곳(80분+)을 조금 아래로
+    s += state.pace === 'full' ? ((p.stay || 30) >= 80 ? -0.6 : 0.3) : Math.min(p.stay || 30, 90) / 90;
     return s + jitter(state.seed, `${i}:${p.id}`);
   }
   const usedIds = (except = -1) => new Set(state.days.flatMap((d, k) => (k === except ? [] : [...d.ids, d.lunch, d.cafe, d.dinner])).filter(Boolean));
@@ -361,7 +362,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
   // 실제로 들를 만한 거리만: 점심은 앞 장소에서 30분·덜 돌아가는 30분 안, 카페는 15분 안,
   // 저녁은 관광지 근처(마지막 장소 30분 안) 또는 숙소 근처(숙소 20분 안)
-  function slotOptions(kind, i, ctx, day, limit = 4) {
+  function slotOptions(kind, i, ctx, day, limit = 4, relax = 1) {
     const n = ctx.days.length, { prev, next } = slotPlace(kind, i, n, day);
     const b = bounds(i, n), home = kind === 'dinner' && !b.last ? b.to : null;
     const date = ctx.days[i]?.date;
@@ -369,12 +370,14 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const used = new Set(['lunch', 'cafe', 'dinner'].filter((k) => k !== kind).map((k) => day[k]).filter(Boolean));   // 식당가·카페 거리는 다른 날 또 가도 됨
     const want = kind === 'cafe' ? 'cafe' : 'meal';
     const detour = (p) => (prev ? travelMin(prev, p) : 0) + (next ? travelMin(p, next) : 0) - (prev && next ? travelMin(prev, next) : 0);
-    const reach = (x) => (kind === 'cafe' ? x.m <= CAFE_REACH && x.d <= CAFE_REACH
-      : kind === 'lunch' ? x.m <= LUNCH_REACH && x.d <= LUNCH_DETOUR
-      : (x.m <= DINNER_REACH && x.d <= LUNCH_DETOUR) || (x.h != null && x.h <= HOME_REACH));
+    const reach = (x) => (kind === 'cafe' ? x.m <= CAFE_REACH * relax && x.d <= CAFE_REACH * relax
+      : kind === 'lunch' ? x.m <= LUNCH_REACH * relax && x.d <= LUNCH_DETOUR * relax
+      : (x.m <= DINNER_REACH * relax && x.d <= LUNCH_DETOUR * relax) || (x.h != null && x.h <= HOME_REACH * relax));
     return places
       .filter((p) => kindOf(p) === want && fit(p, ctx.month) && open(p) && !closedOn(p, date) && (!used.has(p.id) || day[kind] === p.id))
       .filter((p) => !(kind === 'dinner' && p.market_days?.length))
+      // 섬 안 식당은 그날 그 섬에 갈 때만 (점심), 저녁·카페는 섬 밖에서
+      .filter((p) => !p.ferry || (kind === 'lunch' && day.ids.some((id) => byId[id].ferry && kmBetween(byId[id], p) < 3)))
       .map((p) => { const h = home ? travelMin(p, home) : null; return { p, m: prev ? travelMin(prev, p) : 0, d: detour(p), h, nearHome: h != null && h <= HOME_REACH && !(prev && travelMin(prev, p) <= h) }; })
       .filter((x) => reach(x) || day[kind] === x.p.id)
       .sort((a, b) => a.d - b.d || a.m - b.m)
@@ -413,6 +416,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         if (load(day.ids) >= cap && p.stay < 40) continue;     // 시간을 채울 때는 잠깐 들르는 곳 말고
         if (load(day.ids) < cap && load(day.ids) + loadOf(p) > cap + 0.01 && lastLeave() >= target - 30) continue;
         if (p.stay >= LONG_STAY && day.ids.some((id) => byId[id].stay >= LONG_STAY)) continue;
+        if (p.stay >= LONG_STAY && b.last) continue;            // 비행기 타는 날은 섬·등산 같은 반나절 코스 빼기 (점심·다른 곳이 밀려남)
         const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
         // 한 곳 때문에 30분 넘게 더 돌지 않게 (곳 수가 모자라면 45분까지)
         // 구경할 곳 사이 한 번 이동이 50분을 넘지 않게 (서부·동부 전체처럼 넓은 지역에서 섬을 가로지르지 않게)
@@ -420,11 +424,29 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         if (o && (o.drive - drive <= (load(day.ids) < cap ? 45 : 30) || !day.ids.length)) { day.ids = o.ids; drive = o.drive; }
       }
     }
+    // 3차: 그래도 1시간 넘게 일찍 끝나면 (가까운 곳을 다른 날에 다 쓴 경우) 지금 동선에서 35분 안의 곳을 가까운 순으로
+    for (let g = 0; g < 4 && want() && lastLeave() < target - 60; g++) {
+      const pts = day.ids.length ? day.ids.map((id) => byId[id]) : [b.from || REGION_BY[day.region]].filter(Boolean);
+      const near = places
+        .filter((p) => !used.has(p.id) && !day.ids.includes(p.id) && p.stay < LONG_STAY && eligible(p, ctx, i, day, true))
+        .map((p) => ({ p, m: Math.min(...pts.map((q) => travelMin(q, p))) }))
+        .filter((x) => x.m <= 35)
+        .sort((a, c) => a.m - c.m || (score[c.p.id] ?? 0) - (score[a.p.id] ?? 0));
+      let added = false;
+      for (const { p } of near) {
+        const o = bestOrder(i, n, probe([...day.ids, p.id]), [...day.ids, p.id]);
+        if (!o || o.ids.some((id, k) => k && travelMin(byId[o.ids[k - 1]], byId[id]) > MAX_LEG) || o.drive - drive > (lastLeave() < target - 120 ? 70 : 45)) continue;   // 반나절 넘게 비면 조금 더 멀리
+        day.ids = o.ids; drive = o.drive; added = true; break;
+      }
+      if (!added) break;
+    }
     // 점심 → 카페 → 저녁 (마지막 날은 저녁 먹고도 비행기 시간이 넉넉할 때만)
-    const island = day.ids.some((id) => byId[id].stay >= LONG_STAY && byId[id].ferry);   // 섬에서는 섬 안에서 식사
+    const island = false;   // 섬에 가는 날도 점심을 넣음 (섬 안 식당 칸: 우도·비양도·가파도·마라도)
     const tryMeals = () => {
       if (wantLunch && !island && !day.lunch && day.ids.length) {
-        const opt = slotOptions('lunch', i, ctx, day, 6).find((x) => feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (state.cafeAfter ? '*' : '') })));
+        const ok = (x) => feasible(timeline(i, n, { ...day, lunch: x.p.id, cafe: day.cafe || (state.cafeAfter ? '*' : '') }));
+        // 30분 안에 없으면 (한라산·외곽 오름 뒤 등) 45분 안에서라도 — 점심을 거르지 않게
+        const opt = slotOptions('lunch', i, ctx, day, 6).find(ok) || slotOptions('lunch', i, ctx, day, 6, 1.5).find(ok);
         if (opt) day.lunch = opt.p.id;
       }
       if (state.cafeAfter && day.lunch && !day.cafe) {
@@ -457,11 +479,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const room = b.end - b.start - (b.start < 13 * 60 && b.end > 12 * 60 + 30 ? MEAL_MIN : 0);
       const cap = Math.max(0, Math.min(P.max, Math.floor(room / 70)));
       const scores = Object.fromEntries(names.map((a) => [a, places.filter((p) => inRegion(p.id, a) && eligible(p, ctx, i, day)).map((p) => baseScore(p, ctx, i, day)).sort((x, y) => y - x)]));
-      return { b, cap, scores, lock: day.lockRegion ? day.region : '' };
+      // 그 지역까지 오가는 시간을 빼고 남는 시간으로 곳 수를 셈 (비행기 타는 날 먼 지역은 갈 곳이 줄어듦)
+      const capOf = Object.fromEntries(names.map((a) => { const c = REGION_BY[a]; const go = (b.from ? travelMin(b.from, c) : 15) + (b.to ? travelMin(c, b.to) : 15); return [a, Math.max(1, Math.min(P.max, Math.floor((room - go + 30) / 70)))]; }));
+      return { b, cap, capOf, scores, lock: day.lockRegion ? day.region : '' };
     });
     // 그 지역에서 하루를 보내는 값: 상위 (하루 곳 수)개 점수 합. 이미 간 지역이면 그다음 곳들로
     // 같은 지역을 또 가면 남은 곳으로 계산하고, 하루 더 머무는 것 자체도 조금 뺌 (여행 내내 한 동네만 돌지 않게)
-    const value = (i, a, times) => { const { cap, scores } = info[i]; return 3 * scores[a].slice(cap * times, cap * times + cap).reduce((s, x) => s + x, 0) - times * 30 + jitter(state.seed, `a${i}${a}`) * 4; };
+    const value = (i, a, times) => { const { capOf, scores } = info[i]; const cap = capOf[a]; return 3 * scores[a].slice(cap * times, cap * times + cap).reduce((s, x) => s + x, 0) - times * 30 + jitter(state.seed, `a${i}${a}`) * 4; };
     const memo = new Map();
     const go = (i, prev, cnt) => {
       if (i === n) return { cost: 0, path: [] };
