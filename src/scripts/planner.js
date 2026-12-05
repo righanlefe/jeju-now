@@ -834,13 +834,15 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     });
     return out.sort((a, c) => a.rank - c.rank).slice(0, 15);
   }
-  const must = { q: '', res: null, busy: false, map: null, overlays: [], seq: 0, items: new Map(), msg: '' };
+  const must = { q: '', res: null, busy: false, map: null, overlays: [], seq: 0, items: new Map(), msg: '', kerr: false };
   // 카카오 장소 검색 (키가 있을 때). 제주 안만, 우리 장소와 이름이 같고 1km 안이면 우리 것으로
   function searchKakao(q, db) {
     if (!kakao?.places) return Promise.resolve([]);
     return new Promise((res) => {
       kakao.places.keywordSearch(q, (data, status) => {
-        if (status !== kakao.ok) return res([]);
+        // ZERO_RESULT는 결과 없음, 그 밖(ERROR)은 키·도메인 문제
+        if (status !== kakao.ok) { if (status !== 'ZERO_RESULT') must.kerr = true; return res([]); }
+        must.kerr = false;
         res(data.filter((d) => /^제주/.test(d.address_name || d.road_address_name || ''))
           .map((d) => {
             const code = d.category_group_code, cat = (d.category_name || '').split(' > ').at(-1);
@@ -859,7 +861,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (!kakao?.places) return;
     const kk = await searchKakao(q, db);
     if (seq !== must.seq) return;
-    must.res = [...db, ...kk]; must.busy = false; renderMust();
+    // 이름이 맞는 등록 장소 → 카카오맵 결과 → 메뉴로 걸린 가게 (목록에 없는 곳이 아래로 묻히지 않게)
+    const top = db.filter((x) => x.rank <= 1).slice(0, 6);
+    must.res = [...top, ...kk, ...db.filter((x) => !top.includes(x))]; must.busy = false; renderMust();
   }
   const isMust = (key) => state.must.some((m) => m.key === key);
   function toggleMust(key) {
@@ -925,15 +929,27 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (kakao?.maps) kakaoPins(reps, res); else el.mustMap.innerHTML = mustSvg(reps, res);
     const row = (it) => {
       const on = isMust(it.key);
-      return `<li data-mkey="${esc(it.key)}"><span class="mr-kind ${it.kind}">${KIND_NAME[it.kind]}</span><span class="mr-main"><b>${esc(it.name)}</b><i>${esc(it.sub || '')}</i></span><button type="button" class="mr-add${on ? ' on' : ''}" data-mustadd="${esc(it.key)}" aria-pressed="${on}">${on ? '담음 ✓' : '꼭 가기'}</button></li>`;
+      return `<li data-mkey="${esc(it.key)}" title="누르면 지도에서 위치를 보여 줘요"><span class="mr-kind ${it.kind}">${KIND_NAME[it.kind]}</span><span class="mr-main"><b>${esc(it.name)}</b><i>${esc(it.sub || '')}</i></span><button type="button" class="mr-add${on ? ' on' : ''}" data-mustadd="${esc(it.key)}" aria-pressed="${on}">${on ? '담음 ✓' : '꼭 가기'}</button></li>`;
     };
     el.mustRes.innerHTML = res
-      ? `<p class="mr-h">찾은 곳 <span>${res.length}곳${must.busy ? ' · 지도에서 더 찾는 중…' : ''}</span></p>${res.length ? `<ul>${res.map(row).join('')}</ul>` : `<p class="mr-empty">${must.busy ? '찾는 중…' : `'${esc(must.q)}'에 맞는 곳이 없어요.${kakao?.places ? '' : ' 지금은 지금제주에 등록된 곳만 찾을 수 있어요.'}`}</p>`}`
+      ? `<p class="mr-h">찾은 곳 <span>${res.length}곳${must.busy ? ' · 카카오맵에서 더 찾는 중…' : ''}</span></p>${must.kerr ? '<p class="mr-msg">카카오맵 검색을 쓸 수 없어 지금제주에 등록된 곳만 보여요.</p>' : ''}${res.length ? `<ul>${res.map(row).join('')}</ul>` : `<p class="mr-empty">${must.busy ? '찾는 중…' : `'${esc(must.q)}'에 맞는 곳이 없어요.${kakao?.places ? '' : ' 지금은 지금제주에 등록된 곳만 찾을 수 있어요.'}`}</p>`}`
       : `<p class="mr-h">대표 관광지 <span>지도의 점이나 목록에서 고르세요</span></p><ul>${reps.map(row).join('')}</ul>`;
     const made = state.made;
     el.mustList.innerHTML = `<p class="mr-h">꼭 가고 싶은 곳 <span>${state.must.length ? `${state.must.length}곳 · 이 곳들을 중심으로 동선을 짜요` : '담은 곳이 없으면 알아서 골라요'}</span></p>
       ${must.msg ? `<p class="mr-msg">${esc(must.msg)}</p>` : ''}
       ${state.must.length ? `<ol>${state.must.map((m, k) => { const d = made ? mustDay(m) : -1; return `<li data-mkey="${esc(m.key)}"><b class="mr-no">${k + 1}</b><span class="mr-main"><b>${esc(m.name)}</b><i>${KIND_NAME[m.kind]}${m.shop ? ` · ${esc(byId[m.id]?.name || '')}` : m.id.startsWith('k:') ? ` · ${esc(m.cat || '카카오맵')}` : ` · ${esc(AREA[m.id] || '')}`}${made ? (d >= 0 ? ` · <strong>${d + 1}일차</strong>` : ' · <em>일정에 못 넣음</em>') : ''}</i></span><button type="button" class="mr-del" data-mustdel="${esc(m.key)}" aria-label="${esc(m.name)} 빼기">✕</button></li>`; }).join('')}</ol>` : ''}`;
+  }
+  // 목록 줄을 누르면 지도를 그 곳으로 (카카오맵은 가까이 확대, 섬 지도는 크게 표시)
+  function mustFocus(key) {
+    const it = must.items.get(key);
+    if (!it) return;
+    if (kakao?.maps && must.map) {
+      const K = kakao.maps;
+      if (must.map.getLevel?.() > 7) must.map.setLevel(7);
+      must.map.panTo(new K.LatLng(it.lat, it.lng));
+    }
+    mustLight(key);
+    if (window.matchMedia?.('(max-width: 859px)').matches) el.mustMap.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
   }
   // 목록 줄 ↔ 지도 표시
   function mustLight(key) {
@@ -1280,6 +1296,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       toggleMust(mk.dataset.mustadd || mk.dataset.mustdel || mk.dataset.mkey);
       render(); return;
     }
+    const mrow = e.target.closest('li[data-mkey]');
+    if (mrow && el.must?.contains(mrow)) { mustFocus(mrow.dataset.mkey); return; }
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     const ctx = getContext();
