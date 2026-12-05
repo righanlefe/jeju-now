@@ -1,6 +1,7 @@
 // 날짜에 따라 바뀌는 부분(축제 D-day, 계절, 내 여행)은 방문자 브라우저에서 계산한다.
 // 콘텐츠는 src/data/*.json → Layout이 #site-data 로 넣어 준다.
 import { createPlanner } from './planner.js';
+import { loadKakao } from './kakao.js';
 
 const DATA = JSON.parse(document.getElementById('site-data').textContent);
 const BASE = document.body.dataset.base || '';
@@ -186,7 +187,9 @@ if (document.body.dataset.page === 'trip') {
   }
 
   // 일정 만들기
+  const KAKAO = {};   // 카카오맵을 불러오면 채워짐 (없으면 비어 있음 → 섬 지도)
   const planner = createPlanner({
+    kakao: KAKAO,
     places: DATA.places,
     hot: DATA.hot || [],
     store,
@@ -195,7 +198,7 @@ if (document.body.dataset.page === 'trip') {
     tripUrl: `${location.origin}${BASE}/trip/`,
     el: {
       root: $('planner'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'), arrive: $('arrive'), depart: $('depart'), stays: $('stays'),
-      who: $('who'), pace: $('pace'), dayConcepts: $('dayConcepts'), indoor: $('indoorOnly'), breakfastOn: $('breakfastOn'), rent: $('rent'), planAllBtn: $('planAllBtn'),
+      who: $('who'), pace: $('pace'), dayStarts: $('dayStarts'), must: $('must'), mustMap: $('mustMap'), mustQ: $('mustQ'), mustRes: $('mustRes'), mustList: $('mustList'), indoor: $('indoorOnly'), breakfastOn: $('breakfastOn'), cafeOn: $('cafeOn'), rent: $('rent'), planAllBtn: $('planAllBtn'),
       ovSec: $('ovSec'), ovEmpty: $('ovEmpty'), ovBody: $('ovBody'), ovMap: $('ovMap'), ovDays: $('ovDays'), ovAside: $('ovAside'), reroll: $('rerollBtn'), undo: $('undoBtn'),
       feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
       editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
@@ -213,6 +216,7 @@ if (document.body.dataset.page === 'trip') {
       return { month: selMonth, days: Array.from({ length: planner.nDays }, () => ({ label: `${selMonth}월` })), fromDates: false, rangeLabel: `${selMonth}월` };
     },
   });
+  loadKakao(import.meta.env.PUBLIC_KAKAO_JS_KEY).then((k) => { if (k) { Object.assign(KAKAO, k); planner.render(); } });
   if (shared) {
     const r = planner.loadParam(shared);
     if (r?.start && day(r.end || r.start) >= TODAY) { tS.value = r.start; tE.value = r.end || ''; store.set('jeju-trip', { s: r.start, e: r.end }); }

@@ -44,7 +44,7 @@ const jejugo = data.site.links.jejugo;
     </section>
 
 
-    <!-- 2. 누구와·속도·컨셉 → 만들기 -->
+    <!-- 2. 누구와·속도·출발 시간·꼭 가고 싶은 곳 → 만들기 -->
     <section class="sec wrap" aria-labelledby="h-concept">
       <div class="head step-head"><span class="stepno">2</span><h2 id="h-concept">누구와, 어떻게 다닐까요?</h2></div>
       <p class="step">누구와 가세요?</p>
@@ -53,9 +53,20 @@ const jejugo = data.site.links.jejugo;
       <div class="chips pace rent" id="rent"></div>
       <p class="step">하루 속도</p>
       <div class="chips pace" id="pace"></div>
-      <p class="step">날마다 원하는 것 <span class="opt-l">(선택)</span></p>
-      <div class="day-concepts" id="dayConcepts"></div>
+      <p class="step">날마다 숙소 나서는 시간</p>
+      <div class="day-starts" id="dayStarts"></div>
+      <p class="step">꼭 가고 싶은 곳 <span class="opt-l">(선택)</span></p>
+      <p class="step-sub">관광지·식당·카페를 찾아 담으면, 그 곳들을 중심으로 날짜와 동선을 짜요.</p>
+      <div class="must" id="must">
+        <div class="must-map" id="mustMap"></div>
+        <div class="must-side">
+          <form class="must-search" role="search" action="#"><input type="search" id="mustQ" placeholder="관광지·식당·카페 이름 (예: 오설록, 고기국수)" autocomplete="off" enterkeyhint="search" aria-label="꼭 가고 싶은 곳 찾기"><button type="submit" class="btn">찾기</button></form>
+          <div class="must-res" id="mustRes"></div>
+          <div class="must-list" id="mustList"></div>
+        </div>
+      </div>
       <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 소식이 있어요 · 실내 위주로</label>
+      <label class="indoor" for="cafeOn"><input type="checkbox" id="cafeOn"> 점심 뒤 근처 카페도 추천</label>
       <label class="indoor" for="breakfastOn"><input type="checkbox" id="breakfastOn" checked> 아침 식사도 추천 (숙소 근처 또는 첫 장소 가는 길)</label>
       <div class="plan-all">
         <button type="button" class="btn orange" id="planAllBtn">이 조건으로 일정 만들기</button>

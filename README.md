@@ -73,6 +73,16 @@ npm run dev        # http://localhost:4321
   키가 없거나 비짓제주가 응답하지 않는 날은 지난 결과를 그대로 씁니다.
 - 결과와 "왜 골라졌는지"는 https://righanlefe.github.io/jeju-now/check/ 맨 위에서 봅니다.
 
+## 카카오맵 (내 여행 · 꼭 가고 싶은 곳)
+
+- 내 여행의 "꼭 가고 싶은 곳"은 카카오맵 지도와 장소 검색을 씁니다. 키가 없으면 지금제주 섬 지도와 등록된 장소 검색만 됩니다.
+- **필요한 것**: https://developers.kakao.com → 내 애플리케이션 → 앱 만들기 → **앱 키의 JavaScript 키**.
+  - 제품 설정 → **카카오맵** 사용 설정을 켭니다.
+  - 앱 설정 → 플랫폼 → **Web 사이트 도메인**에 `https://righanlefe.github.io` (도메인을 연결하면 그 주소도), 로컬 확인용 `http://localhost:4321`.
+- 저장소 Settings → Secrets and variables → Actions → **Variables** → New repository variable → 이름 `KAKAO_JS_KEY`.
+  JavaScript 키는 화면에 드러나는 키라 비밀(Secret)이 아니라 변수(Variable)로 둡니다. 등록한 도메인에서만 동작합니다.
+- 로컬에서는 `.env`에 `PUBLIC_KAKAO_JS_KEY=키`.
+
 ## 관광지 데이터 관리
 
 - **추가·수정**: 관리자 화면 → **관광지·식당·카페**. 지역별·종류별로 묶어 보거나 이름으로 찾고, "새 장소"로 추가합니다.

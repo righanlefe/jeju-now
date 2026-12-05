@@ -59,6 +59,8 @@ jobs:
           # 도메인 연결 시 저장소 Variables에 SITE_URL·BASE_PATH (README 참고)
           SITE_URL: ${{ vars.SITE_URL }}
           BASE_PATH: ${{ vars.BASE_PATH }}
+          # 카카오맵 JavaScript 키 (저장소 Variables의 KAKAO_JS_KEY). 없으면 내 여행은 섬 지도 + 등록된 장소 검색만
+          PUBLIC_KAKAO_JS_KEY: ${{ vars.KAKAO_JS_KEY }}
 
   deploy:
     needs: build
