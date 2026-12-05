@@ -683,3 +683,6 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .day-starts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .ds-row .dc-area { min-width: 0; flex: 0 1 auto; }
 .must-side { grid-template-columns: minmax(0, 1fr); }
+.stays-note { margin-top: 8px; font-size: .75rem; line-height: 1.6; color: var(--sub); }
+.stays-list .stay-times .stay-start { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 1px solid transparent; border-radius: 8px; padding: 8px; width: 100%; min-width: 0; }
+.stay-times { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }

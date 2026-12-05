@@ -101,6 +101,7 @@ const RENT_RETURN = 30;          // 렌터카 반납·공항 셔틀 약 30분
 const AIRPORT_BEFORE = 60;       // 비행기 1시간 전까지 공항
 const CHECKIN_MIN = 20;          // 낮에 체크인: 짐 풀고 나오기
 const CHECKIN_TIMES = Array.from({ length: 17 }, (_, k) => `${String(14 + (k >> 1)).padStart(2, '0')}:${k % 2 ? '30' : '00'}`);   // 14:00~22:00
+const CHECKOUT_DEFAULT = '10:00';   // 체크아웃 = 그날 숙소를 나서는 시각
 const CHECKOUT_TIMES = Array.from({ length: 11 }, (_, k) => `${String(7 + (k >> 1)).padStart(2, '0')}:${k % 2 ? '30' : '00'}`);   // 07:00~12:00
 const LABELS = { breakfast: '아침', lunch: '점심', cafe: '카페', dinner: '저녁', checkin: '체크인' };
 // 하루 곳 수는 무게로 셈: 30분 이하 짧은 곳은 반 곳, 2시간 이상은 한 곳 반
@@ -207,7 +208,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   state.stays = state.stays.map(okStay);
   // 밤마다 체크인 희망 시각('' = 일정 마치고)·체크아웃 시각
   const okIn = (t) => (CHECKIN_TIMES.includes(t) ? t : '');
-  const okOut = (t) => (CHECKOUT_TIMES.includes(t) ? t : '11:00');
+  const okOut = (t) => (CHECKOUT_TIMES.includes(t) ? t : CHECKOUT_DEFAULT);
   state.checkin = (Array.isArray(state.checkin) ? state.checkin : []).map(okIn);
   state.checkout = (Array.isArray(state.checkout) ? state.checkout : []).map(okOut);
   // ── 꼭 가고 싶은 곳 ──
@@ -262,7 +263,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (state.active >= n) state.active = 0;
     while (state.stays.length < Math.max(0, n - 1)) state.stays.push(state.stays.at(-1) || '');
     while (state.checkin.length < state.stays.length) state.checkin.push('');
-    while (state.checkout.length < state.stays.length) state.checkout.push('11:00');
+    while (state.checkout.length < state.stays.length) state.checkout.push(CHECKOUT_DEFAULT);
   }
 
   // ── 하루의 시작·끝 ──
@@ -272,7 +273,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // 숙소를 옮기는 날: i일차 밤 숙소에 처음 드는 날이면 체크인, 전날 숙소를 떠나는 날이면 체크아웃 (연박이면 없음)
   const sameStay = (a, b) => !!state.stays[a] && state.stays[a] === state.stays[b];
   const checkinOf = (i, n) => (i < n - 1 && stayPt(i) && !(i > 0 && sameStay(i, i - 1)) ? { at: state.checkin[i] ? toMin(state.checkin[i]) : null, p: stayPt(i) } : null);
-  const checkoutOf = (i, n) => (i > 0 && stayPt(i - 1) && (i === n - 1 || !sameStay(i, i - 1)) ? toMin(state.checkout[i - 1] || '11:00') : null);
+  const checkoutOf = (i, n) => (i > 0 && stayPt(i - 1) && (i === n - 1 || !sameStay(i, i - 1)) ? toMin(state.checkout[i - 1] || CHECKOUT_DEFAULT) : null);
   function bounds(i, n) {
     const P = pace(), first = i === 0, last = i === n - 1;
     const start = first ? toMin(state.arrive) + pickupMin() : state.days[i]?.start ? toMin(state.days[i].start) : P.start;   // 첫날은 도착 후 렌터카 받기(1시간)·짐 찾기(30분), 그 뒤는 숙소 출발 시각
@@ -281,7 +282,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const to = last ? AIRPORT : stayPt(i);
     // 그날 갈 곳 수: 9시~하루 끝 기준 곳 수를 실제로 쓸 수 있는 시간에 비례해 (보통 기준 10시 반까지는 그대로, 11시·13시 출발이면 3곳)
     const out = first ? null : checkoutOf(i, n);
-    const st = out != null ? Math.min(start, out) : start;       // 체크아웃보다 늦게 나설 수는 없음
+    const st = out != null ? out : start;       // 체크아웃하는 날은 체크아웃 시각에 숙소를 나섬 (연박한 다음 날은 고른 출발 시각)
     const cap = Math.max(0, Math.min(P.max, Math.floor(P.max * (end - st) / (P.end - P.start) + 0.6)));
     return { start: st, end, from, to, first, last, cap, checkin: checkinOf(i, n), checkout: out };
   }
@@ -811,7 +812,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`;
   const regionOpts = (cur) => REGION_OPTIONS.map((r) => opt(r, REGION_BY[r].members ? `${r} 전체 (${REGION_BY[r].short})` : regionLabel(r), cur === r)).join('');
   const areaSelect = (k, attr) => `<select ${attr}="${k}" aria-label="${k + 1}일차 지역">${regionOpts(state.days[k]?.region)}</select>`;
-  const startSelect = (k) => `<select class="dc-area dc-start" data-prestart="${k}" aria-label="${k + 1}일차 숙소 출발 시각">${START_TIMES.map((t) => opt(t === '09:00' ? '' : t, `${t} 출발`, (state.days[k]?.start || '09:00') === t)).join('')}</select>`;
+  // 연박한 다음 날 숙소 나서는 시각 (체크아웃하는 날은 체크아웃 시각)
+  const startSelect = (k) => `<select class="stay-start" data-prestart="${k}" aria-label="${k + 1}일차 숙소 출발 시각 (연박)">${START_TIMES.map((t) => opt(t === '09:00' ? '' : t, `다음 날 출발 ${t}`, (state.days[k]?.start || '09:00') === t)).join('')}</select>`;
   const preSelect = (k) => `<select class="dc-area" data-prearea="${k}" aria-label="${k + 1}일차 지역"><option value="">지역은 알아서</option>${regionOpts(state.days[k]?.lockRegion ? state.days[k].region : '')}</select>`;
   // ── 꼭 가고 싶은 곳: 지도(카카오맵, 없으면 섬 지도) + 검색 + 담은 목록 ──
   const KIND_NAME = { sight: '구경', meal: '식사', cafe: '카페' };
@@ -958,22 +960,21 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.stays.hidden = n < 2;
     // 연박이면 첫 밤에만 체크인, 마지막 밤에만 체크아웃
     const inOpts = (k) => opt('', '체크인: 일정 마치고', !state.checkin[k]) + CHECKIN_TIMES.map((t) => opt(t, `체크인 ${t}`, state.checkin[k] === t)).join('');
-    const outOpts = (k) => CHECKOUT_TIMES.map((t) => opt(t, `체크아웃 ${t}`, (state.checkout[k] || '11:00') === t)).join('');
-    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워져요. 체크인 시각을 고르면 그 시각에 숙소에 들러 짐을 푸는 동선으로 짜요.</span></p>
+    const outOpts = (k) => CHECKOUT_TIMES.map((t) => opt(t, `체크아웃·출발 ${t}`, (state.checkout[k] || CHECKOUT_DEFAULT) === t)).join('');
+    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워져요.</span></p>
       <div class="stays-list">${Array.from({ length: n - 1 }, (_, k) => {
         const contIn = k > 0 && sameStay(k, k - 1), contOut = k < n - 2 && sameStay(k, k + 1), set = !!state.stays[k];
         return `<div class="stay-night"><label for="night-${k}"><span>${k + 1}박 · ${esc(ctx.days[k].label)} 밤</span>
         <select id="night-${k}" data-night="${k}">${STAYS.map((s) => opt(s.key, s.name, state.stays[k] === s.key)).join('')}</select></label>
-        ${set ? `<div class="stay-times">${contIn ? '<span class="stay-cont">연박</span>' : `<select data-checkin="${k}" aria-label="${k + 1}박 체크인 희망 시각">${inOpts(k)}</select>`}${contOut ? '<span class="stay-cont">다음 밤도 여기</span>' : `<select data-checkout="${k}" aria-label="${k + 1}박 체크아웃 시각">${outOpts(k)}</select>`}</div>` : ''}</div>`;
-      }).join('')}</div>`;
+        ${set ? `<div class="stay-times">${contIn ? '<span class="stay-cont">연박</span>' : `<select data-checkin="${k}" aria-label="${k + 1}박 체크인 희망 시각">${inOpts(k)}</select>`}${contOut ? startSelect(k + 1) : `<select data-checkout="${k}" aria-label="${k + 1}박 체크아웃 시각 (그날 숙소 출발)">${outOpts(k)}</select>`}</div>` : ''}</div>`;
+      }).join('')}</div>
+      <p class="stays-note">일정은 체크인·체크아웃 시각을 기준으로 짜요. 체크아웃하는 날은 체크아웃 시각에 숙소를 나서 일정을 시작하고, 체크인 시각을 고르면 그 시각에 숙소에 들러 짐을 풀어요. 같은 숙소에 연달아 묵는 날은 다음 날 숙소 나서는 시간을 따로 고를 수 있어요.</p>`;
 
     // 2. 누구와·속도·컨셉
     el.who.innerHTML = WHO.map((w) => `<button type="button" class="chip sm${state.who === w.key ? ' on' : ''}" data-who="${esc(w.key)}" aria-pressed="${state.who === w.key}"><b>${esc(w.name)}</b></button>`).join('');
     el.rent.innerHTML = [[1, '렌터카 빌려요', `첫날 받기 ${RENT_PICKUP}분 · 마지막 날 반납 ${RENT_RETURN}분`], [0, '렌터카 없이', '택시·버스·투어 (이동 시간은 차 기준)']]
       .map(([v, name, desc]) => `<button type="button" class="chip sm${state.rent === !!v ? ' on' : ''}" data-rent="${v}" aria-pressed="${state.rent === !!v}"><b>${name}</b><span>${desc}</span></button>`).join('');
     el.pace.innerHTML = Object.entries(PACES).map(([k, p]) => `<button type="button" class="chip sm${state.pace === k ? ' on' : ''}" data-pace="${k}" aria-pressed="${state.pace === k}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></button>`).join('');
-    // 날마다 숙소 나서는 시각 (일정 추천에 씀)
-    el.dayStarts.innerHTML = ctx.days.map((d, k) => `<div class="ds-row"><span class="dc-day"><b>${k + 1}일차</b><i>${esc(d.label)}</i></span>${k === 0 ? `<span class="dc-note">${state.arrive} 도착 → ${hhmm(toMin(state.arrive) + pickupMin())}부터 (${state.rent ? '렌터카 받기 1시간' : '짐 찾기 30분'})</span>` : startSelect(k)}</div>`).join('');
     renderMust();
     el.indoor.checked = state.indoor;
     el.breakfastOn.checked = state.breakfast;
