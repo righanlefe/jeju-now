@@ -200,7 +200,7 @@ if (document.body.dataset.page === 'trip') {
       root: $('planner'), nDaysWrap: $('nDaysWrap'), nDays: $('nDays'), arrive: $('arrive'), depart: $('depart'), stays: $('stays'),
       who: $('who'), pace: $('pace'), must: $('must'), mustMap: $('mustMap'), mustQ: $('mustQ'), mustRes: $('mustRes'), mustList: $('mustList'), indoor: $('indoorOnly'), breakfastOn: $('breakfastOn'), cafeOn: $('cafeOn'), rent: $('rent'), planAllBtn: $('planAllBtn'),
       ovSec: $('ovSec'), ovEmpty: $('ovEmpty'), ovBody: $('ovBody'), ovMap: $('ovMap'), ovDays: $('ovDays'), ovAside: $('ovAside'), reroll: $('rerollBtn'), undo: $('undoBtn'),
-      feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), copyBox: $('copyBox'),
+      feeTotal: $('feeTotal'), copyBtn: $('copyBtn'), reviewBtn: $('reviewBtn'), reviewNote: $('reviewNote'), busPromo: $('busPromo'), copyBox: $('copyBox'),
       editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       slots: $('slots'), fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'), recScroll: $('recScroll'),

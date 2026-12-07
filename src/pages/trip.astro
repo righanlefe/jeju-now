@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { data } from '../lib/data.js';
 const jejugo = data.site.links.jejugo;
+const jejugoBus = data.site.links.jejugoBus;
 ---
 <Layout title="내 여행 · 지금제주" description="여행 날짜·숙소·동행을 고르면 그때 제주에서 볼 곳·먹을 곳으로 날짜별 동선을 짜 드려요." page="trip">
   <main>
@@ -65,7 +66,7 @@ const jejugo = data.site.links.jejugo;
       </div>
       <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 소식이 있어요 · 실내 위주로</label>
       <label class="indoor" for="cafeOn"><input type="checkbox" id="cafeOn"> 점심 뒤 근처 카페도 추천</label>
-      <label class="indoor" for="breakfastOn"><input type="checkbox" id="breakfastOn" checked> 아침 식사도 추천 (숙소 근처 또는 첫 장소 가는 길)</label>
+      <label class="indoor" for="breakfastOn"><input type="checkbox" id="breakfastOn" checked> 아침 식사도 넣기 (숙소에서 나서는 날은 숙소 조식, 첫날은 공항·첫 장소 근처)</label>
       <div class="plan-all">
         <button type="button" class="btn orange" id="planAllBtn">이 조건으로 일정 만들기</button>
       </div>
@@ -92,6 +93,7 @@ const jejugo = data.site.links.jejugo;
           <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
           <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
         </div>
+        <aside class="bus-promo" id="busPromo" data-href={jejugoBus} hidden></aside>
       </div>
     </section>
 
