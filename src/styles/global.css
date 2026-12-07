@@ -718,3 +718,9 @@ svg.focusing .rt:not(.on) { opacity: .22; }
   .pl-side { grid-area: side; }
 }
 .pl-side > * { grid-area: auto; min-width: 0; }
+
+/* 지역을 바꾼 뒤 꼭 가고 싶은 곳 안내 */
+.area-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff7e0; border: 1px solid #f1d58a; font-size: 13px; line-height: 1.5; color: #5a4300; }
+.area-note b { color: #3a2b00; }
+.area-note button { margin-left: 4px; padding: 2px 8px; border: 1px solid #d9b65a; border-radius: 999px; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.area-note button:hover { background: #fdf0c8; }

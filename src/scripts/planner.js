@@ -256,7 +256,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }));
   state.days.forEach((d) => { if (!d.region && d.ids.length) d.region = AREA[d.ids[0]]; });   // 예전 4개 지역 이름 → 새 지역
   state.days.forEach((d) => fixShops(d));
-  let undo = null, swapOpen = '', dirty = false, lastRecDay = -1, reroll = [];
+  let undo = null, swapOpen = '', dirty = false, lastRecDay = -1, reroll = [], areaNote = null;   // areaNote: 지역을 바꾼 뒤 꼭 가고 싶은 곳 안내 {k, html}
   const mealFocus = () => (SLOTS[state.mealFocus] ? state.mealFocus : 'lunch');
   // 오른쪽에 가게를 보여 줄 동네: 그 칸에 고른 곳, 없으면 가장 덜 돌아가는 곳
   const shownDistrict = (k, i, ctx, day) => day[k] || slotOptions(k, i, ctx, day, 1)[0]?.p.id || '';
@@ -731,6 +731,84 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     state.active = 0; state.made = true; dirty = false; swapOpen = '';
   }
 
+  // ── 그날 지역 바꾸기: 꼭 가고 싶은 곳은 지키면서 ──
+  // 새 지역에서 40분 안이면 그날에 두고, 먼 곳은 가깝고 시간이 맞는 다른 날로 옮김 (그날이 꽉 차면 점수 낮은 곳 하나와 바꿈)
+  // 옮길 날이 없으면 그날에 그대로 둠 (빠뜨리지 않음). 아직 일정에 못 넣은 곳도 새 지역에서 가까우면 넣음
+  const MUST_NEAR = 40;
+  const SLOTS = ['breakfast', 'lunch', 'cafe', 'dinner'];
+  function changeRegion(k, region, ctx) {
+    const n = ctx.days.length, d = state.days[k];
+    const near = (p) => !REGION_BY[region] || awayFrom(region, p) <= MUST_NEAR;
+    const isMust = (j, id, slot) => state.must.some((m) => m.id === id && (!slot || !m.shop || state.days[j][slot + 'Shop'] === m.shop));
+    const seed = { ids: [] }, kept = [], moved = [], stuck = [], far = [], added = [];
+    const mine = state.must.map((m) => ({ m, p: byId[m.id], at: mustDay(m) })).filter((x) => x.p && (x.at === k || x.at < 0));
+    d.region = region; d.lockRegion = true;
+    for (const { m, p, at } of mine) {
+      const slot = at === k ? SLOTS.find((x) => d[x] === m.id) : null;
+      const kind = slot || (m.kind === 'sight' ? 'sight' : m.kind === 'cafe' ? 'cafe' : 'meal');
+      const put = () => { if (kind === 'sight') seed.ids.push(m.id); else { const sl = kind === 'meal' ? (seed.lunch ? 'dinner' : 'lunch') : kind; if (!seed[sl]) { seed[sl] = m.id; seed[sl + 'Shop'] = m.shop || ''; } } };
+      if (near(p)) { put(); (at === k ? kept : added).push(m); continue; }
+      if (at < 0) continue;                          // 원래 못 넣은 곳은 멀면 그대로
+      // 식당가·카페 거리는 다른 날에도 들어 있을 수 있음 → 그날 것으로 충분
+      const also = kind === 'sight' ? -1 : state.days.findIndex((x, j) => j !== k && SLOTS.some((sl) => x[sl] === m.id && (!m.shop || x[sl + 'Shop'] === m.shop)));
+      if (also >= 0) { moved.push({ m, to: also, dup: true }); continue; }
+      const to = moveMust(k, m, p, kind, ctx);
+      if (to >= 0) moved.push({ m, to });
+      else { put(); (to === -2 ? far : stuck).push(m); }
+    }
+    fillDay(k, ctx, false, seed);
+    // 받침에 따라 은/는, 을/를 (이름 목록은 마지막 이름 기준)
+    const names = (a, j1, j2) => { const t = a.map((m) => m.name), c = t.at(-1).charCodeAt(t.at(-1).length - 1); return `${t.map((x) => `<b>${esc(x)}</b>`).join(', ')}${c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? j1 : j2}`; };
+    const parts = [];
+    const dup = moved.filter((x) => x.dup), mv = moved.filter((x) => !x.dup);
+    [...new Set(mv.map((x) => x.to))].sort().forEach((to) => parts.push(`${names(mv.filter((x) => x.to === to).map((x) => x.m), '은', '는')} ${to + 1}일차로 옮겼어요.`));
+    [...new Set(dup.map((x) => x.to))].sort().forEach((to) => parts.push(`${names(dup.filter((x) => x.to === to).map((x) => x.m), '은', '는')} ${to + 1}일차에도 있어 이 날에서는 뺐어요.`));
+    if (kept.length) parts.push(`${names(kept, '은', '는')} 이 날에 그대로 두었어요.`);
+    if (added.length) parts.push(`그동안 못 넣은 ${names(added, '을', '를')} 이 날에 넣었어요.`);
+    if (stuck.length) parts.push(`${names(stuck, '은', '는')} 새 지역에서 멀지만 옮길 날에 자리가 없어 이 날에 두었어요.`);
+    if (far.length) parts.push(`${names(far, '은', '는')} 새 지역에서 멀지만 다른 날 동선에서도 멀어 이 날에 두었어요. 이동이 길어질 수 있어요.`);
+    areaNote = parts.length ? { k, html: parts.join(' ') } : null;
+  }
+  // 먼 꼭 가고 싶은 곳을 다른 날로: 그날 동선에서 가장 가까운 날부터, 새 지역보다 가까운 날만. 옮긴 날 번호 (-1 = 못 옮김)
+  function moveMust(k, m, p, kind, ctx) {
+    const n = ctx.days.length, limit = awayFrom(state.days[k].region, p);
+    const dist = (j) => { const x = state.days[j]; const pts = [...x.ids.map((id) => byId[id]), REGION_BY[x.region]].filter(Boolean); return pts.length ? Math.min(...pts.map((q) => travelMin(q, p))) : Infinity; };
+    // 옮겨서 20분 넘게 가까워지는 날만 (비슷하게 먼 날로 옮기면 이동만 늘어남)
+    const order = ctx.days.map((_, j) => j).filter((j) => j !== k && dist(j) <= limit - 20).sort((a, b) => dist(a) - dist(b));
+    if (!order.length) return -2;                  // 다른 날이 더 멀면 그날이 낫다
+    for (const j of order) {
+      const x = state.days[j], b = bounds(j, n);
+      if (kind === 'sight') {
+        if (p.stay >= LONG_STAY && (b.last || x.ids.some((id) => byId[id].stay >= LONG_STAY))) continue;
+        // 그대로 더하기 → 점수 낮은 곳 하나·둘과 바꾸기
+        const free = x.ids.filter((id) => !isMustId(id)).sort((a, c) => baseScore(byId[a], ctx, j, x) - baseScore(byId[c], ctx, j, x));
+        const tries = [x.ids, x.ids.filter((id) => id !== free[0]), x.ids.filter((id) => id !== free[0] && id !== free[1])];
+        for (const ids of tries) {
+          if (ids.length >= MAX_PER_DAY) continue;
+          const o = bestOrder(j, n, x, [...ids, p.id]);
+          if (o) { x.ids = o.ids; return j; }
+        }
+        // 그래도 안 맞으면 그날(지역은 그대로)을 이 곳을 넣어 다시 채움. 확인할 것이 늘면 되돌림
+        const before = JSON.parse(JSON.stringify(x)), warnB = warnings(j, n, timeline(j, n), ctx).length;
+        const seedJ = { ids: [...x.ids.filter(isMustId), p.id] };
+        SLOTS.forEach((sl) => { if (isMustId(x[sl])) { seedJ[sl] = x[sl]; seedJ[sl + 'Shop'] = x[sl + 'Shop']; } });
+        fillDay(j, ctx, false, seedJ);
+        if (state.days[j].ids.includes(p.id) && warnings(j, n, timeline(j, n), ctx).length <= warnB) return j;
+        state.days[j] = before;
+      } else {
+        const wants = { lunch: b.start <= 13 * 60 + 30 && b.end > 12 * 60 + 30, dinner: b.start <= 19 * 60 && (!b.last || b.end >= DINNER_AT + MEAL_MIN), cafe: !!x.lunch, breakfast: !!x.breakfast };
+        const slots = kind === 'meal' ? ['lunch', 'dinner'] : [kind];
+        for (const sl of slots) {
+          if (isMustId(x[sl]) || (!x[sl] && !wants[sl])) continue;   // 꼭 가고 싶은 곳이 든 끼니는 그대로
+          const next = { ...x, [sl]: m.id, [sl + 'Shop']: m.shop || '' };
+          if (feasible(timeline(j, n, next))) { Object.assign(x, next); return j; }
+        }
+      }
+    }
+    return -1;
+  }
+  const isMustId = (id) => state.must.some((m) => m.id === id);
+
   // 다른 추천: 지역까지 새로 (직접 고른 지역도 풀고, 직전 두 번의 날짜별 지역은 피함)
   function rerollPlan(ctx) {
     reroll = [state.days.map((d) => d.region), ...reroll].slice(0, 2);
@@ -830,9 +908,14 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
 
   // ── 그리기 ──
-  const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`;
-  const regionOpts = (cur) => REGION_OPTIONS.map((r) => opt(r, REGION_BY[r].members ? `${r} 전체 (${REGION_BY[r].short})` : regionLabel(r), cur === r)).join('');
-  const areaSelect = (k, attr) => `<select ${attr}="${k}" aria-label="${k + 1}일차 지역">${regionOpts(state.days[k]?.region)}</select>`;
+  const noteOf = (k) => (areaNote && areaNote.k === k ? `<p class="area-note" role="status">${areaNote.html} <button type="button" data-areaundo>되돌리기</button></p>` : '');
+    const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`;
+  // k: 그날 꼭 가고 싶은 곳 중 그 지역에서 40분 안인 곳 수를 붙임 (지역을 바꿔도 그날에 남는 곳)
+  const regionOpts = (cur, k = -1) => {
+    const mine = k < 0 ? [] : state.must.filter((m) => byId[m.id] && mustDay(m) === k).map((m) => byId[m.id]);
+    return REGION_OPTIONS.map((r) => { const c = mine.filter((p) => awayFrom(r, p) <= MUST_NEAR).length; return opt(r, `${REGION_BY[r].members ? `${r} 전체 (${REGION_BY[r].short})` : regionLabel(r)}${c ? ` · 꼭 ${c}곳` : ''}`, cur === r); }).join('');
+  };
+  const areaSelect = (k, attr) => `<select ${attr}="${k}" aria-label="${k + 1}일차 지역">${regionOpts(state.days[k]?.region, k)}</select>`;
   // 연박한 다음 날 숙소 나서는 시각 (체크아웃하는 날은 체크아웃 시각)
   const startSelect = (k) => `<select class="stay-start" data-prestart="${k}" aria-label="${k + 1}일차 숙소 출발 시각 (연박)">${START_TIMES.map((t) => opt(t === '09:00' ? '' : t, `다음 날 출발 ${t}`, (state.days[k]?.start || '09:00') === t)).join('')}</select>`;
   const preSelect = (k) => `<select class="dc-area" data-prearea="${k}" aria-label="${k + 1}일차 지역"><option value="">지역은 알아서</option>${regionOpts(state.days[k]?.lockRegion ? state.days[k].region : '')}</select>`;
@@ -1117,7 +1200,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const noTag = (no, stay) => (no ? `<b class="ov-no${stay ? ' stay' : ''}">${no}</b>` : '');
       const endLi = (x) => `<li class="end"${x.at ? ` data-row="${k}-${x.at}"` : ''}><time>${hhmm(x.t)}</time><span>${x.cls === 'car' ? '🚗 ' : ''}${esc(x.text)}</span></li>`;
       return `<article class="ov-day d${(k % 7) + 1}" data-day="${k}">
-        <header><span class="dot" aria-hidden="true"></span><b>${k + 1}일차</b><span class="lbl">${esc(ctx.days[k].label)}</span>${areaSelect(k, 'data-ovarea')}</header>
+        <header><span class="dot" aria-hidden="true"></span><b>${k + 1}일차</b><span class="lbl">${esc(ctx.days[k].label)}</span>${areaSelect(k, 'data-ovarea')}</header>${noteOf(k)}
         <p class="ov-ends">운전 약 ${Math.round(tl.drive / 10) * 10}분</p>
         ${tl.rows.length ? `<ol>${ends.head.map(endLi).join('')}${tl.rows.map((r, j) => `<li class="${r.kind}" data-row="${k}-${j}"><time>${hhmm(r.arrive)}</time><span>${noTag(nos.rows[j], r.kind === 'checkin')}${r.kind !== 'sight' ? `<i>${LABELS[r.kind]}</i>` : ''}${esc(r.kind === 'checkin' ? `${r.p.name} 숙소` : r.p.name)}${mustTag(r, k)}</span></li>`).join('')}${ends.tail.map(endLi).join('')}</ol>` : '<p class="plan-empty">이날은 시간이 짧아 비워 뒀어요.</p>'}
         ${warn.length ? `<p class="ov-warn">확인할 것 ${warn.length}개</p>` : ''}
@@ -1138,7 +1221,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   function renderDay(ctx, i, day) {
     const n = ctx.days.length;
     el.dayTabs.innerHTML = ctx.days.map((d, k) => { const x = state.days[k]; return `<button type="button" role="tab" aria-selected="${k === i}" data-day="${k}"><b>${k + 1}일차</b><span>${esc(d.label)}${x.region ? ' · ' + esc(x.region) : ''}</span><i>${x.ids.length}곳${x.breakfast ? ' · 아침' : ''}${x.lunch ? ' · 점심' : ''}${x.cafe ? ' · 카페' : ''}${x.dinner ? ' · 저녁' : ''}</i></button>`; }).join('');
-    el.dayArea.innerHTML = `<label for="dayAreaSel">이 날 지역 <span>바꾸면 그날 일정을 새로 채워요 (되돌리기 가능)</span></label>${areaSelect(i, 'data-dayarea').replace('<select ', '<select id="dayAreaSel" ')}`;
+    el.dayArea.innerHTML = `<label for="dayAreaSel">이 날 지역 <span>바꾸면 그날 일정을 새로 채워요 (되돌리기 가능)</span></label>${areaSelect(i, 'data-dayarea').replace('<select ', '<select id="dayAreaSel" ')}${noteOf(i)}`;
     el.dayMap.innerHTML = mapSvg([i], ctx, `${i + 1}일차 동선 지도`);
 
     const tl = timeline(i, n);
@@ -1471,11 +1554,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     else if (t === el.fillBtn) fillDay(state.active, ctx, true);
     else if (t === el.planAllBtn) { reroll = []; planAll(ctx); render(); scrollTo(el.ovSec); return; }
     else if (t === el.reroll) { rerollPlan(ctx); render(); return; }
-    else if (t === el.undo) { if (undo) { state.days = undo; undo = null; } }
+    else if (t === el.undo || t.dataset.areaundo !== undefined) { if (undo) { state.days = undo; undo = null; } areaNote = null; }
     else if (t === el.copyBtn) return copy(asText(), t);
     else if (t === el.barBtn) { scrollTo(el.ovSec); return; }
     else return;
     if (!keepUndo) undo = null;
+    if (!undo || t === el.planAllBtn || t === el.reroll) areaNote = null;
     render();
   });
   el.root.addEventListener('change', (e) => {
@@ -1490,9 +1574,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     } else if (s.dataset.ovarea !== undefined || s.dataset.dayarea !== undefined) {
       const k = +(s.dataset.ovarea ?? s.dataset.dayarea), d = state.days[k];
       undo = JSON.parse(JSON.stringify(state.days));        // 지역을 바꾸기 전 상태로 되돌릴 수 있게
-      d.region = s.value; d.lockRegion = true;
-      fillDay(k, ctx, false);
+      changeRegion(k, s.value, ctx);
       state.active = k;
+      render();
+      return;
     } else if (s.dataset.prearea !== undefined) {
       const d = state.days[+s.dataset.prearea];
       d.lockRegion = !!s.value; if (s.value) d.region = s.value;
@@ -1516,6 +1601,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     else if (s === el.breakfastOn) { state.breakfast = s.checked; dirty = true; }
     else if (s === el.cafeOn) { state.cafe = s.checked; dirty = true; }
     else return;
+    areaNote = null;
     render();
   });
 
@@ -1554,5 +1640,5 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.mustQ.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => runSearch(el.mustQ.value), 300); });
     el.mustQ.closest?.('form')?.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(tm); runSearch(el.mustQ.value); });
   }
-  return { render, loadParam, items, debug, plan: () => planAll(getContext()), _test: { reroll: () => rerollPlan(getContext()), slotOptions, timeline, feasible, slotPlace, shareParam, get state() { return state; } }, get nDays() { return state.nDays; } };
+  return { render, loadParam, items, debug, plan: () => planAll(getContext()), _test: { reroll: () => rerollPlan(getContext()), area: (k, r) => { changeRegion(k, r, getContext()); return areaNote; }, oldArea: (k, r) => { state.days[k].region = r; fillDay(k, getContext(), false); }, slotOptions, timeline, feasible, slotPlace, shareParam, get state() { return state; } }, get nDays() { return state.nDays; } };
 }
