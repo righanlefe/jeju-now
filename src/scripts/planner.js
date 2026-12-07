@@ -203,6 +203,20 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const STOP_KINDS = ['sight', 'cafe'];
   const okXshop = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => typeof v === 'string' && v && k.length <= 60).map(([k, v]) => [k, v.slice(0, 60)]).slice(0, 8));
   const isXcafe = (id) => !!byId[id] && kindOf(byId[id]) === 'cafe';
+  const MAX_CAFES = 10;   // 카페 투어: 하루에 더 넣을 수 있는 카페 수 (관광지 수와 따로)
+  const nSights = (d) => d.ids.filter((id) => !isXcafe(id)).length;
+  // 같은 카페 거리 안의 가게도 따로따로 넣을 수 있게 가게마다 일정용 장소를 만듦
+  function shopStop(did, name) {
+    const d = byId[did];
+    if (!d || !name) return null;
+    const id = `s:${did}#${name}`;
+    if (byId[id]) return byId[id];
+    const sh = shopsOf(did).find((x) => x.name === name);
+    const p = { ...d, id, name: `${name} (${d.name})`, shop: name, base: did, shops: [], text: sh?.text || d.text || '' };
+    byId[id] = p; AREA[id] = AREA[did];
+    return p;
+  }
+  const okStopId = (x) => (typeof x !== 'string' ? '' : x.startsWith('s:') ? (shopStop(...x.slice(2).split('#'))?.id || '') : x);
   const okSlot = (id, kind) => (byId[id] && kindOf(byId[id]) === kind ? id : '');
   // 식당가(점심·저녁)·카페 거리 안에서 고른 실제 가게: 그 동네에 있는 가게 이름만
   const shopsOf = (id) => (byId[id]?.shops || []).filter((x) => x && x.name);
@@ -261,7 +275,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   state.days = (state.days || []).map((d) => ({
     concepts: okConcepts(d.concepts).length ? okConcepts(d.concepts) : okConcepts(state.concepts),
     region: REGION_BY[d.region] ? d.region : '', lockRegion: !!d.lockRegion && !!REGION_BY[d.region],
-    ids: (d.ids || []).filter((id) => byId[id] && STOP_KINDS.includes(kindOf(byId[id]))), xshop: okXshop(d.xshop),
+    ids: (d.ids || []).map(okStopId).filter((id) => byId[id] && STOP_KINDS.includes(kindOf(byId[id]))), xshop: okXshop(d.xshop),
     lunch: okSlot(d.lunch, 'meal'), cafe: okSlot(d.cafe, 'cafe'), dinner: okSlot(d.dinner, 'meal'),
     lunchShop: d.lunchShop || '', cafeShop: d.cafeShop || '', dinnerShop: d.dinnerShop || '', start: okStart(d.start),
     breakfast: okSlot(d.breakfast, 'meal'), breakfastShop: d.breakfastShop || '', ...okPins(d), fix: okFix(d.fix),
@@ -269,7 +283,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   state.days.forEach((d) => { if (!d.region && d.ids.length) d.region = AREA[d.ids[0]]; });   // 예전 4개 지역 이름 → 새 지역
   state.days.forEach((d) => fixShops(d));
   let fixOpen = '';
-  let cafeAdd = false;   // 먹을 곳 > 카페: 고르면 첫 카페를 바꾸지 않고 하나 더 넣기
+  let cafeAdd = false;
+  let routeCheck = false;   // 다듬기에서 순서·장소를 직접 바꾼 뒤: 동선이 꼬였으면 '가장 짧은 순서로' 안내   // 먹을 곳 > 카페: 고르면 첫 카페를 바꾸지 않고 하나 더 넣기
   // 다듬기 '바꾸기'에서 이름으로 찾기
   const dsw = { q: '', res: null, busy: false, seq: 0, items: new Map(), for: '' };   // 다듬기에서 시간 고정 칸을 연 곳 (관광지 id 또는 식사 칸)
   let undo = null, swapOpen = '', dirty = false, lastRecDay = -1, reroll = [], areaNote = null, sideTab = 'rec';   // areaNote: 지역을 바꾼 뒤 꼭 가고 싶은 곳 안내 {k, html}
@@ -1065,7 +1080,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (!o) return null;
     const dayBtns = (id) => {
       const p = byId[id];
-      const near = state.days.map((d, k) => { const pts = [...d.ids.map((x) => byId[x]), bounds(k, n).from, bounds(k, n).to].filter(Boolean); return { k, m: pts.length ? Math.min(...pts.map((q) => travelMin(q, p))) : 99, full: d.ids.length >= MAX_PER_DAY }; });
+      const near = state.days.map((d, k) => { const pts = [...d.ids.map((x) => byId[x]), bounds(k, n).from, bounds(k, n).to].filter(Boolean); return { k, m: pts.length ? Math.min(...pts.map((q) => travelMin(q, p))) : 99, full: nSights(d) >= MAX_PER_DAY }; });
       const best = near.filter((x) => !x.full).sort((a, b) => a.m - b.m)[0];
       return near.map(({ k, m, full }) => `<button type="button" class="d${(k % 7) + 1}${best?.k === k ? ' best' : ''}" data-ovadd="${k}" data-id="${esc(id)}" ${full ? 'disabled title="이미 가득 찼어요"' : ''}><b>${k + 1}일차</b><i>${best?.k === k ? '가까운 날 · ' : ''}약 ${m}분</i></button>`).join('');
     };
@@ -1136,21 +1151,22 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   function ovSwapTo(row, it, ctx) {
     const n = ctx.days.length, [k, j] = row.split('-').map(Number), d = state.days[k], r = timeline(k, n).rows[j];
     if (!r || !it) return '';
-    const p = it.id.startsWith('k:') ? useExt(it) : byId[it.id];
+    let p = it.id.startsWith('k:') ? useExt(it) : byId[it.id];
+    if (p && r.extra && it.shop) p = shopStop(p.id, it.shop);
     if (!p) return '';
     const old = r.p.name, now = it.shop || p.name;
     if (r.kind === 'sight' || r.extra) {
       if (p.id === r.p.id && !it.shop) return '';
       if (p.id !== r.p.id) dropAll(p.id);
       d.ids = d.ids.map((x) => (x === r.p.id ? p.id : x));
-      if (r.extra) { const xs = { ...(d.xshop || {}) }; delete xs[r.p.id]; if (it.shop) xs[p.id] = it.shop; d.xshop = xs; }
-      const o = bestOrder(k, n, d, d.ids);
-      if (o) d.ids = o.ids;
-      return `${k + 1}일차 ${josa(old, '을', '를')} ${ro(now)} 바꿨어요.${o ? '' : ' 시간이 빠듯해요. 그날 \'확인할 것\'을 봐 주세요.'}`;
+      reopt(k, n);
+      const ok = feasible(timeline(k, n));
+      return `${k + 1}일차 ${josa(old, '을', '를')} ${ro(now)} 바꾸고 동선을 가장 짧게 다시 맞췄어요.${ok ? '' : ' 시간이 빠듯해요. 그날 \'확인할 것\'을 봐 주세요.'}`;
     }
     ['breakfast', 'lunch', 'cafe', 'dinner'].forEach((x) => { if (x !== r.kind && d[x] === p.id && !it.shop) { d[x] = ''; d[x + 'Shop'] = ''; } });
     d[r.kind] = p.id; d[r.kind + 'Shop'] = it.shop || '';
-    return `${k + 1}일차 ${josa(LABELS[r.kind], '을', '를')} ${ro(now)} 바꿨어요.`;
+    reopt(k, n);
+    return `${k + 1}일차 ${josa(LABELS[r.kind], '을', '를')} ${ro(now)} 바꾸고 동선을 다시 맞췄어요.`;
   }
   // 지도에 보이는 범위의 카카오맵 관광명소 (최대 45곳씩, 같은 범위는 한 번만)
   // 처음에는 섬을 여섯 구역으로 나눠 구역마다 찾아 고르게 (한 번에 찾으면 유명한 몇 곳만 나옴)
@@ -1261,14 +1277,23 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // 받침에 따라 을/를 · 은/는
   const josa = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1); return `${w}${c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b}`; };
   const dropAll = (id) => state.days.forEach((d) => { d.ids = d.ids.filter((x) => x !== id); if (d.xshop?.[id]) { d.xshop = { ...d.xshop }; delete d.xshop[id]; } ['breakfast', 'lunch', 'cafe', 'dinner'].forEach((k) => { if (d[k] === id) { d[k] = ''; d[k + 'Shop'] = ''; } }); });
+  // 그날 순서를 가장 짧게 (시간 고정은 지킴, 직접 옮긴 점심·카페 자리는 풀고)
+  function reopt(k, n) {
+    const d = state.days[k];
+    if (d.ids.length < 2) return;
+    Object.assign(d, okPins());
+    const o = bestOrder(k, n, d, d.ids) || leastLate(k, n, d, d.ids);
+    d.ids = o ? o.ids : routeOrder(d.ids.map((id) => byId[id]), bounds(k, n).from).map((p) => p.id);
+  }
   function ovAdd(k, id, ctx) {
     const n = ctx.days.length, d = state.days[k], p = byId[id];
     if (!p) return '';
-    if (d.ids.length >= MAX_PER_DAY && !d.ids.includes(id)) return `${k + 1}일차는 이미 ${MAX_PER_DAY}곳이에요. 한 곳을 빼고 넣어 주세요.`;
+    if (nSights(d) >= MAX_PER_DAY && !d.ids.includes(id)) return `${k + 1}일차는 이미 ${MAX_PER_DAY}곳이에요. 한 곳을 빼고 넣어 주세요.`;
     dropAll(id);
-    const o = bestOrder(k, n, d, [...d.ids, id]);
-    d.ids = o ? o.ids : routeOrder([...d.ids, id].map((x) => byId[x]), bounds(k, n).from).map((x) => x.id);
-    return o ? `${josa(p.name, '을', '를')} ${k + 1}일차에 넣었어요.` : `${josa(p.name, '을', '를')} ${k + 1}일차에 넣었는데 시간이 빠듯해요. 그날 '확인할 것'을 봐 주세요.`;
+    d.ids = [...d.ids, id];
+    reopt(k, n);
+    const o = feasible(timeline(k, n));
+    return o ? `${josa(p.name, '을', '를')} ${k + 1}일차에 넣고 동선을 가장 짧게 맞췄어요.` : `${josa(p.name, '을', '를')} ${k + 1}일차에 넣었는데 시간이 빠듯해요. 그날 '확인할 것'을 봐 주세요.`;
   }
 
   // ── 그리기 ──
@@ -1689,13 +1714,19 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.dayPlan.innerHTML = tl.rows.length
       ? `<ol class="plan-list">${air.head.map(airLi).join('')}${rowsHtml}${endLabel}</ol>`
       : `<p class="plan-empty">${startLabel}. 아래에서 <b>담기</b>를 누르거나 <b>자동으로 채우기</b>를 눌러 보세요.</p>`;
-    const warn = warnings(i, n, tl, ctx);
-    el.dayWarn.innerHTML = warn.map((w) => `<p>${esc(w)}</p>`).join('');
-    el.dayWarn.hidden = !warn.length;
+    const ci = checkinAdvice(i, n, tl);
+    const warn = warnings(i, n, tl, ctx).filter((w) => !(ci && w.startsWith('체크인하러')));
+    el.dayWarn.innerHTML = (ci ? `<p class="ci-advice">${esc(ci.text)} <button type="button" class="btn" data-setcheckin="${i}" data-v="${esc(ci.v)}">체크인 '${esc(ci.v || '일정 마치고')}'${ci.v ? '으로' : '로'} 바꾸기</button></p>` : '') + warn.map((w) => `<p>${esc(w)}</p>`).join('');
+    el.dayWarn.hidden = !warn.length && !ci;
+    // 직접 바꾼 뒤 동선이 꼬였으면 팝업
+    const pop = routeCheck ? tangle(i, n, day, tl) : null;
+    if (!pop) routeCheck = false;
+    el.dayPlan.querySelector('.route-pop')?.remove();
+    if (pop) el.dayPlan.insertAdjacentHTML('beforeend', `<div class="route-pop" role="alert"><button type="button" class="x" data-popclose aria-label="닫기">✕</button><b>동선이 꼬였어요</b><p>지금 순서는 가장 짧은 순서보다 운전이 약 ${pop}분 더 걸려요. <b>가장 짧은 순서로</b>를 누르면 순서를 다시 맞춰요.</p><p class="sub">공연·식당 예약처럼 이 시간에 꼭 가야 하는 곳이 있으면, 먼저 그 줄의 <b>⏰ 시간 고정</b>을 누른 뒤 정렬하세요.</p><div><button type="button" class="btn" data-sortnow>가장 짧은 순서로</button><button type="button" class="btn ghost" data-popclose>이대로 둘게요</button></div></div>`);
     el.dayCount.textContent = `${day.ids.filter((id) => !isXcafe(id)).length}곳 · 운전 약 ${tl.drive}분`;
     el.sortBtn.disabled = day.ids.length < 2;
     el.clearBtn.disabled = !day.ids.length && !day.breakfast && !day.lunch && !day.cafe && !day.dinner;
-    el.fillBtn.disabled = day.ids.length >= MAX_PER_DAY && day.lunch;
+    el.fillBtn.disabled = nSights(day) >= MAX_PER_DAY && day.lunch;
 
     // 먹을 곳: 식사 칸(탭) → 그날 동선에 맞는 식당가 → 그 식당가 가게
     const k = mealFocus(), label = SLOTS[k];
@@ -1717,7 +1748,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     // 구경할 곳 추천 (그날 지역 + 가까운 곳) — 검색하면 찾은 곳
     const R = side.rec;
     if (R.res) {
-      const full = day.ids.length >= MAX_PER_DAY;
+      const full = nSights(day) >= MAX_PER_DAY;
       R.res.forEach((it) => side.items.set(it.key, it));
       el.recTitle.textContent = '찾은 곳';
       el.recCount.textContent = `${R.res.length}곳${R.busy ? ' · 카카오맵에서 더 찾는 중…' : ''}`;
@@ -1735,7 +1766,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const list = candidates(ctx, i, day);
     // 모두 보여 주고 목록 안에서 스크롤. 이 날 담은 곳은 일정 순서대로 맨 위에
     const shown = [...day.ids.map((id) => list.find((x) => x.p.id === id) || (byId[id] && { p: byId[id], used: false, inArea: inRegion(id, day.region) })).filter(Boolean), ...list.filter((x) => !day.ids.includes(x.p.id))];
-    const full = day.ids.length >= MAX_PER_DAY;
+    const full = nSights(day) >= MAX_PER_DAY;
     el.recTitle.textContent = `${day.region || '전체'} 근처 · 더 담을 곳`;
     el.recCount.textContent = `${list.length}곳`;
     el.recs.innerHTML = shown.map(({ p, used, inArea }) => {
@@ -1806,6 +1837,40 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     }).join('') + `<li class="shop-more"><a href="${map(`${dp.name.replace(/ 식당가| 카페거리| 해변 카페| 해안 카페| 바다 카페| 카페/g, '')} ${k === 'cafe' ? '카페' : '맛집'}`)}" target="_blank" rel="noopener">${shops.length ? '다른 가게도' : '아직 등록된 가게가 없어요.'} 지도에서 ${esc(dp.name)} ${k === 'cafe' ? '카페' : '맛집'} 찾아보기 ↗</a></li>`;
   }
 
+  // 지금 순서가 가장 짧은 순서보다 운전이 10분 넘게 더 걸리면 그 차이 (꼬임)
+  function tangle(i, n, day, tl) {
+    if (day.ids.length < 2) return null;
+    const o = day.ids.length <= 6 ? bestOrder(i, n, { ...day, ...okPins() }, day.ids) : null;
+    if (!o) return null;
+    const best = timeline(i, n, { ...day, ...okPins(), ids: o.ids }).drive;
+    return tl.drive - best >= 10 ? tl.drive - best : null;
+  }
+  // 체크인 때문에 숙소에 들렀다 나오느라 돌아가면: 알리고 가장 좋은 체크인 시각을 추천
+  function checkinAdvice(i, n, tl) {
+    const j = tl.rows.findIndex((r) => r.kind === 'checkin');
+    if (j < 0 || i >= n - 1) return null;
+    const r = tl.rows[j], prev = tl.rows[j - 1]?.p || tl.b.from, nx = tl.rows[j + 1]?.p;
+    if (!prev || !nx) return null;   // 마지막에 체크인하면 돌아가는 게 아님
+    const detour = r.move + tl.rows[j + 1].move - travelMin(prev, nx);
+    if (detour < 25) return null;
+    const day = state.days[i], cur = state.checkin[i];
+    const driveWith = (v) => {
+      state.checkin[i] = v;
+      const o = day.ids.length <= 5 ? bestOrder(i, n, day, day.ids) : null;
+      const t2 = timeline(i, n, o ? { ...day, ids: o.ids } : day);
+      return { v, drive: t2.drive, ok: feasible(t2) };
+    };
+    let opts;
+    try { opts = ['', ...CHECKIN_TIMES].map(driveWith); } finally { state.checkin[i] = cur; }
+    const base = opts.find((x) => x.v === cur) || driveWith(cur);
+    state.checkin[i] = cur;
+    // 운전이 같으면 '일정 마치고'(늦은 시각을 고르는 것과 같음) → 그다음은 이른 시각
+    const best = opts.filter((x) => x.ok || !base.ok).sort((a, b) => a.drive - b.drive || (a.v ? 1 : 0) - (b.v ? 1 : 0))[0];
+    if (!best || best.v === cur || base.drive - best.drive < 15) return null;
+    let label = best.v;
+    if (!best.v) { state.checkin[i] = ''; const t2 = timeline(i, n); state.checkin[i] = cur; label = `일정 마치고 (숙소 도착 약 ${hhmm(Math.ceil(t2.finish / 10) * 10)})`; }
+    return { v: best.v, label, text: `숙소 체크인(${cur}) 때문에 동선이 꼬여요. 체크인하러 숙소에 들렀다 나오느라 운전이 약 ${detour}분 늘어요. 체크인을 '${label}'${best.v ? '으로' : '로'} 바꾸면 운전이 약 ${base.drive - best.drive}분 줄어요.` };
+  }
   // 다듬기 '바꾸기' 안의 검색: 찾은 곳으로 그 자리만 바꿈 (동선은 '가장 짧은 순서로'로)
   function dswapHtml(from) {
     if (dsw.for !== from) Object.assign(dsw, { q: '', res: null, busy: false, for: from });
@@ -1884,7 +1949,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       state.days = (o.d || []).map(([r, ids, l, dn, c, cs, lk, sh, st, bf, fx]) => ({
         concepts: okConcepts(cs).length ? okConcepts(cs) : old, lockRegion: !!lk && !!REGION_BY[r],
         region: REGION_BY[r] ? r : '',
-        ids: (ids || []).filter((id) => byId[id] && STOP_KINDS.includes(kindOf(byId[id]))).slice(0, MAX_PER_DAY), xshop: okXshop(bf?.[5]),
+        ids: (ids || []).map(okStopId).filter((id) => byId[id] && STOP_KINDS.includes(kindOf(byId[id]))).slice(0, MAX_PER_DAY + MAX_CAFES), xshop: okXshop(bf?.[5]),
         lunch: okSlot(l, 'meal'), dinner: okSlot(dn, 'meal'), cafe: okSlot(c, 'cafe'),
         lunchShop: sh?.[0] || '', cafeShop: sh?.[1] || '', dinnerShop: sh?.[2] || '', start: okStart(st),
         breakfast: okSlot(bf?.[0], 'meal'), breakfastShop: bf?.[1] || '', ...okPins({ lunchAt: bf?.[2], cafeAt: bf?.[3], cafeFirst: bf?.[4] }), fix: okFix(fx),
@@ -1990,7 +2055,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         if (oa.dataset.ovdel !== undefined) {
           const d = state.days[+oa.dataset.ovdel], id = oa.dataset.id, kind = oa.dataset.kind;
           if (kind === 'sight') d.ids = d.ids.filter((x) => x !== id); else { d[kind] = ''; d[kind + 'Shop'] = ''; }
-          ov.msg = `${josa(byId[id]?.name || '', '을', '를')} ${+oa.dataset.ovdel + 1}일차에서 뺐어요. 되돌리기로 다시 넣을 수 있어요.`;
+          reopt(+oa.dataset.ovdel, ctx.days.length);
+          ov.msg = `${josa(byId[id]?.name || '', '을', '를')} ${+oa.dataset.ovdel + 1}일차에서 빼고 동선을 다시 맞췄어요. 되돌리기로 다시 넣을 수 있어요.`;
         } else if (oa.dataset.ovswapto) {
           ov.msg = ovSwapTo(ov.swap.row, ov.swap.items.get(oa.dataset.ovswapto), ctx);
         } else {
@@ -2044,6 +2110,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     else if (t.dataset.day !== undefined) { state.active = +t.dataset.day; state.showAll = false; swapOpen = ''; fixOpen = ''; }
     else if (t.dataset.edit !== undefined) { state.active = +t.dataset.edit; state.showAll = false; swapOpen = ''; render(); scrollTo(el.editSec); return; }
     else if (t.dataset.swap) swapOpen = swapOpen === t.dataset.swap ? '' : t.dataset.swap;
+    else if (t.dataset.sortnow !== undefined) { routeCheck = false; el.sortBtn.click(); return; }
+    else if (t.dataset.popclose !== undefined) { routeCheck = false; el.dayPlan.querySelector('.route-pop')?.remove(); return; }
+    else if (t.dataset.setcheckin !== undefined) {
+      state.checkin[+t.dataset.setcheckin] = t.dataset.v; dirty = true;
+      const n = ctx.days.length, o = day.ids.length <= 6 ? bestOrder(state.active, n, { ...day, ...okPins() }, day.ids) : null;
+      if (o) Object.assign(day, okPins(), { ids: o.ids });
+    }
     else if (t.dataset.fixopen) fixOpen = fixOpen === t.dataset.fixopen ? '' : t.dataset.fixopen;
     else if (t.dataset.fixset) {
       const v = t.closest('.fix-edit')?.querySelector('input')?.value || '';
@@ -2058,12 +2131,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       state.days.forEach((d, k) => { if (d !== day) d.ids = d.ids.filter((x) => x !== to); });
       day.ids = day.ids.filter((x) => x !== to || x === from).map((x) => (x === from ? to : x));
       swapOpen = ''; Object.assign(dsw, { q: '', res: null, busy: false, for: '' });
+      routeCheck = true;
     }
     else if (t.dataset.add || t.dataset.addext) {
       let id = t.dataset.add;
       if (!id) { const p = useExt(side.items.get(t.dataset.addext)); if (!p) return; id = p.id; }   // 카카오맵에서 찾은 곳
       if (day.ids.includes(id)) day.ids = day.ids.filter((x) => x !== id);
-      else if (day.ids.length < MAX_PER_DAY) {
+      else if (nSights(day) < MAX_PER_DAY) {
         removeEverywhere(id);
         const o = bestOrder(state.active, ctx.days.length, day, [...day.ids, id]);   // 시간이 맞는 자리에 끼워 넣음
         day.ids = o ? o.ids : [...day.ids, id];
@@ -2085,16 +2159,15 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       cafeAdd = t.dataset.cafemode === '1';
     } else if (cafeAdd && day.cafe && (t.dataset.slot === 'cafe' && t.dataset.id || t.dataset.shopk === 'cafe' || t.dataset.mealext && mealFocus() === 'cafe')) {
       // 카페 하나 더: 일정 줄에 넣고 시간이 맞는 자리로 (같은 곳이면 가게 이름만 바꿈)
-      const p = t.dataset.mealext ? useExt(side.items.get(t.dataset.mealext)) : byId[t.dataset.id || t.dataset.shopd];
-      if (!p) return;
-      const shop = t.dataset.shop || '';
-      if (p.id === day.cafe) { day.cafeShop = shop; }   // 첫 카페와 같은 카페 거리면 그 카페의 가게만 바꿈
-      else if (!day.ids.includes(p.id)) {
-        if (day.ids.length >= MAX_PER_DAY) { el.dayWarn.hidden = false; el.dayWarn.innerHTML = `<p>이날은 이미 ${MAX_PER_DAY}곳이에요. 한 곳을 빼고 넣어 주세요.</p>`; return; }
-        const o = bestOrder(state.active, ctx.days.length, day, [...day.ids, p.id]);
-        day.ids = o ? o.ids : [...day.ids, p.id];
-      }
-      if (p.id !== day.cafe) { day.xshop = { ...(day.xshop || {}) }; if (shop) day.xshop[p.id] = shop; else delete day.xshop[p.id]; }
+      const base = t.dataset.mealext ? useExt(side.items.get(t.dataset.mealext)) : byId[t.dataset.id || t.dataset.shopd];
+      if (!base) return;
+      const shop = t.dataset.shop || '', p = shop ? shopStop(base.id, shop) : base;   // 가게를 골랐으면 가게 하나가 한 곳
+      if (!p || (p.id === day.cafe && !day.cafeShop) || (shop && base.id === day.cafe && day.cafeShop === shop)) return;   // 이미 첫 카페
+      if (day.ids.includes(p.id)) return;
+      if (day.ids.filter(isXcafe).length >= MAX_CAFES) { el.dayWarn.hidden = false; el.dayWarn.innerHTML = `<p>카페는 하루에 ${MAX_CAFES + 1}곳까지 넣을 수 있어요.</p>`; return; }
+      const o = day.ids.length < 6 ? bestOrder(state.active, ctx.days.length, day, [...day.ids, p.id]) : null;
+      day.ids = o ? o.ids : [...day.ids, p.id];
+      routeCheck = true;
     } else if (t.dataset.slot) {
       const k = t.dataset.slot, id = t.dataset.id;
       state.mealFocus = k;
@@ -2118,8 +2191,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const pin = meal(seq[a]) || meal(seq[b]);
       [seq[a], seq[b]] = [seq[b], seq[a]];
       applySeq(day, seq, pin || day.lunchAt != null || day.cafeAt != null);
+      routeCheck = true;
     }
     else if (t === el.sortBtn) {
+      routeCheck = false;
       const n = ctx.days.length, hasFix = Object.keys(day.fix || {}).length > 0;
       Object.assign(day, okPins());
       const o = bestOrder(state.active, n, day, day.ids) || (hasFix ? leastLate(state.active, n, day, day.ids) : null);
@@ -2144,14 +2219,15 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     if (s.dataset.ovmove !== undefined) {
       if (s.value === '') return;
       undo = JSON.parse(JSON.stringify(state.days)); areaNote = null;
-      const id = s.dataset.id;
-      ov.msg = ovAdd(+s.value, id, ctx).replace('넣었어요', '옮겼어요').replace('넣었는데', '옮겼는데');
+      const id = s.dataset.id, from = +s.dataset.ovmove;
+      ov.msg = ovAdd(+s.value, id, ctx).replace('넣고', '옮기고').replace('넣었는데', '옮겼는데');
+      reopt(from, ctx.days.length);
       ov.open = '';
       render(); return;
     }
     if (s.dataset.move !== undefined && s.value !== '') {
       const id = s.dataset.move, k = +s.value, to = state.days[k];
-      if (to.ids.length >= MAX_PER_DAY) { s.value = ''; el.dayWarn.hidden = false; el.dayWarn.innerHTML = `<p>${k + 1}일차는 이미 ${MAX_PER_DAY}곳이에요. 한 곳을 빼고 옮겨 주세요.</p>`; return; }
+      if (nSights(to) >= MAX_PER_DAY) { s.value = ''; el.dayWarn.hidden = false; el.dayWarn.innerHTML = `<p>${k + 1}일차는 이미 ${MAX_PER_DAY}곳이에요. 한 곳을 빼고 옮겨 주세요.</p>`; return; }
       state.days[state.active].ids = state.days[state.active].ids.filter((x) => x !== id);
       const o = bestOrder(k, ctx.days.length, to, [...to.ids, id]);
       to.ids = o ? o.ids : [...to.ids, id];

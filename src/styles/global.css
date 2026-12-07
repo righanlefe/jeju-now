@@ -890,3 +890,16 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .cafe-more span { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 8px; border-radius: 999px; background: var(--tint); }
 .cafe-more span button { border: 0; background: none; cursor: pointer; color: var(--sub); font-size: .75rem; padding: 2px 4px; }
 .cafe-more.tip { font-weight: 400; color: var(--sub); font-size: .75rem; }
+
+/* 다듬기: 동선이 꼬였을 때 팝업 (그날 일정을 보는 동안 화면 아래쪽에 붙어 있음) */
+.route-pop { position: sticky; bottom: 76px; z-index: 6; margin-top: 12px; padding: 14px 16px 12px; border-radius: 12px; background: #1b1b1f; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.28); display: grid; gap: 6px; }
+.route-pop b { font-size: .9375rem; }
+.route-pop p { margin: 0; font-size: .8125rem; line-height: 1.5; color: #e9e9ee; }
+.route-pop p b { font-size: inherit; color: #fff; }
+.route-pop p.sub { color: #b9b9c2; }
+.route-pop div { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.route-pop .btn { width: auto; flex: none; padding: 8px 14px; font-size: .8125rem; background: var(--accent, #ff7a1a); color: #fff; border: 0; }
+.route-pop .btn.ghost { background: transparent; color: #fff; border: 1px solid #55555f; }
+.route-pop .x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; background: none; color: #aaa; cursor: pointer; }
+.ci-advice { display: grid; gap: 8px; }
+.ci-advice .btn { justify-self: start; width: auto; padding: 7px 14px; font-size: .8125rem; }
