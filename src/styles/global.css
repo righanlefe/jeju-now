@@ -918,3 +918,10 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .stays-list label.stay-bf { display: flex; align-items: center; gap: 8px; padding: 2px 2px 0; font-size: .8125rem; font-weight: 600; color: var(--fg); cursor: pointer; }
 .stays-list .stay-bf input { width: 18px; height: 18px; flex: none; margin: 0; padding: 0; accent-color: var(--accent-ink); }
 .stays-list .stay-bf span { margin-left: auto; font-weight: 400; color: var(--sub); font-size: .75rem; }
+
+/* 숙소 안 정했을 때: 동선 좋은 숙소 지역 */
+.stay-advice { margin: 10px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent-ink); background: var(--tint); border-radius: 0 10px 10px 0; }
+.stay-advice p { margin: 0 0 6px; font-size: .875rem; line-height: 1.65; color: var(--fg); }
+.stay-advice .sa-h { font-size: .75rem; color: var(--sub); margin-bottom: 4px; }
+.stay-advice .sa-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.stay-advice .sa-acts .btn { padding: 8px 12px; font-size: .8125rem; }

@@ -1680,6 +1680,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         <button type="button" class="ov-edit" data-edit="${k}">이 날 다듬기 →</button>
       </article>`;
     }).join('');
+    stayAdvice(n, ctx);
     busPromo(n);
     el.ovAside.textContent = `총 운전 약 ${Math.round(totalDrive / 60 * 2) / 2}시간`;
     // 예상 관람료 (어른 1인, 금액을 입력한 곳만)
@@ -1690,6 +1691,39 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.feeTotal.textContent = `예상 관람료 (어른 1인) ${won(priced.reduce((s, p) => s + Number(p.fee.adult), 0))}${unknown.length ? ` + 금액 미확인 ${unknown.length}곳 (${unknown.map((p) => p.name).join(', ')})` : ''}`;
     const total = state.days.reduce((s, d) => s + d.ids.length, 0);
     el.barText.textContent = `${total}곳 · ${n === 1 ? '당일' : `${n - 1}박 ${n}일`}`;
+  }
+
+  // 숙소를 아직 안 정한 밤: 지금 일정으로 운전이 가장 짧아지는 숙소 지역 (그날 마지막 곳 → 숙소 → 다음 날 첫 곳)
+  function stayAdvice(n, ctx) {
+    const box = el.stayAdvice;
+    if (!box) return;
+    const open = Array.from({ length: Math.max(0, n - 1) }, (_, k) => k).filter((k) => !state.stays[k]);
+    box.hidden = !open.length || !anyPlan();
+    if (box.hidden) { box.innerHTML = ''; return; }
+    const AREAS = STAYS.filter((x) => x.lat);
+    const keep = state.stays.slice();
+    const driveOf = (days) => days.reduce((sum, k) => sum + timeline(k, n).drive, 0);
+    const touched = [...new Set(open.flatMap((k) => [k, k + 1]))];
+    let one = [], per = [], perD = 0;
+    try {
+      // 한 곳에 계속 묵는다면 (안 정한 밤 모두 같은 곳)
+      one = AREAS.map((a) => { open.forEach((k) => { state.stays[k] = a.key; }); const d = driveOf(touched); open.forEach((k) => { state.stays[k] = ''; }); return { a, d }; }).sort((x, y) => x.d - y.d);
+      // 밤마다 따로 고른다면
+      per = open.map((k) => {
+        const r = AREAS.map((a) => { state.stays[k] = a.key; const d = driveOf([k, k + 1]); state.stays[k] = ''; return { a, d }; }).sort((x, y) => x.d - y.d);
+        return { k, best: r[0], next: r[1] };
+      });
+      per.forEach((x) => { state.stays[x.k] = x.best.a.key; }); perD = driveOf(touched); open.forEach((k) => { state.stays[k] = ''; });
+    } finally { state.stays = keep; }
+    const nm = (a) => esc(a.name);
+    const night = (k) => `${k + 1}박 ${esc(ctx.days[k].label)}`;
+    const diff = one[1] ? Math.round((one[1].d - one[0].d) / open.length / 5) * 5 : 0;
+    const perGain = Math.round((one[0].d - perD) / 5) * 5;
+    const split = per.length > 1 && new Set(per.map((x) => x.best.a.key)).size > 1 && perGain >= 15;   // 옮겨서 15분 넘게 줄 때만
+    box.innerHTML = `<p class="sa-h">숙소를 아직 정하지 않았다면</p>
+      <p>지금 일정으로는 <b>${nm(one[0].a)}</b>에 묵을 때 동선이 가장 좋아요${diff >= 10 ? ` (다음으로 좋은 ${nm(one[1].a)}보다 하루 운전이 약 ${diff}분 짧아요)` : one[1] ? ` · 비슷한 곳: ${nm(one[1].a)}` : ''}. 그날 마지막 장소에서 숙소, 숙소에서 다음 날 첫 장소까지의 거리로 골랐어요.</p>
+      ${split ? `<p>밤마다 옮겨도 된다면 ${per.map((x) => `${night(x.k)} <b>${nm(x.best.a)}</b>`).join(', ')} 순서가 가장 짧아요 (한 곳에 묵을 때보다 운전 약 ${perGain}분 덜해요).</p>` : ''}
+      <div class="sa-acts"><button type="button" class="btn ghost" data-stayall="${esc(one[0].a.key)}">${nm(one[0].a)}로 숙소 정하기</button>${split ? `<button type="button" class="btn ghost" data-stayper="${esc(per.map((x) => `${x.k}:${x.best.a.key}`).join(','))}">밤마다 추천 지역으로</button>` : ''}</div>`;
   }
 
   // 렌터카 없이 고르면: 이동이 가장 긴 날을 짚어 부릉제주 원데이 버스투어로 이어 줌
@@ -2152,6 +2186,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     else if (t.dataset.swap) swapOpen = swapOpen === t.dataset.swap ? '' : t.dataset.swap;
     else if (t.dataset.sortnow !== undefined) { routeCheck = false; el.sortBtn.click(); return; }
     else if (t.dataset.popclose !== undefined) { routeCheck = false; el.dayPlan.querySelector('.route-pop')?.remove(); return; }
+    else if (t.dataset.stayall !== undefined) {
+      state.stays.forEach((v, k) => { if (!v) state.stays[k] = okStay(t.dataset.stayall); }); dirty = true;
+    }
+    else if (t.dataset.stayper !== undefined) {
+      t.dataset.stayper.split(',').forEach((x) => { const [k, v] = x.split(':'); if (!state.stays[+k]) state.stays[+k] = okStay(v); }); dirty = true;
+    }
     else if (t.dataset.setcheckin !== undefined) {
       state.checkin[+t.dataset.setcheckin] = t.dataset.v; dirty = true;
       const n = ctx.days.length, o = day.ids.length <= 6 ? bestOrder(state.active, n, { ...day, ...okPins() }, day.ids) : null;
