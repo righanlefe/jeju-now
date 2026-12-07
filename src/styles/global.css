@@ -687,3 +687,34 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .stays-list .stay-times .stay-start { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--fg); background: var(--tint); border: 1px solid transparent; border-radius: 8px; padding: 8px; width: 100%; min-width: 0; }
 .stay-times { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .must-res li, .must-list li { cursor: pointer; }
+
+/* ── 하루씩 다듬기: 왼쪽 일정(지도 따라옴) | 오른쪽 더 담을 곳 → 먹을 곳 ── */
+.pl-side { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.pl-side .pl-recs { position: static; min-height: 0; }
+.side-search { margin: 4px 0 10px; }
+.side-search input { font-size: .9375rem; padding: 9px 12px; }
+.pl-food { background: var(--tint); border-radius: 8px; padding: 18px; scroll-margin-top: 80px; }
+.pl-food .pl-day-head span { font-size: .75rem; }
+.pl-food .meal-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 4px 0 14px; }
+.pl-food .meal-tabs button { display: grid; gap: 1px; padding: 8px 8px; border-radius: 8px; text-align: left; min-width: 0; }
+.pl-food .meal-tabs button b { font-size: .875rem; }
+.pl-food .meal-tabs button i { font-style: normal; font-weight: 400; font-size: .6875rem; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-food .meal-tabs button[aria-selected="true"] i { color: var(--bg); opacity: .8; }
+.food-step { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 4px 0 8px; font-size: .875rem; }
+.food-step span { font-size: .75rem; color: var(--sub); text-align: right; }
+.pl-food .slots { margin: 0 0 16px; padding: 0; border: 0; }
+.pl-food .rec-scroll { background: var(--bg); border-radius: 8px; padding: 0 10px; border-bottom: 0; }
+.pl-food .meal-hint { margin-top: 2px; }
+.rec[data-pv]:hover, .opt[data-pv]:hover { border-color: var(--fg); }
+.rec[data-pv]:hover { background: var(--tint); }
+.pl-food .rec[data-pv]:hover { background: var(--tint); }
+/* 지도 미리 보기 표시 */
+.cand circle { fill: none; stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cand .cand-dot { fill: var(--fg); stroke: none; }
+.cand text { fill: var(--fg); font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+@media (min-width: 860px) {
+  .pl-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "day side"; align-items: stretch; }
+  .pl-day { grid-area: day; align-self: stretch; }
+  .pl-side { grid-area: side; }
+}
+.pl-side > * { grid-area: auto; min-width: 0; }

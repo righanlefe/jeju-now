@@ -111,23 +111,26 @@ const jejugo = data.site.links.jejugo;
           </div>
           <p class="small">이동 시간은 거리로 어림한 값이에요. 영업시간은 확인 중인 정보라 가기 전에 한 번 더 확인하세요.</p>
         </div>
-        <div class="pl-recs"><div class="pl-recs-in">
-          <div class="pl-day-head"><b id="recTitle">더 담을 곳</b><span id="recCount"></span></div>
-          <div class="rec-scroll" id="recScroll">
-            <ul class="recs" id="recs"></ul>
+        <div class="pl-side">
+          <div class="pl-recs">
+            <div class="pl-day-head"><b id="recTitle">더 담을 곳</b><span id="recCount"></span></div>
+            <form class="must-search side-search" role="search" action="#"><input type="search" id="recQ" placeholder="관광지 이름으로 찾기 (목록에 없는 곳도)" autocomplete="off" enterkeyhint="search" aria-label="더 담을 곳 찾기"><button type="submit" class="btn">찾기</button></form>
+            <div class="rec-scroll" id="recScroll">
+              <ul class="recs" id="recs"></ul>
+            </div>
+            <p class="scroll-hint" id="more" hidden></p>
           </div>
-          <p class="scroll-hint" id="more" hidden></p>
-        </div></div>
-        <div class="pl-meals">
-          <div class="pl-day-head"><b>먹을 곳</b><span>동네를 고르면 오른쪽에 그 동네 가게가 보여요</span></div>
-          <div class="slots" id="slots" aria-label="점심·카페·저녁"></div>
+          <div class="pl-food" id="mealSec" aria-labelledby="mealHead">
+            <div class="pl-day-head"><b id="mealHead">먹을 곳</b><span>식사 칸 → 식당가 → 가게 순으로 골라요</span></div>
+            <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
+            <p class="food-step"><b>식당가</b><span id="slotHint"></span></p>
+            <div class="slots" id="slots"></div>
+            <p class="food-step"><b id="mealTitle">가게</b><span id="mealCount"></span></p>
+            <form class="must-search side-search" role="search" action="#"><input type="search" id="mealQ" placeholder="식당·카페 이름이나 메뉴로 찾기" autocomplete="off" enterkeyhint="search" aria-label="가게 찾기"><button type="submit" class="btn">찾기</button></form>
+            <p class="meal-hint" id="mealHint"></p>
+            <div class="rec-scroll short"><ul class="recs meals" id="mealRecs"></ul></div>
+          </div>
         </div>
-        <div class="meal-sec" id="mealSec" aria-labelledby="mealTitle"><div class="meal-in">
-          <div class="pl-day-head"><b id="mealTitle">가게</b><span id="mealCount"></span></div>
-          <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
-          <p class="meal-hint" id="mealHint"></p>
-          <div class="rec-scroll short"><ul class="recs meals" id="mealRecs"></ul></div>
-        </div></div>
       </div>
       <button type="button" class="back-ov" id="backOv">↑ 전체 일정으로</button>
     </section>
