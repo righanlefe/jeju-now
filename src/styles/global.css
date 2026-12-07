@@ -516,9 +516,9 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .dc-area { grid-column: 2; justify-self: start; font: inherit; font-size: .8125rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; margin-top: 6px; max-width: 100%; }
 @media (max-width: 560px) { .dc-area { grid-column: auto; margin-top: 0; } }
 /* 하루씩 다듬기: 더 담을 곳은 목록 안에서 스크롤 */
-.rec-scroll { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--rule); scroll-snap-type: y proximity; }
+.rec-scroll { max-height: 560px; overflow-y: auto; overscroll-behavior: auto; border-bottom: 1px solid var(--rule); }
 .rec-scroll.short { max-height: 440px; }
-.rec-scroll .rec { scroll-snap-align: start; padding-right: 4px; }
+.rec-scroll .rec { padding-right: 4px; }
 .rec-scroll .rec:last-child { border-bottom: 0; }
 .scroll-hint { margin-top: 8px; font-size: .8125rem; color: var(--sub); text-align: center; }
 /* 식당 추천 */
