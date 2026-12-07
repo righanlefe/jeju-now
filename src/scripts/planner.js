@@ -1650,5 +1650,5 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.mustQ.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => runSearch(el.mustQ.value), 300); });
     el.mustQ.closest?.('form')?.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(tm); runSearch(el.mustQ.value); });
   }
-  return { render, loadParam, items, debug, plan: () => planAll(getContext()), _test: { reroll: () => rerollPlan(getContext()), area: (k, r) => { changeRegion(k, r, getContext()); return areaNote; }, oldArea: (k, r) => { state.days[k].region = r; fillDay(k, getContext(), false); }, slotOptions, timeline, feasible, slotPlace, shareParam, get state() { return state; } }, get nDays() { return state.nDays; } };
+  return { render, loadParam, items, debug, plan: () => planAll(getContext()), _test: { reroll: () => rerollPlan(getContext()), area: (k, r) => { changeRegion(k, r, getContext()); return areaNote; }, slotOptions, timeline, feasible, slotPlace, shareParam, get state() { return state; } }, get nDays() { return state.nDays; } };
 }

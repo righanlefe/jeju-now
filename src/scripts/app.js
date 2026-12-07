@@ -224,7 +224,6 @@ if (document.body.dataset.page === 'trip') {
   }
 
   $('backOv').addEventListener('click', () => $('ovSec').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  if (new URLSearchParams(location.search).has('debug')) window.__planner = planner;
 
   // 준비 체크리스트
   const checked = new Set(store.get('jeju-checks') || []);
