@@ -1,0 +1,45 @@
+{
+  "id": "w-chocolate",
+  "name": "초콜릿박물관",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "실내 체험"
+  ],
+  "months": [],
+  "stay": 40,
+  "lat": 33.2571,
+  "lng": 126.2299,
+  "address": "제주특별자치도 서귀포시 대정읍 일주서로3000번길 144",
+  "hours": {
+    "open": "10:00",
+    "close": "18:00",
+    "last_entry": "17:00",
+    "closed_days": [],
+    "note": "초안 · 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "관람료 확인 필요"
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "064-792-3121",
+  "website": "",
+  "text": "성처럼 지은 건물에 초콜릿의 역사와 만드는 과정을 전시.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [
+    "아이"
+  ],
+  "walk": "easy",
+  "area": "서남부",
+  "order": 75
+}

@@ -1,0 +1,46 @@
+{
+  "id": "w-carmuseum",
+  "name": "세계자동차&피아노박물관",
+  "active": true,
+  "region": "서부",
+  "kind": "sight",
+  "concepts": [
+    "실내 체험"
+  ],
+  "months": [],
+  "stay": 60,
+  "lat": 33.2838,
+  "lng": 126.3498,
+  "address": "제주특별자치도 서귀포시 안덕면 중산간서로 1610",
+  "hours": {
+    "open": "09:00",
+    "close": "18:00",
+    "last_entry": "17:00",
+    "closed_days": [],
+    "note": "초안 · 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "관람료 확인 필요"
+  },
+  "reserve": false,
+  "indoor": true,
+  "ferry": false,
+  "market_days": [],
+  "phone": "064-792-3000",
+  "website": "",
+  "text": "클래식 자동차와 오래된 피아노를 모은 실내 박물관.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [
+    "아이",
+    "부모님"
+  ],
+  "walk": "easy",
+  "area": "서남부",
+  "order": 66
+}

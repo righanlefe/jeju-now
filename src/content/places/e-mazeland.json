@@ -1,0 +1,45 @@
+{
+  "id": "e-mazeland",
+  "name": "메이즈랜드",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "야외 액티비티"
+  ],
+  "months": [],
+  "stay": 90,
+  "lat": 33.4883,
+  "lng": 126.8009,
+  "address": "제주특별자치도 제주시 구좌읍 비자림로 2134-47",
+  "hours": {
+    "open": "09:00",
+    "close": "18:00",
+    "last_entry": "17:00",
+    "closed_days": [],
+    "note": "초안 · 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "관람료 확인 필요"
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "064-784-3838",
+  "website": "",
+  "text": "돌하르방·해녀 모양의 거대한 돌담 미로 공원과 미로 박물관.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [
+    "아이"
+  ],
+  "walk": "normal",
+  "area": "동북부",
+  "order": 24
+}

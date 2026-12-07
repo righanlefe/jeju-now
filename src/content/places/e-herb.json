@@ -1,0 +1,46 @@
+{
+  "id": "e-herb",
+  "name": "제주허브동산",
+  "active": true,
+  "region": "동부",
+  "kind": "sight",
+  "concepts": [
+    "꽃"
+  ],
+  "months": [],
+  "stay": 70,
+  "lat": 33.3304,
+  "lng": 126.8152,
+  "address": "제주특별자치도 서귀포시 표선면 돈오름로 170",
+  "hours": {
+    "open": "09:00",
+    "close": "22:00",
+    "last_entry": "21:00",
+    "closed_days": [],
+    "note": "초안 · 확인 필요"
+  },
+  "fee": {
+    "free": false,
+    "adult": null,
+    "child": null,
+    "note": "관람료 확인 필요"
+  },
+  "reserve": false,
+  "indoor": false,
+  "ferry": false,
+  "market_days": [],
+  "phone": "064-787-7362",
+  "website": "",
+  "text": "허브 정원과 족욕 체험, 해가 지면 불빛 정원으로 바뀌어요.",
+  "note": "",
+  "image": "",
+  "image_alt": "",
+  "checked": "",
+  "good_for": [
+    "연인",
+    "부모님"
+  ],
+  "walk": "easy",
+  "area": "동남부",
+  "order": 46
+}
