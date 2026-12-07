@@ -876,3 +876,17 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .fix-edit input { font: inherit; font-size: .9375rem; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); }
 .fix-edit .btn { width: auto; flex: none; padding: 6px 14px; font-size: .8125rem; }
 .fix-edit p { flex-basis: 100%; margin: 0; font-size: .75rem; color: var(--sub); }
+
+/* 다듬기 '바꾸기' 안 검색 */
+.swap-find { display: flex; gap: 6px; }
+.swap-find input { flex: 1; min-width: 0; font: inherit; font-size: .875rem; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.swap-list .swap-find .btn { display: block; flex: none; width: auto; padding: 8px 14px; font-size: .8125rem; font-weight: 700; border: 0; background: var(--fg); color: var(--bg); text-align: center; }
+.swap-h.tip { font-weight: 400; }
+/* 카페 여러 곳 */
+.cafe-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.cafe-mode button { font: inherit; font-size: .8125rem; font-weight: 700; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.cafe-mode button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cafe-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px; font-size: .8125rem; font-weight: 600; }
+.cafe-more span { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 8px; border-radius: 999px; background: var(--tint); }
+.cafe-more span button { border: 0; background: none; cursor: pointer; color: var(--sub); font-size: .75rem; padding: 2px 4px; }
+.cafe-more.tip { font-weight: 400; color: var(--sub); font-size: .75rem; }
