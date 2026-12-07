@@ -499,8 +499,8 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
   .plan-list li .pl-act { grid-column: 2; justify-content: flex-start; }
 }
 @media (max-width: 560px) {
-  .plan-list li.meal { grid-template-columns: 3.2em 1fr auto; }
-  .plan-list li.meal .pl-act { grid-column: auto; }
+  .plan-list li.meal { grid-template-columns: 3.2em 1fr; }
+  .plan-list li.meal .pl-act { grid-column: 2; }
 }
 
 /* 내 여행: 맨 위 '그달 제주' */
@@ -801,10 +801,9 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .ov-msg[hidden] { display: none; }
 /* PC: 왼쪽 지도(화면 높이에 맞춰 고정) · 오른쪽 날짜별 일정 */
 @media (min-width: 860px) {
-  #ovBody:has(.ov-box) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 0 18px; align-items: start; }
-  #ovBody:has(.ov-box) > * { grid-column: 1 / -1; }
-  #ovBody:has(.ov-box) > .ov-map { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--nav-h, 56px) + 8px); }
-  #ovBody:has(.ov-box) > .ov-days { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ov-main:has(.ov-box) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 0 18px; align-items: start; }
+    .ov-main:has(.ov-box) > .ov-map { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--nav-h, 56px) + 8px); }
+  .ov-main:has(.ov-box) > .ov-days { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .ov-map .km-box.ov-box { height: calc(100vh - var(--nav-h, 56px) - 96px); min-height: 380px; max-height: 640px; }
 }
 /* 휴대폰·태블릿: 지도를 줄여 위에 고정, 아래로 일정이 지나감 */
@@ -815,9 +814,9 @@ svg.focusing .rt:not(.on) { opacity: .22; }
   .ov-map:has(.ov-box) + .ov-days { margin-top: 12px; }
 }
 /* 날짜 카드 조금 촘촘하게 */
-#ovBody:has(.ov-box) .ov-day { padding: 10px 12px; gap: 4px; }
-#ovBody:has(.ov-box) .ov-day li { padding-block: 4px; }
-#ovBody:has(.ov-box) .ov-edit { padding: 4px 0; }
+.ov-main:has(.ov-box) .ov-day { padding: 10px 12px; gap: 4px; }
+.ov-main:has(.ov-box) .ov-day li { padding-block: 4px; }
+.ov-main:has(.ov-box) .ov-edit { padding: 4px 0; }
 
 /* 지도 위 이름: 늘 보이게 (섬 전체보다 멀리 축소하면 숨김) */
 .km-stop span { max-width: 9em; text-overflow: ellipsis; padding-right: 1px; }
@@ -827,8 +826,8 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .km-home { z-index: 1; }
 .km-home span { max-width: 11em; }
 /* 회색 점: 확대하면 이름, 카카오맵 관광명소는 작은 점 */
-.ov-box.near .km-cand span { display: block; background: rgba(255,255,255,.85); color: #555; font-weight: 500; box-shadow: none; padding: 1px 4px; }
-.ov-box.near .km-cand.kx span { font-size: 10px; color: #777; }
+.km-box.near .km-cand span { display: block; background: rgba(255,255,255,.85); color: #555; font-weight: 500; box-shadow: none; padding: 1px 4px; }
+.km-box.near .km-cand.kx span { font-size: 10px; color: #777; }
 .km-cand.kx i { width: 8px; height: 8px; background: #b9bcc2; border-width: 1.5px; }
 .km-cand:hover span, .km-cand.sel span { display: block; background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .km-cand:hover, .km-cand.sel { position: relative; z-index: 3; }
@@ -861,3 +860,19 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 /* 바꾸기 창을 열면 그 줄이 고정된 지도 아래로 오게 */
 .ov-day li { scroll-margin-top: calc(var(--nav-h, 56px) + 12px); }
 @media (max-width: 859px) { .ov-day li { scroll-margin-top: calc(var(--nav-h, 56px) + clamp(210px, 32vh, 300px) + 28px); } }
+
+/* 지도는 날짜별 일정 칸(.ov-main) 안에서만 따라 내려옴 → 아래 관람료·검수 버튼을 가리지 않음 */
+.ov-main { position: relative; }
+.ov-main + .fee-total, .ov-main ~ .sum-actions { position: relative; z-index: 5; background: var(--bg); }
+
+/* 시간 고정 (공연·예약) */
+.fix-tag { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.fix-tag.late { color: #c0323e; }
+.ov-day .fix-tag { font-size: .75rem; margin-left: 4px; }
+.pl-act .fix-btn.on { background: var(--fg); }
+.fix-edit { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 8px; background: var(--tint); }
+.plan-list li.meal .fix-edit { background: var(--bg); border: 1px solid var(--rule); }
+.fix-edit label { display: flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 700; }
+.fix-edit input { font: inherit; font-size: .9375rem; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.fix-edit .btn { width: auto; flex: none; padding: 6px 14px; font-size: .8125rem; }
+.fix-edit p { flex-basis: 100%; margin: 0; font-size: .75rem; color: var(--sub); }

@@ -76,8 +76,10 @@ const jejugo = data.site.links.jejugo;
       <div class="head step-head"><span class="stepno">3</span><h2 id="h-ov">추천 일정</h2><span class="aside" id="ovAside"></span></div>
       <p class="plan-empty ov-empty" id="ovEmpty">위에서 조건을 고르고 <b>일정 만들기</b>를 누르면, 날짜별 지역과 동선이 여기에 나와요.</p>
       <div id="ovBody" hidden>
-        <div class="ov-map" id="ovMap"></div>
-        <div class="ov-days" id="ovDays"></div>
+        <div class="ov-main">
+          <div class="ov-map" id="ovMap"></div>
+          <div class="ov-days" id="ovDays"></div>
+        </div>
         <p class="fee-total" id="feeTotal" hidden></p>
         <div class="sum-actions" id="summaryActions">
           <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
