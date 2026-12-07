@@ -112,7 +112,11 @@ const jejugo = data.site.links.jejugo;
           <p class="small">이동 시간은 거리로 어림한 값이에요. 영업시간은 확인 중인 정보라 가기 전에 한 번 더 확인하세요.</p>
         </div>
         <div class="pl-side">
-          <div class="pl-recs">
+          <div class="side-tabs" role="tablist" aria-label="더 담을 곳" id="sideTabs">
+            <button type="button" role="tab" id="tabRec" data-sidetab="rec" aria-selected="true" aria-controls="recSec"><b>관광지</b><span>구경할 곳 더 담기</span></button>
+            <button type="button" role="tab" id="tabMeal" data-sidetab="meal" aria-selected="false" aria-controls="mealSec"><b>식당·카페</b><span>아침·점심·카페·저녁</span></button>
+          </div>
+          <div class="pl-recs" id="recSec" role="tabpanel" aria-labelledby="tabRec">
             <div class="pl-day-head"><b id="recTitle">더 담을 곳</b><span id="recCount"></span></div>
             <form class="must-search side-search" role="search" action="#"><input type="search" id="recQ" placeholder="관광지 이름으로 찾기 (목록에 없는 곳도)" autocomplete="off" enterkeyhint="search" aria-label="더 담을 곳 찾기"><button type="submit" class="btn">찾기</button></form>
             <div class="rec-scroll" id="recScroll">
@@ -120,8 +124,8 @@ const jejugo = data.site.links.jejugo;
             </div>
             <p class="scroll-hint" id="more" hidden></p>
           </div>
-          <div class="pl-food" id="mealSec" aria-labelledby="mealHead">
-            <div class="pl-day-head"><b id="mealHead">먹을 곳</b><span>식사 칸 → 식당가 → 가게 순으로 골라요</span></div>
+          <div class="pl-food" id="mealSec" role="tabpanel" aria-labelledby="tabMeal" hidden>
+            <p class="food-guide">식사 칸 → 식당가 → 가게 순으로 골라요</p>
             <div class="meal-tabs" role="tablist" aria-label="식사 칸" id="mealTabs"></div>
             <p class="food-step"><b>식당가</b><span id="slotHint"></span></p>
             <div class="slots" id="slots"></div>

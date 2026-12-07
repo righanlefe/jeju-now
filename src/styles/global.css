@@ -724,3 +724,14 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .area-note b { color: #3a2b00; }
 .area-note button { margin-left: 4px; padding: 2px 8px; border: 1px solid #d9b65a; border-radius: 999px; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
 .area-note button:hover { background: #fdf0c8; }
+
+/* 하루씩 다듬기 오른쪽: 관광지 | 식당·카페 탭 */
+.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--tint); border-radius: 10px; }
+.side-tabs button { display: grid; gap: 2px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--sub); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.side-tabs button b { font-size: 1rem; color: var(--fg); }
+.side-tabs button span { font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-tabs button[aria-selected="true"] { background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.side-tabs button:hover:not([aria-selected="true"]) { background: rgba(255,255,255,.5); }
+.pl-side { gap: 14px; }
+.food-guide { margin: 0 0 10px; font-size: .75rem; color: var(--sub); }
+.pl-side > [hidden] { display: none; }

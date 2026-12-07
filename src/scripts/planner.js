@@ -256,7 +256,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }));
   state.days.forEach((d) => { if (!d.region && d.ids.length) d.region = AREA[d.ids[0]]; });   // 예전 4개 지역 이름 → 새 지역
   state.days.forEach((d) => fixShops(d));
-  let undo = null, swapOpen = '', dirty = false, lastRecDay = -1, reroll = [], areaNote = null;   // areaNote: 지역을 바꾼 뒤 꼭 가고 싶은 곳 안내 {k, html}
+  let undo = null, swapOpen = '', dirty = false, lastRecDay = -1, reroll = [], areaNote = null, sideTab = 'rec';   // areaNote: 지역을 바꾼 뒤 꼭 가고 싶은 곳 안내 {k, html}
   const mealFocus = () => (SLOTS[state.mealFocus] ? state.mealFocus : 'lunch');
   // 오른쪽에 가게를 보여 줄 동네: 그 칸에 고른 곳, 없으면 가장 덜 돌아가는 곳
   const shownDistrict = (k, i, ctx, day) => day[k] || slotOptions(k, i, ctx, day, 1)[0]?.p.id || '';
@@ -735,7 +735,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // 새 지역에서 40분 안이면 그날에 두고, 먼 곳은 가깝고 시간이 맞는 다른 날로 옮김 (그날이 꽉 차면 점수 낮은 곳 하나와 바꿈)
   // 옮길 날이 없으면 그날에 그대로 둠 (빠뜨리지 않음). 아직 일정에 못 넣은 곳도 새 지역에서 가까우면 넣음
   const MUST_NEAR = 40;
-  const SLOTS = ['breakfast', 'lunch', 'cafe', 'dinner'];
+  const MEAL_KEYS = ['breakfast', 'lunch', 'cafe', 'dinner'];
   function changeRegion(k, region, ctx) {
     const n = ctx.days.length, d = state.days[k];
     const near = (p) => !REGION_BY[region] || awayFrom(region, p) <= MUST_NEAR;
@@ -744,13 +744,13 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const mine = state.must.map((m) => ({ m, p: byId[m.id], at: mustDay(m) })).filter((x) => x.p && (x.at === k || x.at < 0));
     d.region = region; d.lockRegion = true;
     for (const { m, p, at } of mine) {
-      const slot = at === k ? SLOTS.find((x) => d[x] === m.id) : null;
+      const slot = at === k ? MEAL_KEYS.find((x) => d[x] === m.id) : null;
       const kind = slot || (m.kind === 'sight' ? 'sight' : m.kind === 'cafe' ? 'cafe' : 'meal');
       const put = () => { if (kind === 'sight') seed.ids.push(m.id); else { const sl = kind === 'meal' ? (seed.lunch ? 'dinner' : 'lunch') : kind; if (!seed[sl]) { seed[sl] = m.id; seed[sl + 'Shop'] = m.shop || ''; } } };
       if (near(p)) { put(); (at === k ? kept : added).push(m); continue; }
       if (at < 0) continue;                          // 원래 못 넣은 곳은 멀면 그대로
       // 식당가·카페 거리는 다른 날에도 들어 있을 수 있음 → 그날 것으로 충분
-      const also = kind === 'sight' ? -1 : state.days.findIndex((x, j) => j !== k && SLOTS.some((sl) => x[sl] === m.id && (!m.shop || x[sl + 'Shop'] === m.shop)));
+      const also = kind === 'sight' ? -1 : state.days.findIndex((x, j) => j !== k && MEAL_KEYS.some((sl) => x[sl] === m.id && (!m.shop || x[sl + 'Shop'] === m.shop)));
       if (also >= 0) { moved.push({ m, to: also, dup: true }); continue; }
       const to = moveMust(k, m, p, kind, ctx);
       if (to >= 0) moved.push({ m, to });
@@ -791,7 +791,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         // 그래도 안 맞으면 그날(지역은 그대로)을 이 곳을 넣어 다시 채움. 확인할 것이 늘면 되돌림
         const before = JSON.parse(JSON.stringify(x)), warnB = warnings(j, n, timeline(j, n), ctx).length;
         const seedJ = { ids: [...x.ids.filter(isMustId), p.id] };
-        SLOTS.forEach((sl) => { if (isMustId(x[sl])) { seedJ[sl] = x[sl]; seedJ[sl + 'Shop'] = x[sl + 'Shop']; } });
+        MEAL_KEYS.forEach((sl) => { if (isMustId(x[sl])) { seedJ[sl] = x[sl]; seedJ[sl + 'Shop'] = x[sl + 'Shop']; } });
         fillDay(j, ctx, false, seedJ);
         if (state.days[j].ids.includes(p.id) && warnings(j, n, timeline(j, n), ctx).length <= warnB) return j;
         state.days[j] = before;
@@ -1243,7 +1243,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         <time>${hhmm(r.arrive)}</time>
         <div class="pl-body"><b>${tag}${esc(r.p.name)}${mustTag(r, i)}</b><span>${esc(AREA[r.p.id])} · ${r.leave - r.arrive}분${r.wait ? ` · ${r.wait}분 기다림` : ''}${r.p.reserve ? ' · <em>예약 필요</em>' : ''}${r.p.note ? ` · <em>${esc(r.p.note)}</em>` : ''}</span></div>
         <div class="pl-act">
-          ${slot ? '' : `<button type="button" class="swap-btn" data-swap="${esc(r.p.id)}" aria-expanded="${swapOpen === r.p.id}">바꾸기</button>`}
+          ${slot ? `<button type="button" class="swap-btn" data-mealpick="${r.kind}">바꾸기</button>` : `<button type="button" class="swap-btn" data-swap="${esc(r.p.id)}" aria-expanded="${swapOpen === r.p.id}">바꾸기</button>`}
           ${movable ? `<button type="button" data-rowmv="-1" data-tok="${esc(tok)}" aria-label="${esc(r.p.name || SLOTS[r.kind])} 앞으로" ${si === 0 ? 'disabled' : ''}>↑</button>
           <button type="button" data-rowmv="1" data-tok="${esc(tok)}" aria-label="${esc(r.p.name || SLOTS[r.kind])} 뒤로" ${si === seq.length - 1 ? 'disabled' : ''}>↓</button>` : ''}
           <button type="button" data-remove="${esc(r.p.id)}" data-kind="${r.kind}" aria-label="${esc(r.p.name)} 빼기">✕</button>
@@ -1268,6 +1268,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
 
     // 먹을 곳: 식사 칸(탭) → 그날 동선에 맞는 식당가 → 그 식당가 가게
     const k = mealFocus(), label = SLOTS[k];
+    // 오른쪽: 관광지 | 식당·카페 탭
+    el.sideTabs?.querySelectorAll('[data-sidetab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sidetab === sideTab)));
+    if (el.recSec) el.recSec.hidden = sideTab !== 'rec';
+    el.mealSec.hidden = sideTab !== 'meal';
     el.mealTabs.innerHTML = Object.entries(SLOTS).map(([x, l]) => { const c = day[x] ? byId[day[x]] : null; return `<button type="button" role="tab" data-mealfocus="${x}" aria-selected="${x === k}"><b>${l}</b><i>${c ? esc(day[x + 'Shop'] || c.name) : '비어 있음'}</i></button>`; }).join('');
     {
       const cur = day[k] ? byId[day[k]] : null;
@@ -1518,6 +1522,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         const o = bestOrder(state.active, ctx.days.length, day, [...day.ids, id]);   // 시간이 맞는 자리에 끼워 넣음
         day.ids = o ? o.ids : [...day.ids, id];
       }
+    } else if (t.dataset.sidetab) {
+      sideTab = t.dataset.sidetab;
+    } else if (t.dataset.mealpick) {
+      state.mealFocus = t.dataset.mealpick; sideTab = 'meal';
+      render(); el.sideTabs?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+      return;
     } else if (t.dataset.mealfocus) {
       state.mealFocus = t.dataset.mealfocus;
     } else if (t.dataset.mealext) {

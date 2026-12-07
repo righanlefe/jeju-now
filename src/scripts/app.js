@@ -204,7 +204,7 @@ if (document.body.dataset.page === 'trip') {
       editSec: $('editSec'), dayTabs: $('dayTabs'), dayArea: $('dayArea'), dayMap: $('dayMap'), dayPlan: $('dayPlan'), dayWarn: $('dayWarn'), dayCount: $('dayCount'),
       slots: $('slots'), fillBtn: $('fillBtn'), sortBtn: $('sortBtn'), clearBtn: $('clearBtn'),
       recTitle: $('recTitle'), recCount: $('recCount'), recs: $('recs'), more: $('more'), recScroll: $('recScroll'),
-      mealSec: $('mealSec'), recQ: $('recQ'), mealQ: $('mealQ'), slotHint: $('slotHint'), mealTitle: $('mealTitle'), mealCount: $('mealCount'), mealTabs: $('mealTabs'), mealHint: $('mealHint'), mealRecs: $('mealRecs'),
+      mealSec: $('mealSec'), recSec: $('recSec'), sideTabs: $('sideTabs'), recQ: $('recQ'), mealQ: $('mealQ'), slotHint: $('slotHint'), mealTitle: $('mealTitle'), mealCount: $('mealCount'), mealTabs: $('mealTabs'), mealHint: $('mealHint'), mealRecs: $('mealRecs'),
       bar: $('planBar'), barText: $('planBarText'), barBtn: $('planBarBtn'),
     },
     getContext() {
