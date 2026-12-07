@@ -1346,10 +1346,11 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   }
   // ── 묵는 곳: 숙소 이름으로 찾기 (카카오맵) ──
   const staySearch = { k: -1, q: '', res: null, busy: false, err: '', seq: 0 };
-  function stayFind(k) {
+  // cont: 앞 밤과 같은 숙소(연박) → 숙소를 옮기는 밤이면 여기서 따로 찾기
+  function stayFind(k, cont = false) {
     if (!kakao?.places) return '';
-    const S = staySearch, on = S.k === k, cur = state.stayExt[state.stays[k]];
-    return `<form class="stay-find" data-stayfind="${k}" action="#" role="search"><input type="search" name="q" value="${on ? esc(S.q) : ''}" placeholder="${cur ? '다른 숙소 찾기' : '숙소가 정해졌으면 이름으로 찾기'}" aria-label="${k + 1}박 숙소 이름" autocomplete="off" enterkeyhint="search"><button type="submit" class="btn">찾기</button></form>
+    const S = staySearch, on = S.k === k, cur = cont ? null : state.stayExt[state.stays[k]];
+    return `<form class="stay-find" data-stayfind="${k}" action="#" role="search"><input type="search" name="q" value="${on ? esc(S.q) : ''}" placeholder="${cont ? '이 밤에 숙소를 옮기면 이름으로 찾기' : cur ? '다른 숙소 찾기' : '숙소가 정해졌으면 이름으로 찾기'}" aria-label="${k + 1}박 숙소 이름" autocomplete="off" enterkeyhint="search"><button type="submit" class="btn">찾기</button></form>
       ${cur ? `<p class="stay-at">📍 ${esc(cur.addr || cur.name)}${cur.url ? ` · <a href="${esc(cur.url)}" target="_blank" rel="noopener">카카오맵 ↗</a>` : ''}</p>` : ''}
       ${on && (S.res || S.busy || S.err) ? `<ul class="stay-res">${S.busy ? '<li class="mr-empty">찾는 중…</li>' : S.err ? `<li class="mr-empty">${esc(S.err)}</li>` : S.res.map((x) => `<li><button type="button" data-staypick="${k}" data-key="${esc(x.key)}"><b>${esc(x.name)}</b><span>${esc(x.cat)} · ${esc(x.addr.replace(/^제주특별자치도\s*/, ''))}</span></button></li>`).join('')}<li><button type="button" class="stay-close" data-stayclose>닫기</button></li></ul>` : ''}`;
   }
@@ -1466,12 +1467,12 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     // 연박이면 첫 밤에만 체크인, 마지막 밤에만 체크아웃
     const inOpts = (k) => opt('', '체크인: 일정 마치고', !state.checkin[k]) + CHECKIN_TIMES.map((t) => opt(t, `체크인 ${t}`, state.checkin[k] === t)).join('');
     const outOpts = (k) => CHECKOUT_TIMES.map((t) => opt(t, `체크아웃·출발 ${t}`, (state.checkout[k] || CHECKOUT_DEFAULT) === t)).join('');
-    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워져요.</span></p>
+    el.stays.innerHTML = n < 2 ? '' : `<p class="stays-h">묵는 곳 <span>밤마다 고르거나 이름으로 찾으세요. 첫 밤을 고르면 뒤 밤도 같은 곳으로 채워지고, 숙소를 옮기는 밤은 그 밤에서 따로 찾으면 돼요.</span></p>
       <div class="stays-list">${Array.from({ length: n - 1 }, (_, k) => {
         const contIn = k > 0 && sameStay(k, k - 1), contOut = k < n - 2 && sameStay(k, k + 1), set = !!state.stays[k];
         return `<div class="stay-night"><label for="night-${k}"><span>${k + 1}박 · ${esc(ctx.days[k].label)} 밤</span>
         <select id="night-${k}" data-night="${k}">${STAYS.map((s) => opt(s.key, s.name, state.stays[k] === s.key)).join('')}${Object.values(state.stayExt).length ? `<optgroup label="찾아서 고른 숙소">${Object.values(state.stayExt).map((s) => opt(s.key, `🏠 ${s.name}`, state.stays[k] === s.key)).join('')}</optgroup>` : ''}</select></label>
-        ${contIn ? '' : stayFind(k)}
+        ${stayFind(k, contIn)}
         ${set ? `<div class="stay-times">${contIn ? '<span class="stay-cont">연박</span>' : `<select data-checkin="${k}" aria-label="${k + 1}박 체크인 희망 시각">${inOpts(k)}</select>`}${contOut ? startSelect(k + 1) : `<select data-checkout="${k}" aria-label="${k + 1}박 체크아웃 시각 (그날 숙소 출발)">${outOpts(k)}</select>`}</div>` : ''}</div>`;
       }).join('')}</div>
       <p class="stays-note">일정은 체크인·체크아웃 시각을 기준으로 짜요. 체크아웃하는 날은 체크아웃 시각에 숙소를 나서 일정을 시작하고, 체크인 시각을 고르면 그 시각에 숙소에 들러 짐을 풀어요. 같은 숙소에 연달아 묵는 날은 다음 날 숙소 나서는 시간을 따로 고를 수 있어요.</p>`;
