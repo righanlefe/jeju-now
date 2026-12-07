@@ -1692,7 +1692,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     el.barText.textContent = `${total}곳 · ${n === 1 ? '당일' : `${n - 1}박 ${n}일`}`;
   }
 
-  // 렌터카 없이 고르면: 이동이 가장 긴 날을 짚어 제주GO 원데이 버스투어로 이어 줌
+  // 렌터카 없이 고르면: 이동이 가장 긴 날을 짚어 부릉제주 원데이 버스투어로 이어 줌
   function busPromo(n) {
     const box = el.busPromo;
     if (!box) return;
@@ -1705,9 +1705,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     box.innerHTML = `<div class="bus-text">
         <p class="bus-label">렌터카 없이 가는 여행</p>
         <h3>멀리 도는 하루는 버스투어로 묶어 보세요</h3>
-        <p>위 이동 시간은 차로 바로 가는 기준이에요 (총 약 ${Math.round(total / 60 * 2) / 2}시간). ${farTxt}이런 날은 제주GO 원데이 버스투어로 대표 관광지를 하루에 다녀오고, 나머지 날은 숙소 근처를 여유 있게 다니는 쪽이 편해요.</p>
+        <p>위 이동 시간은 차로 바로 가는 기준이에요 (총 약 ${Math.round(total / 60 * 2) / 2}시간). ${farTxt}이런 날은 부릉제주 원데이 버스투어로 대표 관광지를 하루에 다녀오고, 나머지 날은 숙소 근처를 여유 있게 다니는 쪽이 편해요.</p>
       </div>
-      <div class="bus-acts"><a class="btn" href="${esc(box.dataset.href)}" target="_blank" rel="noopener">제주GO 원데이 버스투어 보기 ↗</a><span>코스·출발 장소·예약은 제주GO에서 확인해 주세요.</span></div>`;
+      <div class="bus-acts"><a class="btn" href="${esc(box.dataset.href)}" target="_blank" rel="noopener">부릉제주 원데이 버스투어 보기 ↗</a><span>코스·출발 장소·예약은 부릉제주에서 확인해 주세요.</span></div>`;
   }
 
   function renderDay(ctx, i, day) {
@@ -1967,7 +1967,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       ends.tail.forEach((x) => lines.push(endLine(x)));
       if (tl.b.last) lines.push('※ 붐비는 날(주말·연휴·성수기)은 공항에 2시간 전 도착 추천');
     });
-    if (!state.rent) lines.push('', '※ 렌터카 없이 간다면 멀리 도는 날은 제주GO 원데이 버스투어로 다녀와도 좋아요');
+    if (!state.rent) lines.push('', '※ 렌터카 없이 간다면 멀리 도는 날은 부릉제주 원데이 버스투어로 다녀와도 좋아요');
     lines.push('', `지금제주에서 만든 일정${tripUrl ? `\n${tripUrl}` : ''}`);
     return lines.join('\n');
   }

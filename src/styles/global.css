@@ -904,7 +904,7 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .ci-advice { display: grid; gap: 8px; }
 .ci-advice .btn { justify-self: start; width: auto; padding: 7px 14px; font-size: .8125rem; }
 
-/* 렌터카 없이: 제주GO 원데이 버스투어 안내 */
+/* 렌터카 없이: 부릉제주 원데이 버스투어 안내 */
 .bus-promo { margin-top: 28px; padding: 20px 0 4px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 14px 32px; align-items: end; }
 .bus-promo .bus-label { margin: 0 0 6px; font-size: .75rem; letter-spacing: .02em; color: var(--sub); }
 .bus-promo h3 { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.45; font-weight: 700; }

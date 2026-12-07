@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { data } from '../lib/data.js';
 const jejugo = data.site.links.jejugo;
-const jejugoBus = data.site.links.jejugoBus;
+const vroom = data.site.links.vroomTrip;
 ---
 <Layout title="내 여행 · 지금제주" description="여행 날짜·숙소·동행을 고르면 그때 제주에서 볼 곳·먹을 곳으로 날짜별 동선을 짜 드려요." page="trip">
   <main>
@@ -52,7 +52,7 @@ const jejugoBus = data.site.links.jejugoBus;
       <div class="chips who" id="who"></div>
       <p class="step">렌터카</p>
       <div class="chips pace rent" id="rent"></div>
-      <p class="rent-go" id="rentGo" hidden>차 없이 다닌다면 하루쯤은 <b>제주GO 원데이 버스투어</b>로 대표 관광지를 묶어 다녀오는 방법도 있어요. <a href={jejugoBus} target="_blank" rel="noopener">버스투어 코스 보기 ↗</a></p>
+      <p class="rent-go" id="rentGo" hidden>차 없이 다닌다면 하루쯤은 <b>부릉제주 원데이 버스투어</b>로 대표 관광지를 묶어 다녀오는 방법도 있어요. <a href={vroom} target="_blank" rel="noopener">버스투어 코스 보기 ↗</a></p>
       <p class="step">하루 속도</p>
       <div class="chips pace" id="pace"></div>
       <p class="step">꼭 가고 싶은 곳 <span class="opt-l">(선택)</span></p>
@@ -94,7 +94,7 @@ const jejugoBus = data.site.links.jejugoBus;
           <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
           <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
         </div>
-        <aside class="bus-promo" id="busPromo" data-href={jejugoBus} hidden></aside>
+        <aside class="bus-promo" id="busPromo" data-href={vroom} hidden></aside>
       </div>
     </section>
 
