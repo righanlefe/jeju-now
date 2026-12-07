@@ -794,3 +794,70 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .km-pin.stay { background: #111; color: #fff; border-color: #111; padding-left: 6px; cursor: default; }
 .mp-stay path { fill: #111; } .mp-stay text { font-weight: 700; }
 .stay-at { overflow-wrap: anywhere; }
+
+/* ── 추천 일정: 지도와 일정을 한 화면에 ── */
+.ov-map { position: relative; }
+.ov-msg { position: absolute; top: 12px; left: 12px; right: 56px; z-index: 6; margin: 0; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.ov-msg[hidden] { display: none; }
+/* PC: 왼쪽 지도(화면 높이에 맞춰 고정) · 오른쪽 날짜별 일정 */
+@media (min-width: 860px) {
+  #ovBody:has(.ov-box) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 0 18px; align-items: start; }
+  #ovBody:has(.ov-box) > * { grid-column: 1 / -1; }
+  #ovBody:has(.ov-box) > .ov-map { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--nav-h, 56px) + 8px); }
+  #ovBody:has(.ov-box) > .ov-days { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ov-map .km-box.ov-box { height: calc(100vh - var(--nav-h, 56px) - 96px); min-height: 380px; max-height: 640px; }
+}
+/* 휴대폰·태블릿: 지도를 줄여 위에 고정, 아래로 일정이 지나감 */
+@media (max-width: 859px) {
+  .ov-map:has(.ov-box) { position: sticky; top: calc(var(--nav-h, 56px) + 4px); z-index: 4; box-shadow: 0 8px 12px -10px rgba(0,0,0,.4); }
+  .ov-map .km-box.ov-box { height: 32vh; min-height: 210px; max-height: 300px; }
+  .ov-map:has(.ov-box) .map-tip, .ov-map:has(.ov-box) .map-legend { display: none; }
+  .ov-map:has(.ov-box) + .ov-days { margin-top: 12px; }
+}
+/* 날짜 카드 조금 촘촘하게 */
+#ovBody:has(.ov-box) .ov-day { padding: 10px 12px; gap: 4px; }
+#ovBody:has(.ov-box) .ov-day li { padding-block: 4px; }
+#ovBody:has(.ov-box) .ov-edit { padding: 4px 0; }
+
+/* 지도 위 이름: 늘 보이게 (섬 전체보다 멀리 축소하면 숨김) */
+.km-stop span { max-width: 9em; text-overflow: ellipsis; padding-right: 1px; }
+.km-stop.km-in span { max-width: 8em; overflow: hidden; text-overflow: ellipsis; }
+.ov-box.far .km-stop:not(:hover):not(.hit):not(.sel) span { max-width: 0; }
+.ov-box.far .km-home span { display: none; }
+.km-home { z-index: 1; }
+.km-home span { max-width: 11em; }
+/* 회색 점: 확대하면 이름, 카카오맵 관광명소는 작은 점 */
+.ov-box.near .km-cand span { display: block; background: rgba(255,255,255,.85); color: #555; font-weight: 500; box-shadow: none; padding: 1px 4px; }
+.ov-box.near .km-cand.kx span { font-size: 10px; color: #777; }
+.km-cand.kx i { width: 8px; height: 8px; background: #b9bcc2; border-width: 1.5px; }
+.km-cand:hover span, .km-cand.sel span { display: block; background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.km-cand:hover, .km-cand.sel { position: relative; z-index: 3; }
+
+/* 할 일 버튼: 한 줄로 작게 */
+.ov-day li .km-acts { grid-column: 1 / -1; margin: 4px 0 2px; }
+.km-acts { align-items: center; }
+.km-acts button, .km-acts select, .ov-day .km-acts select { width: auto; min-width: 0; flex: none; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 5px 9px; border: 1px solid #ccc; border-radius: 7px; background: #fff; color: #111; cursor: pointer; }
+.km-acts button.del { border-color: #e3a0a6; color: #c0323e; }
+.km-acts button:first-child:not(.del) { border-color: #ccc; color: #111; }
+.km-acts button[aria-expanded="true"] { background: #111; color: #fff; border-color: #111; }
+
+/* 다른 곳으로 바꾸기: 검색 + 근처 추천 */
+.ov-swap { grid-column: 1 / -1; display: grid; gap: 6px; margin: 2px 0 4px; padding: 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--rule); cursor: default; }
+.ov-swap form { display: flex; gap: 6px; }
+.ov-swap input { flex: 1; min-width: 0; font: inherit; font-size: .8125rem; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.ov-swap .btn { flex: none; width: auto; padding: 7px 12px; font-size: .8125rem; }
+.ov-swap .swap-h { margin: 0; }
+.ov-swap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.ov-swap li { display: block; padding: 0; border: 0; }
+.ov-swap ul button { display: grid; gap: 1px; width: 100%; text-align: left; font: inherit; font-size: .875rem; font-weight: 600; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.ov-swap ul button:hover { background: var(--tint); }
+.ov-swap ul button span { font-size: .6875rem; font-weight: 400; color: var(--sub); }
+.ov-swap ul button.in { opacity: .75; }
+/* 휴대폰처럼 작은 지도에서 섬 전체를 볼 때: 이름을 작게 */
+.ov-box.mid .km-stop { font-size: 10px; }
+.ov-box.mid .km-stop b { width: 18px; height: 18px; font-size: 11px; }
+.ov-box.mid .km-stop span { max-width: 6.5em; }
+.ov-box.mid .km-home { font-size: 10px; padding: 2px 5px 2px 4px; }
+/* 바꾸기 창을 열면 그 줄이 고정된 지도 아래로 오게 */
+.ov-day li { scroll-margin-top: calc(var(--nav-h, 56px) + 12px); }
+@media (max-width: 859px) { .ov-day li { scroll-margin-top: calc(var(--nav-h, 56px) + clamp(210px, 32vh, 300px) + 28px); } }
