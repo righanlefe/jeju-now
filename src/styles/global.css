@@ -433,7 +433,7 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 .plan-all { grid-template-columns: 1fr; }
 .btn.pulse { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
 .ov-empty { padding: 18px; border-radius: 8px; background: var(--tint); }
-.ov-map svg, .day-map svg { width: 100%; height: auto; display: block; }
+.ov-map > svg, .day-map > svg { width: 100%; height: auto; display: block; }
 .ov-map, .day-map { border-radius: 8px; background: var(--tint); padding: 6px; }
 .day-map { background: var(--bg); margin-bottom: 14px; }
 .isl-edge { fill: var(--bg); stroke: var(--sub); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
@@ -488,7 +488,7 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
   .ov-day header select { grid-column: 1 / -1; }
 }
 .ov-day { align-content: start; }
-.ov-map svg { max-width: 640px; margin: 0 auto; }
+.ov-map > svg { max-width: 640px; margin: 0 auto; }
 .day-map svg { max-width: 520px; margin: 0 auto; }
 @media (min-width: 860px) {
   .ov-tools { max-width: 640px; margin-inline: auto; }
@@ -566,7 +566,7 @@ body[data-page="trip"] footer { padding-bottom: 96px; }
 @media (max-width: 860px) { .plan-list li.pl-air { grid-template-columns: 3.2em 1fr; } }
 .plan-list li.pl-air.note span { grid-column: 1 / -1; font-weight: 500; }
 /* 묵는 곳: 체크인·체크아웃 */
-.stay-night { display: grid; gap: 6px; }
+.stay-night { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); min-width: 0; align-content: start; }
 .stay-times { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .stays-list .stay-times select { padding: 8px; font-size: .8125rem; }
 .stay-cont { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--sub); background: var(--tint); border-radius: 8px; padding: 8px; }
@@ -620,7 +620,7 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .must { display: grid; gap: 14px; }
 @media (min-width: 860px) { .must { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } .must-map { position: sticky; top: 64px; } }
 .must-map { border-radius: 8px; background: var(--tint); overflow: hidden; }
-.must-map svg { display: block; width: 100%; height: auto; padding: 6px; }
+.must-map > svg { display: block; width: 100%; height: auto; padding: 6px; }
 .must-map .isl-edge { fill: var(--bg); }
 .must-map .km-box { width: 100%; height: 420px; }
 @media (max-width: 859px) { .must-map .km-box { height: 300px; } }
@@ -735,3 +735,62 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .pl-side { gap: 14px; }
 .food-guide { margin: 0 0 10px; font-size: .75rem; color: var(--sub); }
 .pl-side > [hidden] { display: none; }
+
+/* ── 추천 일정 지도 (카카오맵) ── */
+.ov-map .km-box.ov-box { height: 440px; border-radius: 8px; }
+@media (max-width: 859px) { .ov-map .km-box.ov-box { height: 340px; } }
+.ov-msg { margin: 8px 2px 0; padding: 8px 10px; border-radius: 8px; background: #fff7e0; border: 1px solid #f1d58a; font-size: 13px; color: #5a4300; }
+.map-tip { margin: 6px 2px 0; font-size: 12px; color: var(--sub); }
+.km-stop { display: flex; align-items: center; gap: 4px; padding: 0 7px 0 0; border: 2px solid #fff; border-radius: 999px; background: var(--c); color: #fff; font: inherit; font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35); white-space: nowrap; transition: transform .12s; }
+.km-stop b { display: grid; place-items: center; width: 22px; height: 22px; font-size: 12px; }
+.km-stop span { max-width: 0; overflow: hidden; transition: max-width .15s; }
+.km-stop:hover span, .km-stop.hit span, .km-stop.sel span { max-width: 160px; }
+.km-stop.km-in { padding: 0 6px 0 4px; cursor: default; }
+.km-stop.km-in b { width: auto; padding-left: 3px; }
+.km-ico { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 2px solid var(--c); border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .12s; }
+.km-ico svg { width: 16px; height: 16px; }
+.km-ico .fl { fill: var(--c); } .km-ico .st { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; }
+.km-stop.hit, .km-ico.hit, .km-stop.sel, .km-ico.sel { transform: scale(1.35); border-color: #111; }
+.ov-box.focusing [data-day]:not(.on) { opacity: .3; }
+.km-house { display: inline-block; width: 12px; height: 12px; background: currentColor; clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
+.km-home { display: flex; align-items: center; gap: 4px; padding: 3px 7px 3px 5px; border-radius: 6px; background: #111; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.35); transform: translateY(-14px); }
+.km-home span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.km-apt { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #111; }
+.km-apt svg { width: 16px; height: 16px; } .km-apt .fl { fill: #fff; }
+.km-cand { display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600; color: #333; cursor: pointer; white-space: nowrap; }
+.km-cand i { width: 10px; height: 10px; border-radius: 50%; background: #8d9097; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.km-cand span { display: none; padding: 2px 6px; border-radius: 4px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.km-cand:hover span, .km-cand.sel span { display: block; }
+.km-cand:hover i, .km-cand.sel i { background: #111; }
+.km-pop { position: relative; width: 250px; padding: 12px 12px 10px; border-radius: 10px; background: #fff; color: #111; box-shadow: 0 4px 16px rgba(0,0,0,.25); font-size: 13px; line-height: 1.45; white-space: normal; }
+.km-pop > b { display: block; font-size: 15px; padding-right: 20px; }
+.km-pop > span { display: block; color: #666; font-size: 12px; }
+.km-pop p { margin: 6px 0 0; font-size: 12px; color: #333; }
+.km-pop .km-pop-h { font-weight: 700; color: #111; margin-top: 8px; }
+.km-x { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: 0; background: none; font-size: 14px; cursor: pointer; color: #666; }
+.km-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 5px; margin-top: 6px; }
+.km-days button { display: grid; gap: 1px; padding: 5px 6px; border: 1.5px solid var(--c); border-radius: 7px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.km-days button b { font-size: 12px; color: var(--c); }
+.km-days button i { font-style: normal; font-size: 10.5px; color: #666; }
+.km-days button.best { background: var(--c); } .km-days button.best b, .km-days button.best i { color: #fff; }
+.km-days button:disabled { opacity: .4; cursor: not-allowed; }
+.km-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.km-acts button, .km-acts select { font: inherit; font-size: 12px; padding: 5px 9px; border: 1px solid #ccc; border-radius: 7px; background: #fff; color: #111; cursor: pointer; }
+.km-acts button:first-child { border-color: #d9434f; color: #c0323e; }
+.ov-day li.pick { cursor: pointer; border-radius: 6px; }
+.ov-day li.pick:hover { background: var(--tint); }
+.ov-day li.sel { background: var(--tint); flex-wrap: wrap; }
+.ov-day li .km-acts { flex-basis: 100%; margin: 4px 0 4px 0; }
+/* 묵는 곳: 숙소 이름으로 찾기 */
+.stay-find { display: flex; gap: 6px; margin-top: 6px; }
+.stay-find input { flex: 1; min-width: 0; font: inherit; font-size: .8125rem; padding: 7px 10px; border: 1px solid var(--line, #ddd); border-radius: 8px; }
+.stay-find .btn { flex: none; width: auto; padding: 7px 12px; font-size: .8125rem; }
+.stay-at { margin: 4px 0 0; font-size: .75rem; color: var(--sub); }
+.stay-res { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid var(--line, #ddd); border-radius: 8px; background: var(--bg); max-height: 260px; overflow: auto; }
+.stay-res button { display: grid; gap: 1px; width: 100%; padding: 7px 8px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; cursor: pointer; }
+.stay-res button:hover { background: var(--tint); }
+.stay-res button b { font-size: .8125rem; } .stay-res button span { font-size: .6875rem; color: var(--sub); }
+.stay-res .stay-close { text-align: center; color: var(--sub); font-size: .75rem; }
+.km-pin.stay { background: #111; color: #fff; border-color: #111; padding-left: 6px; cursor: default; }
+.mp-stay path { fill: #111; } .mp-stay text { font-weight: 700; }
+.stay-at { overflow-wrap: anywhere; }
