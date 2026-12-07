@@ -905,12 +905,16 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .ci-advice .btn { justify-self: start; width: auto; padding: 7px 14px; font-size: .8125rem; }
 
 /* 렌터카 없이: 제주GO 원데이 버스투어 안내 */
-.bus-promo { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: color-mix(in srgb, #ff922b 10%, var(--bg)); border: 1px solid color-mix(in srgb, #ff922b 35%, var(--bg)); }
-.bus-promo .bus-kicker { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--accent-ink); }
-.bus-promo h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
-.bus-promo h3 em { font-style: normal; color: var(--accent-ink); }
-.bus-promo p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.65; color: var(--fg); }
-.bus-promo .bus-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.bus-promo .bus-acts span { font-size: 12.5px; color: var(--sub); }
-@media (max-width: 640px) { .bus-promo { padding: 16px; } .bus-promo .bus-acts .btn { width: 100%; text-align: center; } }
-.pl-air.bf, .ov-day li.end.bf { color: inherit; }
+.bus-promo { margin-top: 28px; padding: 20px 0 4px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 14px 32px; align-items: end; }
+.bus-promo .bus-label { margin: 0 0 6px; font-size: .75rem; letter-spacing: .02em; color: var(--sub); }
+.bus-promo h3 { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.45; font-weight: 700; }
+.bus-promo p { margin: 0; font-size: .875rem; line-height: 1.7; color: var(--fg); max-width: 60ch; }
+.bus-promo .bus-acts { display: grid; gap: 6px; justify-items: end; }
+.bus-promo .bus-acts span { font-size: .75rem; color: var(--sub); }
+@media (max-width: 720px) { .bus-promo { grid-template-columns: 1fr; } .bus-promo .bus-acts { justify-items: stretch; } .bus-promo .bus-acts .btn { text-align: center; } }
+.rent-go { margin: 8px 0 0; font-size: .8125rem; line-height: 1.6; color: var(--sub); }
+.rent-go b { color: var(--fg); font-weight: 600; }
+.rent-go a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.stays-list label.stay-bf { display: flex; align-items: center; gap: 8px; padding: 2px 2px 0; font-size: .8125rem; font-weight: 600; color: var(--fg); cursor: pointer; }
+.stays-list .stay-bf input { width: 18px; height: 18px; flex: none; margin: 0; padding: 0; accent-color: var(--accent-ink); }
+.stays-list .stay-bf span { margin-left: auto; font-weight: 400; color: var(--sub); font-size: .75rem; }

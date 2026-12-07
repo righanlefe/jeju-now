@@ -52,6 +52,7 @@ const jejugoBus = data.site.links.jejugoBus;
       <div class="chips who" id="who"></div>
       <p class="step">렌터카</p>
       <div class="chips pace rent" id="rent"></div>
+      <p class="rent-go" id="rentGo" hidden>차 없이 다닌다면 하루쯤은 <b>제주GO 원데이 버스투어</b>로 대표 관광지를 묶어 다녀오는 방법도 있어요. <a href={jejugoBus} target="_blank" rel="noopener">버스투어 코스 보기 ↗</a></p>
       <p class="step">하루 속도</p>
       <div class="chips pace" id="pace"></div>
       <p class="step">꼭 가고 싶은 곳 <span class="opt-l">(선택)</span></p>
@@ -66,7 +67,7 @@ const jejugoBus = data.site.links.jejugoBus;
       </div>
       <label class="indoor" for="indoorOnly"><input type="checkbox" id="indoorOnly"> 비 소식이 있어요 · 실내 위주로</label>
       <label class="indoor" for="cafeOn"><input type="checkbox" id="cafeOn"> 점심 뒤 근처 카페도 추천</label>
-      <label class="indoor" for="breakfastOn"><input type="checkbox" id="breakfastOn" checked> 아침 식사도 넣기 (숙소에서 나서는 날은 숙소 조식, 첫날은 공항·첫 장소 근처)</label>
+      <label class="indoor" for="breakfastOn"><input type="checkbox" id="breakfastOn" checked> 아침 식사도 추천 (체크아웃하고 나와서 근처 식당 · 숙소 조식이 있는 날은 빼요)</label>
       <div class="plan-all">
         <button type="button" class="btn orange" id="planAllBtn">이 조건으로 일정 만들기</button>
       </div>
