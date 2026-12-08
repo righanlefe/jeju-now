@@ -971,10 +971,10 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   // 바깥 g는 강조(확대)용, 안쪽 g가 자리·크기 — CSS transform이 위치 transform을 덮지 않게 나눔
   const icon = (x, y, kind, size, key = '') => `<g class="ico"${key ? ` data-row="${key}"` : ''}><g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${(size / 24).toFixed(3)})"><circle class="bg" cx="12" cy="12" r="12"></circle>${ICONS[kind === 'cafe' ? 'cafe' : 'meal']}</g></g>`;
   const LEGEND = `<p class="map-legend"><span><i class="lg-dot"></i>구경할 곳</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="d0">${ICONS.meal}</svg>식사</span><span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.cafe}</svg>카페</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 3l8 7v10H4V10z"/></svg>숙소</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) rotate(45) translate(-12 -12)">${PLANE.replace('class="pl"', 'class="fl"')}</g></svg>공항</span></p>`;
-  // 하루 순서 번호: 구경할 곳 · 낮 체크인 (식사·카페는 아이콘, 하루 끝 숙소로 돌아오기는 일정에만)
+  // 하루 순서 번호: 들르는 곳 모두 (구경할 곳 · 식사 · 카페 · 낮 체크인). 식사·카페는 번호 옆에 아이콘을 함께
   function stopNos(tl) {
     let no = 0;
-    return { rows: tl.rows.map((r) => (r.kind === 'sight' || r.kind === 'checkin' ? ++no : 0)) };
+    return { rows: tl.rows.map(() => ++no) };
   }
   // 이동 방향: 구간 가운데에 작은 화살표 (짧은 구간은 생략)
   const arrows = (pts, size) => pts.slice(1).map((q, k) => {
@@ -1022,7 +1022,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
         return `<g class="stop pt stay-no" data-row="${k}-${at}"><path d="M${x.toFixed(1)} ${(y - hr * 1.05).toFixed(1)} L${(x + hr).toFixed(1)} ${(y - hr * 0.15).toFixed(1)} V${(y + hr * 0.9).toFixed(1)} H${(x - hr).toFixed(1)} V${(y - hr * 0.15).toFixed(1)} Z"></path></g>`;
       };
       return `<g class="rt d${(k % 7) + 1}" data-day="${k}"><polyline points="${pts.map(pt).join(' ')}"></polyline>
-        ${tl.rows.map((r, j) => (r.kind !== 'sight' && r.kind !== 'checkin' ? icon(X(r.p.lng), Y(r.p.lat), r.kind, (dayList.length > 1 ? 10 : 16) * zk, `${k}-${j}`) : '')).join('')}
+        ${tl.rows.map((r, j) => { if (r.kind === 'sight' || r.kind === 'checkin') return ''; const key = `m${r.p.lat},${r.p.lng}`, c = (stack[key] = (stack[key] || 0) + 1) - 1, sz = (multi ? 10 : 16) * zk, x = X(r.p.lng) - c * rad * 1.9, y = Y(r.p.lat); return icon(x + sz * 0.32, y, r.kind, sz, `${k}-${j}`) + `<g class="stop meal-no" data-row="${k}-${j}"><circle cx="${(x - sz * 0.42).toFixed(1)}" cy="${(y - sz * 0.28).toFixed(1)}" r="${(rad * 0.85).toFixed(1)}"></circle><text x="${(x - sz * 0.42).toFixed(1)}" y="${(y - sz * 0.28 + dy * 0.85).toFixed(1)}" class="no" style="font-size:${(fs * 0.85).toFixed(1)}px">${nos.rows[j]}</text></g>`; }).join('')}
         ${arrows(pts, (multi ? 3 : 4.5) * zk)}
         ${stops.map(({ r, no, j }) => badge(X(r.p.lng), Y(r.p.lat), no, j)).join('')}
         ${stayNos.map(({ p, no, j }) => { const key = `${p.lat},${p.lng}`, c = (stack[key] = (stack[key] || 0) + 1) - 1; return house(X(p.lng) + c * hr * 2.3, Y(p.lat), no, j); }).join('')}${endPt(tl.b.from, 'from')}${endPt(tl.b.to, 'to')}</g>`;
@@ -1241,6 +1241,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const add = (o) => { o.setMap(ov.map); ov.objs.push(o); return o; };
     const at = (p) => new K.LatLng(p.lat, p.lng);
     const put = (p, html, z) => add(new K.CustomOverlay({ position: at(p), content: html, zIndex: z, clickable: true }));
+    const spots = new Map();   // 같은 자리(같은 식당가에서 아침·저녁 등)는 한 표시에 번호를 나란히
     const planned = new Set(), bb = new K.LatLngBounds(), homes = new Map();
     state.days.forEach((d, k) => {
       const tl = timeline(k, n), nos = stopNos(tl), c = `d${(k % 7) + 1}`;
@@ -1256,10 +1257,20 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       tl.rows.forEach((r, j) => {
         planned.add(r.p.id);
         const row = `${k}-${j}`, sel = ov.open === row ? ' sel' : '';
-        if (r.kind === 'sight') put(r.p, `<button type="button" class="km-stop ${c}${sel}" data-ovpick="${row}" data-row="${row}" data-day="${k}" title="${esc(r.p.name)}"><b>${nos.rows[j]}</b><span>${esc(r.p.name)}</span></button>`, 5);
+        if (r.kind !== 'checkin') { const key = `${r.p.lat.toFixed(4)},${r.p.lng.toFixed(4)}`; if (!spots.has(key)) spots.set(key, []); spots.get(key).push({ r, row, k, c, sel, no: nos.rows[j] }); }
         else if (r.kind === 'checkin') put(r.p, `<span class="km-stop km-in ${c}" data-row="${row}" data-day="${k}" title="${esc(r.p.name)} 체크인"><em class="km-house"></em><b>${nos.rows[j]}</b><span>${esc(r.p.name)}</span></span>`, 5);
-        else put(r.p, `<button type="button" class="km-ico ${c} ${r.kind}${sel}" data-ovpick="${row}" data-row="${row}" data-day="${k}" title="${LABELS[r.kind]} · ${esc(r.p.name)}">${svgIcon(r.kind)}</button>`, 4);
       });
+    });
+    // 구경할 곳: 번호 · 식사·카페: 번호 + 아이콘. 같은 자리면 번호를 나란히 (번호마다 그날 색, 눌러서 고름)
+    spots.forEach((g) => {
+      const e0 = g[0], meal = g.find((e) => e.r.kind !== 'sight'), name = e0.r.p.name;
+      const ico = meal ? `<em class="km-mi">${svgIcon(meal.r.kind)}</em>` : '';
+      const lbl = (e) => (e.r.kind === 'sight' ? '' : `${LABELS[e.r.kind]} · `);
+      if (g.length === 1) {
+        put(e0.r.p, `<button type="button" class="km-stop${meal ? ` km-meal ${e0.r.kind}` : ''} ${e0.c}${e0.sel}" data-ovpick="${e0.row}" data-row="${e0.row}" data-day="${e0.k}" title="${lbl(e0)}${esc(name)}"><b>${e0.no}</b>${ico}${name ? `<span>${esc(name)}</span>` : ''}</button>`, meal ? 4 : 5);
+        return;
+      }
+      put(e0.r.p, `<span class="km-stop km-multi${meal ? ' km-meal' : ''} ${e0.c}${g.some((e) => e.sel) ? ' sel' : ''}" title="${esc(name)}">${g.map((e) => `<b class="${e.c}" role="button" tabindex="0" data-ovpick="${e.row}" data-row="${e.row}" data-day="${e.k}" title="${e.k + 1}일차 ${e.no}번 · ${lbl(e)}${esc(e.r.p.name)}">${e.no}</b>`).join('')}${ico}${name ? `<span>${esc(name)}</span>` : ''}</span>`, 5);
     });
     homes.forEach((p) => put(p, `<span class="km-home" title="${esc(p.name)} (숙소)"><em class="km-house"></em><span>${esc(p.name)}</span></span>`, 3));
     put(AIRPORT, `<span class="km-apt" title="제주공항">${PLANE_SVG}</span>`, 3);
@@ -1762,7 +1773,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       const idx = day.ids.indexOf(r.p.id);
       const tok = r.kind === 'sight' || r.extra ? r.p.id : r.kind, si = seq.indexOf(tok), movable = si >= 0;
       if (r.kind === 'checkin') return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}<li class="meal" data-row="${i}-${j}"><time>${hhmm(r.arrive)}</time><div class="pl-body"><b><span class="no-tag stay">${sightNo}</span><span class="meal-tag checkin">체크인</span>${esc(r.p.name)} 숙소</b><span>짐 풀고 나오기 · ${CHECKIN_MIN}분 (체크인 희망 ${state.checkin[i]})</span></div></li>`;
-      const tag = slot ? `<span class="meal-tag ${r.kind}">${SLOTS[r.kind]}</span>` : `<span class="no-tag">${sightNo}</span>`;
+      const tag = `<span class="no-tag">${sightNo}</span>${slot ? `<span class="meal-tag ${r.kind}">${SLOTS[r.kind]}</span>` : ''}`;
       const swaps = !slot && swapOpen === r.p.id ? swapOptions(ctx, i, idx) : null;
       return `${r.move ? `<li class="pl-move-row"><span class="pl-move">차로 약 ${r.move}분</span></li>` : ''}
       <li class="${slot ? 'meal' : ''}" data-row="${i}-${j}">
