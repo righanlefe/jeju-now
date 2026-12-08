@@ -1,4 +1,4 @@
-// 날짜에 따라 바뀌는 부분(축제 D-day, 계절, 내 여행)은 방문자 브라우저에서 계산한다.
+// 날짜에 따라 바뀌는 부분(축제 D-day, 계절, 이번 주 날씨, 일정 짜기)은 방문자 브라우저에서 계산한다.
 // 콘텐츠는 src/data/*.json → Layout이 #site-data 로 넣어 준다.
 import { createPlanner } from './planner.js';
 import { loadKakao } from './kakao.js';
@@ -100,6 +100,75 @@ function sunset(t) {
   return `${Math.floor(mins / 60)}:${String(Math.round(mins % 60)).padStart(2, '0')}`;
 }
 
+// ── 달마다 제주: 월 탭 + 꽃·먹거리·기온·대표 축제 ──
+function monthCal(start) {
+  const mrow = $('mrow'), mpanel = $('mpanel');
+  if (!mrow) return;
+  const show = (m) => {
+    mrow.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.m === m)));
+    const M = MONTH[m];
+    const fests = DATA.festivals.filter((f) => !f.once && monthsOf(f).includes(m)).map((f) => esc(f.name)).join(', ') || '대표 축제 없음';
+    mpanel.innerHTML = `<dl><div><dt>꽃·풍경</dt><dd>${esc(M.view)}</dd></div><div><dt>제철 먹거리</dt><dd>${esc(M.food)}</dd></div>
+      <div><dt>평년 기온</dt><dd>${Math.round(M.lo)}° / ${Math.round(M.hi)}° · ${wear(M.hi, WINDY.includes(m))}</dd></div>
+      <div><dt>해 지는 시각</dt><dd>${sunset(Date.UTC(new Date(TODAY).getUTCFullYear(), m - 1, 15))}쯤 (15일 기준)</dd></div>
+      <div><dt>대표 축제</dt><dd>${fests}</dd></div></dl>`;
+    const b = mrow.querySelector(`[data-m="${m}"]`); if (b) mrow.scrollLeft = b.offsetLeft - 40;
+    $('calAside').textContent = m === NOW_M ? '이번 달' : '월별 경향';
+  };
+  for (let m = 1; m <= 12; m++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.m = m;
+    b.innerHTML = `${m}월${m === NOW_M ? '<span class="dot" aria-label="이번 달"></span>' : ''}`;
+    b.addEventListener('click', () => show(m));
+    mrow.appendChild(b);
+  }
+  show(start);
+}
+
+// ── 이번 주 날씨: 제주시·서귀포 7일 (Open-Meteo, 키 없음 · 실패하면 숨김) ──
+const WX_KIND = (c) => (c === 0 ? ['sun', '맑음'] : c <= 2 ? ['part', '구름 조금'] : c === 3 ? ['cloud', '흐림'] : c <= 48 ? ['fog', '안개']
+  : (c >= 71 && c <= 77) || c === 85 || c === 86 ? ['snow', '눈'] : c >= 95 ? ['storm', '뇌우'] : ['rain', c <= 57 ? '이슬비' : '비']);
+const WX_SVG = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  part: '<circle cx="9" cy="9" r="3"/><path d="M9 3.5v1.2M3.5 9h1.2M5.1 5.1l.9.9M12.9 5.1l-.9.9"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19z"/>',
+  cloud: '<path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/>',
+  fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
+  rain: '<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+  snow: '<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 14z"/><path d="M8 18h.01M12 19h.01M16 18h.01M10 21h.01M14 21h.01"/>',
+  storm: '<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 14z"/><path d="M12 14l-2 4h3l-2 4"/>',
+};
+async function weekWeather() {
+  const box = $('wkWx');
+  if (!box) return;
+  try {
+    const KEY = 'jeju-wx7', cached = store.get(KEY);
+    let wx = cached && Date.now() - cached.at < 3 * 3600e3 ? cached.wx : null;
+    if (!wx) {
+      const u = 'https://api.open-meteo.com/v1/forecast?latitude=33.4996,33.2541&longitude=126.5312,126.5600'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=7&wind_speed_unit=ms';
+      const r = await fetch(u);
+      if (!r.ok) return;
+      const [j, s] = await r.json();
+      const pick = (d) => d.daily.time.map((t, i) => ({ t, code: d.daily.weather_code[i], hi: Math.round(d.daily.temperature_2m_max[i]), lo: Math.round(d.daily.temperature_2m_min[i]), pop: d.daily.precipitation_probability_max[i] ?? 0, wind: d.daily.wind_speed_10m_max[i] }));
+      wx = { jeju: pick(j), sgp: pick(s) };
+      store.set(KEY, { at: Date.now(), wx });
+    }
+    const WD = ['일', '월', '화', '수', '목', '금', '토'];
+    const days = wx.jeju.map((x, i) => { const t = day(x.t); return { t, name: i === 0 ? '오늘' : i === 1 ? '내일' : WD[new Date(t).getUTCDay()], md: md(t), we: [0, 6].includes(new Date(t).getUTCDay()) }; });
+    const cell = (x) => { const [k, w] = WX_KIND(x.code); return `<td><svg viewBox="0 0 24 24" class="wi ${k}" role="img" aria-label="${w}"><title>${w}</title>${WX_SVG[k]}</svg><b>${x.hi}°</b><span class="lo">${x.lo}°</span><span class="pop${x.pop >= 60 ? ' hi' : ''}">${x.pop >= 30 ? `비 ${x.pop}%` : '&nbsp;'}</span></td>`; };
+    const rainy = days.filter((_, i) => Math.max(wx.jeju[i].pop, wx.sgp[i].pop) >= 60).map((d) => d.name);
+    const windy = wx.jeju.filter((x) => x.wind >= 9).length >= 2;
+    const avgHi = Math.round(wx.jeju.reduce((a, x) => a + x.hi, 0) / wx.jeju.length);
+    const note = [rainy.length ? `비 소식: ${rainy.join('·')}요일쯤${rainy.length >= 3 ? ' · 실내 일정도 챙기세요' : ''}`.replace('오늘요일', '오늘').replace('내일요일', '내일') : '이번 주는 큰 비 소식이 없어요',
+      `옷차림: ${wear(avgHi, windy)}`].join(' · ');
+    box.innerHTML = `<div class="wk-head"><h3>이번 주 날씨</h3><span>제주시 · 서귀포 · 예보 출처 Open-Meteo</span></div>
+      <div class="wk-scroll"><table class="wk"><thead><tr><th scope="col"><span class="sr">지역</span></th>${days.map((d) => `<th scope="col" class="${d.we ? 'we' : ''}">${d.name}<small>${d.md}</small></th>`).join('')}</tr></thead>
+      <tbody><tr><th scope="row">제주시</th>${wx.jeju.map(cell).join('')}</tr><tr><th scope="row">서귀포</th>${wx.sgp.map(cell).join('')}</tr></tbody></table></div>
+      <p class="wk-note">${esc(note)}</p>`;
+    box.hidden = false;
+  } catch { /* 날씨만 숨김 */ }
+}
+
 // ══════════ 1. 지금 제주 ══════════
 if (document.body.dataset.page === 'now') {
   $('when').textContent = `${NOW_M}월 ${new Date(TODAY).getUTCDate()}일 · ${NOW_S}`;
@@ -116,9 +185,11 @@ if (document.body.dataset.page === 'now') {
     $('spotsCount').textContent = `${spotsOf(NOW_S).length}곳`;
     $('foodCount').textContent = `${foodsOf(NOW_S).length}가지`;
   }
+  weekWeather();
+  monthCal(NOW_M);
 }
 
-// ══════════ 2. 내 여행 ══════════
+// ══════════ 2. 제주여행일정짜기 ══════════
 let trip = null;
 if (document.body.dataset.page === 'trip') {
   const tS = $('t-start'), tE = $('t-end');
@@ -158,33 +229,11 @@ if (document.body.dataset.page === 'trip') {
     $('tsD').textContent = until > 0 ? `출발까지 D-${until}` : until === 0 ? '오늘 출발' : '여행 중';
   }
 
-  // 그달 제주 (월 탭 + 정보 + 축제)
-  const mrow = $('mrow'), mpanel = $('mpanel');
-  function showMonth(m) {
-    mrow.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.m === m)));
-    const M = MONTH[m];
-    const fests = DATA.festivals.filter((f) => !f.once && monthsOf(f).includes(m)).map((f) => esc(f.name)).join(', ') || '대표 축제 없음';
-    const sun = trip && mon(trip.s) === m ? `<div><dt>해 지는 시각</dt><dd>${sunset(trip.s)}쯤 (${md(trip.s)})</dd></div>` : '';
-    mpanel.innerHTML = `<dl><div><dt>꽃·풍경</dt><dd>${esc(M.view)}</dd></div><div><dt>제철 먹거리</dt><dd>${esc(M.food)}</dd></div>
-      <div><dt>평년 기온</dt><dd>${Math.round(M.lo)}° / ${Math.round(M.hi)}° · ${wear(M.hi, WINDY.includes(m))}</dd></div>${sun}
-      <div><dt>대표 축제</dt><dd>${fests}</dd></div></dl>`;
-    const b = mrow.querySelector(`[data-m="${m}"]`); if (b) mrow.scrollLeft = b.offsetLeft - 40;
-    const inTrip = trip && (mon(trip.s) === m || mon(trip.e) === m);
-    $('h-cal').textContent = `${m}월의 제주`;
-    $('calAside').textContent = inTrip ? '내 여행 달' : '월별 경향';
-    $('h-tfest').textContent = inTrip ? '여행 기간의 축제' : `${m}월 축제`;
-    renderFests($('railTrip'), $('tFestCount'), inTrip ? { s: trip.s, e: trip.e, trip: true } : monthRange(m));
-  }
-  for (let m = 1; m <= 12; m++) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.m = m;
-    b.innerHTML = `${m}월${m === NOW_M ? '<span class="dot" aria-label="이번 달"></span>' : ''}`;
-    b.addEventListener('click', () => {
-      showMonth(m);
-      if (!trip) { selMonth = m; store.set('jeju-month', m); planner.render(); }
-    });
-    mrow.appendChild(b);
-  }
+  // 날짜를 안 정했을 때: 여행 달 고르기
+  const tMonth = $('tMonth');
+  tMonth.innerHTML = Array.from({ length: 12 }, (_, k) => { const m = (NOW_M - 1 + k) % 12 + 1; return `<option value="${m}">${m}월${m === NOW_M ? ' (이번 달)' : ''}</option>`; }).join('');
+  tMonth.value = String(selMonth);
+  tMonth.addEventListener('change', () => { selMonth = +tMonth.value; store.set('jeju-month', selMonth); planner.render(); renderChecks(); });
 
   // 일정 만들기
   const KAKAO = {};   // 카카오맵을 불러오면 채워짐 (없으면 비어 있음 → 섬 지도)
@@ -281,7 +330,7 @@ if (document.body.dataset.page === 'trip') {
   const renderAll = () => {
     trip = readTrip();
     renderTripHead();
-    showMonth(trip ? mon(trip.s) : selMonth);
+    $('tMonthWrap').hidden = !!trip;
     planner.render(); renderChecks();
   };
   const onDate = () => {
@@ -324,7 +373,7 @@ if (document.body.dataset.page === 'trip') {
 
 // ══════════ 공통: 하단 버튼 · 신청 시트 ══════════
 const sticky = $('sticky'); let y0 = scrollY;
-if (document.body.dataset.page === 'trip') sticky.remove();   // 내 여행은 완성 일정 아래에 신청 버튼이 있음
+if (document.body.dataset.page === 'trip') sticky.remove();   // 일정 짜기 페이지는 완성 일정 아래에 신청 버튼이 있음
 addEventListener('scroll', () => {
   if (!sticky.isConnected) return;
   const y = scrollY;

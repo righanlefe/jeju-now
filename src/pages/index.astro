@@ -45,9 +45,10 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       <p class="small">{data.visitjeju.updated ? `비짓제주 ${Number(data.visitjeju.updated.slice(5, 7))}.${Number(data.visitjeju.updated.slice(8))} 자동 확인` : `${site.festival_checked.replaceAll('-', '.')} 확인`} · {site.festival_note}</p>
     </section>
 
-    {showReport && (
     <section class="sec now wrap" aria-labelledby="h-now">
-      <div class="head"><h2 id="h-now">이번 주 제주</h2><span class="aside">{rM}.{rD} 확인</span></div>
+      <div class="head"><h2 id="h-now">이번 주 제주</h2>{showReport && <span class="aside">{rM}.{rD} 확인</span>}</div>
+      <div class="wk-wx" id="wkWx" hidden></div>
+      {showReport && (
       <article class="report" aria-labelledby="h-report">
         {report.image && <img src={asset(report.image)} alt={report.image_alt} loading="lazy" width="1200" height="800" />}
         <div>
@@ -57,8 +58,8 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
           {report.link && <a href={report.link} class="small" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{report.link_text || '자세히 보기'}</a>}
         </div>
       </article>
+      )}
     </section>
-    )}
 
     <section class="sec wrap" aria-labelledby="h-spots">
       <div class="head"><h2 id="h-spots">{season}에 가면 좋은 곳</h2><span class="aside" id="spotsCount">{spots.length}곳</span></div>
@@ -69,6 +70,12 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       <div class="head"><h2 id="h-food">{season}에 먹어야 할 것</h2><span class="aside" id="foodCount">{foods.length}가지</span></div>
       <Foods items={foods} id="foodNow" />
       {S.food_note && <p class="small">{S.food_note}</p>}
+    </section>
+
+    <section class="sec cal wrap" aria-labelledby="h-cal">
+      <div class="head"><h2 id="h-cal">달마다 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
+      <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+      <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
     </section>
 
     {S.plan.title && S.plan.days.length > 0 && (
@@ -87,11 +94,11 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
     </section>
     )}
 
-    <section class="sec wrap" aria-label="내 여행 페이지로">
+    <section class="sec wrap" aria-label="제주여행일정짜기 페이지로">
       <a class="go-trip" href={link('/trip/')}>
         <small>여행 날짜가 정해졌나요?</small>
-        <strong>내 날짜에 열리는 축제, 그때 가볼 곳과 먹을 것</strong>
-        <span>내 여행 페이지 열기 →</span>
+        <strong>날짜와 동행만 고르면 날짜별 동선까지 짜 드려요</strong>
+        <span>제주여행일정짜기 열기 →</span>
       </a>
     </section>
 

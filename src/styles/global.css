@@ -961,3 +961,34 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .km-stop.km-multi b:first-child { border-radius: 999px 0 0 999px; }
 .km-stop.km-multi .km-mi { margin-left: 3px; }
 .km-stop.km-multi b.hit { box-shadow: inset 0 0 0 2px #111; }
+
+/* 꼭 가고 싶은 곳: 따로 단계로 */
+.must-sec .step-head h2 { font-size: clamp(1.375rem, 5.4vw, 1.75rem); }
+.opt-tag { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--tint); color: var(--sub); font-size: .75rem; font-weight: 600; }
+.must-lead { margin: 0 0 14px; font-size: .9375rem; line-height: 1.65; color: var(--sub); max-width: 40em; }
+.must-lead b { color: var(--fg); }
+.must-sec .plan-all { margin-top: 22px; }
+
+/* 이번 주 날씨 */
+.wk-wx { margin-bottom: 22px; }
+.wk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; }
+.wk-head h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; }
+.wk-head span { font-size: .75rem; color: var(--sub); }
+.wk-scroll { overflow-x: auto; margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding-inline: max(20px, env(safe-area-inset-left, 0px)); scrollbar-width: none; }
+.wk-scroll::-webkit-scrollbar { display: none; }
+.wk { border-collapse: collapse; width: 100%; min-width: 540px; font-variant-numeric: tabular-nums; }
+.wk th, .wk td { text-align: center; padding: 8px 4px; border-bottom: 1px solid var(--rule); }
+.wk thead th { font-size: .8125rem; font-weight: 700; color: var(--fg); }
+.wk thead th.we { color: var(--accent-ink); }
+.wk thead th small { display: block; font-size: .6875rem; font-weight: 400; color: var(--sub); }
+.wk tbody th { text-align: left; font-size: .8125rem; font-weight: 600; color: var(--sub); white-space: nowrap; padding-right: 10px; }
+.wk td { font-size: .8125rem; }
+.wk td b { display: block; font-size: .9375rem; }
+.wk td .lo { display: block; color: var(--sub); }
+.wk td .pop { display: block; font-size: .6875rem; color: var(--sub); }
+.wk td .pop.hi { color: #1c7ed6; font-weight: 600; }
+.wk .wi { width: 22px; height: 22px; fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 2px; }
+.wk .wi.sun, .wk .wi.part circle { stroke: var(--accent); }
+.wk .wi.rain path + path, .wk .wi.storm path + path { stroke: #1c7ed6; }
+.wk-note { margin: 10px 0 0; font-size: .8125rem; color: var(--sub); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
