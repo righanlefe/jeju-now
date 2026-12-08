@@ -992,3 +992,4 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .wk .wi.rain path + path, .wk .wi.storm path + path { stroke: #1c7ed6; }
 .wk-note { margin: 10px 0 0; font-size: .8125rem; color: var(--sub); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bus-sec .bus-lead { margin: 0 0 10px; font-size: .9375rem; color: var(--fg); }

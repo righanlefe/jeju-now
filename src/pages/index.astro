@@ -72,12 +72,6 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       {S.food_note && <p class="small">{S.food_note}</p>}
     </section>
 
-    <section class="sec cal wrap" aria-labelledby="h-cal">
-      <div class="head"><h2 id="h-cal">달마다 제주는</h2><span class="aside" id="calAside">월별 경향</span></div>
-      <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
-      <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
-    </section>
-
     {S.plan.title && S.plan.days.length > 0 && (
     <section class="sec plan wrap" aria-labelledby="h-plan">
       <div class="head"><h2 id="h-plan">{S.plan.title}</h2></div>
@@ -94,6 +88,14 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
     </section>
     )}
 
+    <section class="sec bus-sec wrap" aria-label={S.bus.label}>
+      <p class="bus-lead">운전이 부담되거나 렌터카 없이 간다면, 이 일정의 하루를 버스투어로 다녀와 보세요.</p>
+      <a class="bus" href={site.links.bus} target="_blank" rel="noopener">
+        <img src={asset(S.bus.image)} alt={S.bus.image_alt} loading="lazy" width="1600" height="1000" />
+        <div><small>{S.bus.label}</small><strong>{S.bus.title}</strong><span>{S.bus.text}</span></div>
+      </a>
+    </section>
+
     <section class="sec wrap" aria-label="제주여행일정짜기 페이지로">
       <a class="go-trip" href={link('/trip/')}>
         <small>여행 날짜가 정해졌나요?</small>
@@ -102,11 +104,12 @@ const events = data.festivals.filter((f) => f.confirmed_start).map((f) => ({
       </a>
     </section>
 
-    <section class="sec wrap" aria-label={S.bus.label}>
-      <a class="bus" href={site.links.bus} target="_blank" rel="noopener">
-        <img src={asset(S.bus.image)} alt={S.bus.image_alt} loading="lazy" width="1600" height="1000" />
-        <div><small>{S.bus.label}</small><strong>{S.bus.title}</strong><span>{S.bus.text}</span></div>
-      </a>
+
+    <section class="sec cal wrap" aria-labelledby="h-cal">
+      <div class="head"><h2 id="h-cal">월별 제주</h2><span class="aside" id="calAside">월별 경향</span></div>
+      <div class="mrow" role="tablist" aria-label="월 선택" id="mrow"></div>
+      <div class="mpanel" role="tabpanel" id="mpanel" aria-live="polite"></div>
     </section>
+
   </main>
 </Layout>

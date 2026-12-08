@@ -100,7 +100,7 @@ function sunset(t) {
   return `${Math.floor(mins / 60)}:${String(Math.round(mins % 60)).padStart(2, '0')}`;
 }
 
-// ── 달마다 제주: 월 탭 + 꽃·먹거리·기온·대표 축제 ──
+// ── 월별 제주: 월 탭 + 꽃·먹거리·기온·대표 축제 ──
 function monthCal(start) {
   const mrow = $('mrow'), mpanel = $('mpanel');
   if (!mrow) return;
