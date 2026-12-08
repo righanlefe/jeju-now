@@ -86,15 +86,27 @@ const vroom = data.site.links.vroomTrip;
         <div class="stay-advice" id="stayAdvice" hidden></div>
         <div class="sum-row">
         <div class="sum-actions" id="summaryActions">
-          <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
-          <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
           <div class="sum-sub">
             <button type="button" class="btn ghost" id="copyBtn">일정 복사 (카톡용)</button>
             <button type="button" class="btn ghost" id="rerollBtn">다른 추천 보기</button>
             <button type="button" class="btn ghost" id="undoBtn" hidden>되돌리기</button>
           </div>
           <textarea id="copyBox" class="copy-box" rows="8" readonly hidden aria-label="복사할 일정"></textarea>
-          <p class="small">일정 검수 서비스 <b>제주GO</b>(jejugo.net)로 연결돼요. 버튼을 누르면 이 일정이 복사되고, 휴무일·물때·예약 여부까지 동선과 함께 하나씩 확인해 드려요.</p>
+          <div class="review-box">
+            <p class="rv-label">출발 전 마지막 확인</p>
+            <h3>소중한 사람과 떠나는 여행,<br>일정은 한 번 더 확인하세요</h3>
+            <p>이 일정은 거리와 영업시간 정보로 자동으로 짠 거예요. 여행 날의 휴무, 웨이팅, 주차, 날씨처럼 검색만으로는 알기 어려운 부분은 제주 현지 여행 전문가인 <b>제주GO 제주여행플래너</b>가 카카오톡으로 하나씩 살펴봐 드려요.</p>
+            <ul class="rv-checks">
+              <li><b>이동 동선·시간 배분</b>무리한 왕복과 빠듯한 시간을 짚어요</li>
+              <li><b>여행 날의 변수</b>휴무·예약·웨이팅·주차를 미리 확인해요</li>
+              <li><b>날씨·계절 대안</b>비 오는 날 바꿀 코스까지 준비해요</li>
+              <li><b>취향에 맞는 제안</b>동행과 취향에 맞춰 식당·카페를 골라요</li>
+            </ul>
+            <p class="rv-meta">가고 싶은 곳은 그대로 두고, 무리한 부분만 다듬어요 · 검수 결과 고칠 곳이 없으면 100% 환불</p>
+            <a class="btn orange" id="reviewBtn" href={jejugo} target="_blank" rel="noopener">제주GO에서 이 일정 검수받기 ↗</a>
+            <p class="review-note" id="reviewNote" hidden>일정을 복사했어요. 제주GO 카카오톡 상담창에 붙여 넣으면 바로 검수를 시작할 수 있어요.</p>
+            <p class="small">버튼을 누르면 이 일정이 복사되고 제주GO(jejugo.net)로 연결돼요. 요금과 상담 시간은 제주GO에서 확인해 주세요.</p>
+          </div>
         </div>
         <aside class="bus-promo" id="busPromo" data-href={vroom} hidden></aside>
         </div>
