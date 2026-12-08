@@ -1737,22 +1737,35 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       <div class="sa-acts"><button type="button" class="btn ghost" data-stayall="${esc(one[0].a.key)}">${nm(one[0].a)}로 숙소 정하기</button>${split ? `<button type="button" class="btn ghost" data-stayper="${esc(per.map((x) => `${x.k}:${x.best.a.key}`).join(','))}">밤마다 추천 지역으로</button>` : ''}</div>`;
   }
 
-  // 렌터카 없이 고르면: 이동이 가장 긴 날을 짚어 부릉제주 원데이 버스투어로 이어 줌
+  // 부릉제주 원데이 버스투어: 렌터카 없이 → 이동 시간 / 렌터카 → 주차·맥주 한 잔·사고 걱정. 운전이 가장 긴 날을 짚어 줌
   function busPromo(n) {
     const box = el.busPromo;
     if (!box) return;
-    box.hidden = state.rent || !anyPlan();
+    box.hidden = !anyPlan();
     if (box.hidden) return;
     const drives = state.days.map((d, k) => ({ k, d, drive: timeline(k, n).drive })).filter((x) => x.d.ids.length);
-    const far = drives.sort((a, b) => b.drive - a.drive)[0];
+    const far = drives.slice().sort((a, b) => b.drive - a.drive)[0];
     const total = drives.reduce((s, x) => s + x.drive, 0);
-    const farTxt = far && far.drive >= 60 ? `특히 ${far.k + 1}일차${far.d.region ? `(${esc(far.d.region)})` : ''}는 차로만 약 ${Math.round(far.drive / 10) * 10}분을 움직이는 날이라, 버스·택시로는 갈아타고 기다리는 시간이 더 붙어요. ` : '';
-    box.innerHTML = `<div class="bus-text">
-        <p class="bus-label">렌터카 없이 가는 여행</p>
-        <h3>멀리 도는 하루는 버스투어로 묶어 보세요</h3>
-        <p>위 이동 시간은 차로 바로 가는 기준이에요 (총 약 ${Math.round(total / 60 * 2) / 2}시간). ${farTxt}이런 날은 부릉제주 원데이 버스투어로 대표 관광지를 하루에 다녀오고, 나머지 날은 숙소 근처를 여유 있게 다니는 쪽이 편해요.</p>
-      </div>
-      <div class="bus-acts"><a class="btn" href="${esc(box.dataset.href)}" target="_blank" rel="noopener">부릉제주 원데이 버스투어 보기 ↗</a><span>코스·출발 장소·예약은 부릉제주에서 확인해 주세요.</span></div>`;
+    const farDay = far ? `${far.k + 1}일차${far.d.region ? `(${esc(far.d.region)})` : ''}` : '';
+    const farMin = far ? Math.round(far.drive / 10) * 10 : 0;
+    const link = `<div class="bus-acts"><a class="btn bus-btn" href="${esc(box.dataset.href)}" target="_blank" rel="noopener">부릉제주 원데이 버스투어 보기 ↗</a><span>코스·출발 장소·예약은 부릉제주에서 확인해 주세요.</span></div>`;
+    if (state.rent) {
+      box.innerHTML = `<p class="bus-label">렌터카로 다니는 여행이라도</p>
+        <h3>하루쯤은 운전대를 내려놓아 보세요</h3>
+        <ul class="bus-points">
+          <li><b>주차 걱정 없이</b> 이름난 해변·오름·카페 앞은 주말이나 성수기에 자리를 찾아 한참 도는 일이 잦아요. 버스투어 날은 내려서 바로 구경하면 돼요.</li>
+          <li><b>맥주 한 잔까지 여행으로</b> 바다 보며 마시는 제주 맥주, 흑돼지에 곁들이는 한 잔. 운전하는 사람만 늘 빠지던 그 한 잔을 다 같이 누릴 수 있어요.</li>
+          <li><b>사고 걱정 없이</b> 낯선 길에서 작은 접촉사고 하나만 나도 보험 접수, 렌터카 회사 연락, 수리비 이야기로 반나절이 사라지고 남은 여행 내내 마음이 쓰여요.</li>
+        </ul>
+        <p class="bus-tip">${far && farMin >= 90 ? `이 일정에서 운전이 가장 긴 날은 <b>${farDay}</b>, 약 ${farMin}분이에요. 이날을 버스투어로 바꾸면 운전하는 사람도 같이 쉬어요.` : '운전이 많은 하루를 골라 버스투어로 바꾸면 운전하는 사람도 같이 쉬어요.'}</p>
+        ${link}`;
+      return;
+    }
+    const farTxt = far && far.drive >= 60 ? `특히 ${farDay}는 차로만 약 ${farMin}분을 움직이는 날이라, 버스·택시로는 갈아타고 기다리는 시간이 더 붙어요. ` : '';
+    box.innerHTML = `<p class="bus-label">렌터카 없이 가는 여행</p>
+      <h3>멀리 도는 하루는 버스투어로 묶어 보세요</h3>
+      <p>위 이동 시간은 차로 바로 가는 기준이에요 (총 약 ${Math.round(total / 60 * 2) / 2}시간). ${farTxt}이런 날은 부릉제주 원데이 버스투어로 대표 관광지를 하루에 다녀오고, 나머지 날은 숙소 근처를 여유 있게 다니는 쪽이 편해요.</p>
+      ${link}`;
   }
 
   function renderDay(ctx, i, day) {
@@ -2012,7 +2025,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
       ends.tail.forEach((x) => lines.push(endLine(x)));
       if (tl.b.last) lines.push('※ 붐비는 날(주말·연휴·성수기)은 공항에 2시간 전 도착 추천');
     });
-    if (!state.rent) lines.push('', '※ 렌터카 없이 간다면 멀리 도는 날은 부릉제주 원데이 버스투어로 다녀와도 좋아요');
+    lines.push('', state.rent ? '※ 운전이 긴 하루는 부릉제주 원데이 버스투어로 바꿔 운전하는 사람도 같이 쉬어 보세요' : '※ 렌터카 없이 간다면 멀리 도는 날은 부릉제주 원데이 버스투어로 다녀와도 좋아요');
     lines.push('', `지금제주에서 만든 일정${tripUrl ? `\n${tripUrl}` : ''}`);
     return lines.join('\n');
   }
