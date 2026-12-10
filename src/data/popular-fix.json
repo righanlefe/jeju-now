@@ -1,0 +1,12 @@
+{
+ "title": "인기 관광지 손보기",
+ "hide": [],
+ "geo": [
+  { "name": "제주 서귀포 산방산", "place": "w-sanbang" },
+  { "name": "신창풍차해안도로", "place": "w-sinchang" },
+  { "name": "제주 무지개해안도로", "place": "jc-rainbow" },
+  { "name": "녹산로 유채꽃도로", "place": "e-gasiri" },
+  { "name": "대포주상절리", "place": "s-jusang" },
+  { "name": "휴애리자연생활공원", "place": "s-hueree" }
+ ]
+}

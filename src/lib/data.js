@@ -12,7 +12,10 @@ import site from '../data/site.json';
 import report from '../data/report.json';
 import checklist from '../data/checklist.json';
 import visitjeju from '../data/visitjeju.json';
-import hot from '../data/hot.json';            // 요즘 핫플 (내 여행 컨셉)   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
+import hot from '../data/hot.json';
+import popRaw from '../data/popular-raw.json';   // 데이터랩 내국인 관심 관광지 (scripts/sync-popular.mjs)
+import popGeo from '../data/popular-geo.json';
+import popFix from '../data/popular-fix.json';   // 관리자 화면: 숨길 곳·좌표 직접 입력            // 요즘 핫플 (내 여행 컨셉)   // 매일 비짓제주에서 받아 오는 축제 (scripts/sync-visitjeju.mjs)
 
 const load = (files) => Object.values(files);
 // 계절 화면 = 시즌 설정(seasons) + 계절 추천(picks: 가볼 곳·먹거리·추천 일정). 같은 계절 이름으로 합침
@@ -61,6 +64,36 @@ function mergeFestivals() {
   return [...curated, ...extras];
 }
 
+// 인기 관광지: 한국관광 데이터랩 '내국인 관심 관광지'(대한민국 구석구석 조회 순위, 제주 월별 100위)
+//  · 달마다 최근 2년의 같은 달 순위를 합쳐 계산 (한 해만 기획 기사로 튀는 곳을 누름). 올해가 조금 더 무겁게
+//  · 식당·숙소·쇼핑(시장 제외)은 빼고, 좌표가 없는 곳과 관리자 화면에서 숨긴 곳도 뺌
+const popNorm = (s) => String(s || '').replace(/\[[^\]]*\]|\([^)]*\)/g, '').replace(/제주(특별자치도)?|\s|·|‧|-/g, '').toLowerCase();
+const popSkip = (l, m) => ['음식', '숙박'].includes(l) || (l === '쇼핑' && m !== '시장');
+const popClean = (s) => String(s).replace(/\s*\[[^\]]*\]|\s*\([^)]*\)/g, '').trim();
+function popularByMonth(max = 60) {
+  const months = popRaw.months || {};
+  const yms = Object.keys(months).sort();
+  const hide = new Set((popFix.hide || []).map(popNorm));
+  const placeName = Object.fromEntries(placeFiles.map((p) => [p.id, p.name]));
+  const out = {};
+  for (let m = 1; m <= 12; m++) {
+    const same = yms.filter((ym) => +ym.slice(4) === m).slice(-2);
+    const score = new Map();
+    same.forEach((ym, k) => {
+      const w = k === same.length - 1 ? 1 : 0.8;
+      months[ym].filter(([, , l, mc]) => !popSkip(l, mc)).forEach(([id], r) => score.set(id, (score.get(id) || 0) + w * (100 - r)));
+    });
+    const seen = new Set();
+    out[m] = [...score].sort((a, b) => b[1] - a[1])
+      .map(([id]) => ({ id, g: popGeo.spots?.[id] }))
+      .filter(({ g }) => g && !hide.has(popNorm(g.name)))
+      .filter(({ g }) => { const k = g.place || popNorm(g.name); if (seen.has(k)) return false; seen.add(k); return true; })
+      .slice(0, max)
+      .map(({ id, g }, r) => ({ rank: r + 1, id: `t${id}`, name: g.place && placeName[g.place] ? placeName[g.place] : popClean(g.name), lat: +g.lat.toFixed(5), lng: +g.lng.toFixed(5), ...(g.place ? { place: g.place } : {}) }));
+  }
+  return { latest: yms.at(-1) || '', months: out };
+}
+
 // 관리용 (확인 현황 페이지): 숨긴 장소까지 전부
 export function allPlaces() {
   return placeFiles.slice().sort((a, b) => a.region.localeCompare(b.region, 'ko') || a.name.localeCompare(b.name, 'ko'));
@@ -86,6 +119,7 @@ export const data = {
   months: monthFiles,
   checklist: checklist.items,
   hot: (hot.items || []).filter((h) => h && h.place),
+  popular: popularByMonth(),
   places: placeFiles
     .filter((p) => p.active !== false)                          // '숨기기'한 장소는 빼고
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name, 'ko')),

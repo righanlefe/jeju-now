@@ -1,0 +1,41 @@
+# 인기 관광지 동기화: 한국관광 데이터랩 '내국인 관심 관광지'(제주 월별 100위)
+# 매일 23:30 KST (자정 사이트 빌드 전). 새 달 자료가 나오면 받고, 좌표는 비짓제주 관광지 목록에서 찾음
+name: Sync popular spots
+
+on:
+  schedule:
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [trip-v2]
+    paths: [scripts/sync-popular.mjs, .github/workflows/popular.yml]
+
+concurrency:
+  group: popular-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 데이터랩 순위 받기 + 좌표 찾기
+        env:
+          VISITJEJU_API_KEY: ${{ secrets.VISITJEJU_API_KEY }}
+        run: node scripts/sync-popular.mjs
+      - name: 바뀐 내용 저장
+        run: |
+          if [ -z "$(git status --porcelain -- src/data/popular-raw.json src/data/popular-geo.json)" ]; then
+            echo "바뀐 것 없음"; exit 0
+          fi
+          git config user.name "jeju-now-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/popular-raw.json src/data/popular-geo.json
+          git commit -m "인기 관광지 자동 동기화 ($(TZ=Asia/Seoul date +%F))"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

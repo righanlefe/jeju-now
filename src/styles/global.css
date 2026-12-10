@@ -993,3 +993,8 @@ svg.focusing .rt:not(.on) { opacity: .22; }
 .wk-note { margin: 10px 0 0; font-size: .8125rem; color: var(--sub); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bus-sec .bus-lead { margin: 0 0 10px; font-size: .9375rem; color: var(--fg); }
+/* 월별 제주: 그 달 인기 관광지 */
+.mpanel .pop-list { margin: 0; padding: 0; list-style: none; counter-reset: pop; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 4px 14px; }
+.mpanel .pop-list li { counter-increment: pop; }
+.mpanel .pop-list li::before { content: counter(pop); display: inline-block; min-width: 1.4em; margin-right: 3px; font-size: .75rem; font-weight: 700; color: var(--accent-ink, #c2410c); }
+.mpanel .pop-src { display: block; margin-top: 6px; font-size: .75rem; color: var(--sub); }

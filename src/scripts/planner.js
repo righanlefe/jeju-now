@@ -182,11 +182,15 @@ const jitter = (seed, key) => {
   return ((h >>> 0) % 1000) / 1000 * 2.5;
 };
 
-export function createPlanner({ places: allPlaces, hot = [], el, getContext, store, asset = (p) => p, tripUrl, onChange = () => {}, kakao = null }) {
+export function createPlanner({ places: allPlaces, hot = [], popular = null, el, getContext, store, asset = (p) => p, tripUrl, onChange = () => {}, kakao = null }) {
   const places = allPlaces.filter((p) => p.active !== false);         // '숨기기'한 장소는 추천하지 않음
   const byId = Object.fromEntries(allPlaces.map((p) => [p.id, p]));   // 옛 공유 링크에 든 숨긴 장소도 읽을 수는 있게
   const AREA = Object.fromEntries(allPlaces.map((p) => [p.id, areaOf(p)]));
   const HOT = new Map(hot.filter((h) => h?.place).map((h) => [h.place, h.note || '']));
+  // 인기 관광지 (데이터랩 내국인 관심 관광지, 달마다 순위). 우리 장소면 그 장소의 순위로도 씀
+  const POP = popular?.months || {};
+  const POP_RANK = Object.fromEntries(Object.entries(POP).map(([m, xs]) => [m, Object.fromEntries(xs.filter((x) => x.place).map((x) => [x.place, x.rank]))]));
+  const POP_BOLD = 15, POP_NAMED = 40;   // 1~15위: 지도에 굵은 이름 · 16~40위: 확대하면 이름 · 그 아래: 점
   const conceptsOf = (p) => [...(HOT.has(p.id) ? ['요즘 핫플'] : []), ...(p.concepts || [])];
   const inRegion = (id, r) => membersOf(r).includes(AREA[id]);
   // 지역(묶음이면 가장 가까운 쪽) 중심에서 걸리는 시간
@@ -256,7 +260,7 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     return p;
   }
   const okItems = (a, max) => (Array.isArray(a) ? a : [])
-    .filter((m) => m && m.key && m.id && m.name && Number.isFinite(+m.lat) && Number.isFinite(+m.lng) && ['sight', 'meal', 'cafe'].includes(m.kind) && (byId[m.id] || /^k:\d+$/.test(m.id)))
+    .filter((m) => m && m.key && m.id && m.name && Number.isFinite(+m.lat) && Number.isFinite(+m.lng) && ['sight', 'meal', 'cafe'].includes(m.kind) && (byId[m.id] || /^k:t?\d+$/.test(m.id)))
     .map((m) => ({ key: String(m.key), id: String(m.id), name: String(m.name), lat: +m.lat, lng: +m.lng, kind: m.kind, ...(m.shop ? { shop: String(m.shop) } : {}), ...(m.addr ? { addr: String(m.addr) } : {}), ...(m.url ? { url: String(m.url) } : {}), ...(m.cat ? { cat: String(m.cat) } : {}) }))
     .filter((m, k, a) => a.findIndex((x) => x.key === m.key) === k).slice(0, max);
   const okMust = (a) => okItems(a, MUST_MAX);
@@ -522,6 +526,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     let s = p.months?.length && p.months.includes(ctx.month) ? 3 : 1;
     s += 2 * conceptsOf(p).filter((c) => day.concepts.includes(c)).length;
     if (HOT.has(p.id)) s += 1;
+    const pr = POP_RANK[ctx.month]?.[p.id];
+    if (pr) s += pr <= POP_BOLD ? 1.5 : pr <= POP_NAMED ? 0.75 : 0.3;
     if (state.who && (p.good_for || []).includes(state.who)) s += 2;
     if (state.who === '연인' && cafeZone(p)) s += 0.5;
     if (state.indoor && p.indoor) s += 2;
@@ -1362,7 +1368,17 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     });
     return out.sort((a, c) => a.rank - c.rank).slice(0, 15);
   }
-  const must = { more: [], q: '', res: null, busy: false, map: null, overlays: [], seq: 0, items: new Map(), msg: '', kerr: false };
+  const must = { more: [], pop: [], q: '', res: null, busy: false, map: null, overlays: [], seq: 0, items: new Map(), msg: '', kerr: false };
+  // 그 달 인기 관광지 → 꼭 가기 목록 항목. 우리 장소는 그대로, 아니면 'k:t관광공사id' 임시 장소
+  function popItems(m) {
+    return (POP[m] || []).map((x) => {
+      const p = x.place && byId[x.place];
+      if (p) return p.active === false ? null : itemOf(p);
+      if (x.place) return null;                    // 숨긴 우리 장소
+      const it = { key: `k:${x.id}`, id: `k:${x.id}`, name: x.name, lat: x.lat, lng: x.lng, kind: 'sight', cat: '관광지' };
+      return { ...it, sub: areaOf(it) };
+    }).filter(Boolean).map((it, r) => ({ ...it, rank: r + 1, sub: `${it.sub.split(' · ')[0]} · ${m}월 인기 ${r + 1}위` }));
+  }
   // 카카오 장소 검색 (키가 있을 때). 제주 안만, 우리 장소와 이름이 같고 1km 안이면 우리 것으로
   function searchKakao(q, db) {
     if (!kakao?.places) return Promise.resolve([]);
@@ -1441,7 +1457,8 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     const dot = (it, x) => { const o = new K.CustomOverlay({ position: new K.LatLng(it.lat, it.lng), clickable: true, zIndex: x ? 0 : 1,
       content: `<button type="button" class="km-cand${x ? ' kx' : ''}" data-mkey="${esc(it.key)}" title="${esc(it.name)} · 눌러서 꼭 가기"><i></i><span>${esc(it.name)}</span></button>` }); o.setMap(must.map); return o; };
     must.overlays = [
-      ...must.more.filter((it) => !isMust(it.key)).map((it) => dot(it, false)),
+      ...must.more.filter((it) => !isMust(it.key)).map((it) => dot(it, must.pop.length > 0)),
+      ...must.pop.filter((it) => !isMust(it.key)).map((it) => dot(it, it.rank > POP_NAMED)),
       ...[...kc.items.values()].filter((it) => !isMust(it.key)).map((it) => dot(it, true)),
       ...reps.filter((it) => !isMust(it.key)).map((it) => pin(it, 'rep', `<i></i><span>${esc(it.name)}</span>`)),
       ...(res || []).filter((it) => !isMust(it.key)).map((it) => pin(it, 'res', `<i></i><span>${esc(it.name)}</span>`)),
@@ -1461,11 +1478,14 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
   const myStays = () => [...new Set(state.stays.filter((x) => state.stayExt[x]))].map((x) => state.stayExt[x]);
   function renderMust() {
     if (!el.mustMap) return;
-    const reps = REPS.map((p) => itemOf(p));
+    const month = getContext().month;
+    const pop = popItems(month);
+    const reps = pop.length ? pop.filter((it) => it.rank <= POP_BOLD) : REPS.map((p) => itemOf(p));
+    must.pop = pop.filter((it) => it.rank > POP_BOLD);
     const res = must.res;
-    const repIds = new Set(reps.map((it) => it.id));
+    const repIds = new Set([...reps, ...must.pop].map((it) => it.id));
     must.more = places.filter((p) => kindOf(p) === 'sight' && p.active !== false && !repIds.has(p.id)).map((p) => itemOf(p));
-    must.items = new Map([...must.more, ...kc.items.values(), ...reps, ...(res || []), ...state.must].map((it) => [it.key, it]));
+    must.items = new Map([...must.more, ...must.pop, ...kc.items.values(), ...reps, ...(res || []), ...state.must].map((it) => [it.key, it]));
     if (kakao?.maps) kakaoPins(reps, res); else el.mustMap.innerHTML = mustSvg(reps, res);
     // 담은 곳은 맨 위로 (방금 담은 곳이 가장 위)
     const onTop = (list) => { const rank = (it) => state.must.findIndex((m) => m.key === it.key); return [...list.filter((it) => rank(it) >= 0).sort((a, b) => rank(a) - rank(b)), ...list.filter((it) => rank(it) < 0)]; };
@@ -1475,7 +1495,9 @@ export function createPlanner({ places: allPlaces, hot = [], el, getContext, sto
     };
     el.mustRes.innerHTML = res
       ? `<p class="mr-h">찾은 곳 <span>${res.length}곳${must.busy ? ' · 카카오맵에서 더 찾는 중…' : ''}</span></p>${must.kerr ? '<p class="mr-msg">카카오맵 검색을 쓸 수 없어 지금제주에 등록된 곳만 보여요.</p>' : ''}${res.length ? `<ul>${onTop(res).map(row).join('')}</ul>` : `<p class="mr-empty">${must.busy ? '찾는 중…' : `'${esc(must.q)}'에 맞는 곳이 없어요.${kakao?.places ? '' : ' 지금은 지금제주에 등록된 곳만 찾을 수 있어요.'}`}</p>`}`
-      : `<p class="mr-h">대표 관광지 <span>지도의 점이나 목록에서 고르세요</span></p><ul>${onTop(reps).map(row).join('')}</ul>`;
+      : pop.length
+        ? `<p class="mr-h">${month}월 인기 관광지 <span>여행객이 많이 찾아본 순서 · 한국관광 데이터랩</span></p><ul>${onTop(pop.slice(0, 20)).map(row).join('')}</ul>`
+        : `<p class="mr-h">대표 관광지 <span>지도의 점이나 목록에서 고르세요</span></p><ul>${onTop(reps).map(row).join('')}</ul>`;
     const made = state.made;
     el.mustList.innerHTML = `<p class="mr-h">꼭 가고 싶은 곳 <span>${state.must.length ? `${state.must.length}곳 · 이 곳들을 중심으로 동선을 짜요` : '담은 곳이 없으면 알아서 골라요'}</span></p>
       ${must.msg ? `<p class="mr-msg">${esc(must.msg)}</p>` : ''}

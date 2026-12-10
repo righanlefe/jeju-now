@@ -111,7 +111,8 @@ function monthCal(start) {
     mpanel.innerHTML = `<dl><div><dt>꽃·풍경</dt><dd>${esc(M.view)}</dd></div><div><dt>제철 먹거리</dt><dd>${esc(M.food)}</dd></div>
       <div><dt>평년 기온</dt><dd>${Math.round(M.lo)}° / ${Math.round(M.hi)}° · ${wear(M.hi, WINDY.includes(m))}</dd></div>
       <div><dt>해 지는 시각</dt><dd>${sunset(Date.UTC(new Date(TODAY).getUTCFullYear(), m - 1, 15))}쯤 (15일 기준)</dd></div>
-      <div><dt>대표 축제</dt><dd>${fests}</dd></div></dl>`;
+      <div><dt>대표 축제</dt><dd>${fests}</dd></div>
+      ${(DATA.popular?.months?.[m] || []).length ? `<div><dt>인기 관광지</dt><dd><ol class="pop-list">${DATA.popular.months[m].map((n) => `<li>${esc(n)}</li>`).join('')}</ol><small class="pop-src">여행객이 많이 찾아본 순서 · 최근 2년 ${m}월 · 한국관광 데이터랩</small></dd></div>` : ''}</dl>`;
     const b = mrow.querySelector(`[data-m="${m}"]`); if (b) mrow.scrollLeft = b.offsetLeft - 40;
     $('calAside').textContent = m === NOW_M ? '이번 달' : '월별 경향';
   };
@@ -241,6 +242,7 @@ if (document.body.dataset.page === 'trip') {
     kakao: KAKAO,
     places: DATA.places,
     hot: DATA.hot || [],
+    popular: DATA.popular || null,
     store,
     onChange: () => renderChecks(),
     asset,

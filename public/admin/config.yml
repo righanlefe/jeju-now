@@ -101,6 +101,32 @@ collections:
               - { name: place, label: 장소, widget: relation, collection: places, value_field: id, search_fields: [name, id], display_fields: [name] }
               - { name: note, label: "왜 요즘 핫한지 한 줄 (예: 겨울 동백 명소)", required: false }
 
+  - name: popular
+    label: "③ 인기 관광지 · 손보기"
+    description: "제주여행일정짜기 지도의 '○월 인기 관광지'는 한국관광 데이터랩(내국인 관심 관광지, 월별 100위)에서 매일 자동으로 받아요. 여기서는 숨길 곳(폐쇄·공사·관광지가 아닌 곳)과, 위치를 못 찾은 곳의 위치만 고쳐요. 저장하면 2~3분 뒤 반영돼요."
+    editor: { preview: false }
+    files:
+      - name: popular
+        label: 인기 관광지 손보기
+        file: src/data/popular-fix.json
+        fields:
+          - { name: title, label: 제목, widget: hidden, default: 인기 관광지 손보기 }
+          - name: hide
+            label: "숨길 곳 (데이터랩에 나오는 이름 그대로, 예: 협재동굴)"
+            label_singular: 숨길 곳
+            widget: list
+            field: { name: name, label: 이름 }
+          - name: geo
+            label: "위치 직접 입력 (자동으로 못 찾았거나 틀린 곳)"
+            label_singular: 위치
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "데이터랩에 나오는 이름 그대로" }
+              - { name: place, label: "우리 장소와 같은 곳이면 고르기", widget: relation, collection: places, value_field: id, search_fields: [name, id], display_fields: [name], required: false }
+              - { name: lat, label: "위도 (우리 장소가 아닐 때, 예: 33.4585)", widget: number, value_type: float, required: false }
+              - { name: lng, label: "경도 (예: 126.9425)", widget: number, value_type: float, required: false }
+
   - name: picks
     label: "③ 계절 추천 · 가볼 곳·먹거리·추천 일정"
     label_singular: 계절 추천

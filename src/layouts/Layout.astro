@@ -63,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="btn" href={site.links.jejugo} target="_blank" rel="noopener">제주GO에서 내 일정 검수받기 ↗</a>
   </div>
 
-  <script type="application/json" id="site-data" set:html={JSON.stringify(page === "trip" ? data : { ...data, places: [] })} />
+  <script type="application/json" id="site-data" set:html={JSON.stringify(page === "trip" ? data : { ...data, places: [], popular: { latest: data.popular.latest, months: Object.fromEntries(Object.entries(data.popular.months).map(([m, xs]) => [m, xs.slice(0, 10).map((x) => x.name)])) } })} />
   <script>import "../scripts/app.js";</script>
 </body>
 </html>
