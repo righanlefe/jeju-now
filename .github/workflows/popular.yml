@@ -27,6 +27,7 @@ jobs:
       - name: 데이터랩 순위 받기 + 좌표 찾기
         env:
           VISITJEJU_API_KEY: ${{ secrets.VISITJEJU_API_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
         run: node scripts/sync-popular.mjs
       - name: 바뀐 내용 저장
         run: |

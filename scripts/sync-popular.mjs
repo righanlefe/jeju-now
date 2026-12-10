@@ -4,7 +4,8 @@
 //    자료는 지난달까지 나오고, 한 번 나온 달은 바뀌지 않으므로 없는 달만 받는다.
 //    순위 기준: 대한민국 구석구석(korean.visitkorea.or.kr)에서 관광지 페이지를 많이 본 순서.
 // 2) 좌표를 붙인다: ① popular-fix.json의 직접 입력 ② 우리 장소와 이름이 같으면 그 좌표
-//    ③ 비짓제주 관광지 목록에서 이름이 같은 곳 (VISITJEJU_API_KEY 있을 때). 못 찾은 곳은 miss에 남긴다.
+//    ③ 관광공사 관광정보 API에서 장소 번호(CONT_ID)로 바로 (TOURAPI_KEY 있을 때, 가장 정확)
+//    ④ 비짓제주 관광지 목록에서 이름이 같은 곳 (VISITJEJU_API_KEY 있을 때). 못 찾은 곳은 miss에 남긴다.
 // 결과: src/data/popular-raw.json (월별 순위), src/data/popular-geo.json (좌표). 실패하면 지난 결과를 그대로 둔다.
 // 사이트는 src/lib/data.js 에서 두 파일 + popular-fix.json(숨김 목록)으로 달마다 순위를 계산한다.
 import fs from 'node:fs';
@@ -18,6 +19,8 @@ const PLACES = path.join(ROOT, 'src/content/places');
 const DL = 'https://datalab.visitkorea.or.kr/visualize/getTempleteData.do';
 const VJ = 'https://api.visitjeju.net/vsjApi/contents/searchList';
 const KEY = (process.env.VISITJEJU_API_KEY || '').trim();
+const TOUR_KEY = (process.env.TOURAPI_KEY || '').trim();   // 공공데이터포털 '한국관광공사_국문 관광정보 서비스_GW' 인증키(Decoding)
+const TOUR = 'https://apis.data.go.kr/B551011/KorService2/detailCommon2';
 const FROM = process.env.POP_FROM || '';                 // 처음 받을 달 (기본: 24개월 전)
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const writeJSON = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n');
@@ -76,6 +79,18 @@ async function visitjejuSights() {
   return out;
 }
 
+// 관광공사 장소 번호 → 좌표 (실패하면 null)
+async function tourapiPoint(id) {
+  if (!TOUR_KEY) return null;
+  try {
+    const q = new URLSearchParams({ serviceKey: TOUR_KEY, MobileOS: 'ETC', MobileApp: 'jejunow', _type: 'json', contentId: id });
+    const r = await fetch(`${TOUR}?${q}`, { headers: UA });
+    if (!r.ok) return null;
+    const it = [].concat((await r.json())?.response?.body?.items?.item || [])[0];
+    return it && +it.mapy && +it.mapx ? { lat: +it.mapy, lng: +it.mapx, src: 'tourapi' } : null;
+  } catch { return null; }
+}
+
 async function syncGeo(raw) {
   const geo = readJSON(GEO, { spots: {}, miss: [] });
   const fix = readJSON(FIX, { hide: [], geo: [] });
@@ -97,7 +112,8 @@ async function syncGeo(raw) {
     if (f?.place && places.find((p) => p.id === f.place)) { const p = places.find((x) => x.id === f.place); g = { lat: p.lat, lng: p.lng, place: p.id, src: 'fix' }; }
     else if (f && Number.isFinite(+f.lat) && Number.isFinite(+f.lng) && +f.lat) g = { lat: +f.lat, lng: +f.lng, src: 'fix' };
     else if (byNorm.has(k) || near(k)) { const p = byNorm.get(k) || near(k); g = { lat: p.lat, lng: p.lng, place: p.id, src: 'place' }; }
-    else if (geo.spots[id]?.src === 'visitjeju') g = geo.spots[id];          // 지난번에 찾은 좌표
+    else if (['visitjeju', 'tourapi'].includes(geo.spots[id]?.src)) g = geo.spots[id];          // 지난번에 찾은 좌표
+    else if ((g = await tourapiPoint(id))) await sleep(150);
     else {
       if (vj === null) { try { vj = await visitjejuSights(); console.log(`비짓제주 관광지 ${vj.length}곳`); } catch (e) { console.log(`비짓제주 건너뜀: ${e.message}`); vj = []; } }
       const hit = vj.find((v) => normName(v.name) === k) || (k.length >= 3 && vj.find((v) => { const a = normName(v.name); return a.length >= 3 && (a.includes(k) || k.includes(a)); }));
